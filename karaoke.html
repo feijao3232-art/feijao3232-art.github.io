@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karaokê de Listening em Inglês</title>
+  <title>Painel de Leitura em Inglês — Modo Karaokê</title>
   <style>
     :root {
       --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #273549;
-      --text: #f8fafc;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #2a3958;
+      --text: #e2e8f0;
       --text-dim: #64748b;
-      --text-spoken: #cbd5e1;
-      --muted: #94a3b8;
+      --text-passed: #93c5fd;
       --accent: #38bdf8;
       --accent-strong: #0284c7;
       --karaoke-bg: #facc15;
       --karaoke-text: #0f172a;
       --success: #34d399;
+      --warn: #fbbf24;
       --danger: #f87171;
     }
 
@@ -38,56 +38,66 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
     }
 
-    header {
+    .topbar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .sync-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    .sync-pill.exact {
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .sync-pill.estimated {
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    header {
+      margin-bottom: 1.25rem;
     }
 
     header h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
+      font-size: 1.7rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
     }
 
     header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 0.25rem;
-    }
-
-    .nav-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
-      background: var(--surface);
-      transition: border-color 0.15s ease;
-    }
-
-    .nav-link:hover {
-      border-color: var(--accent);
-    }
-
-    .warning {
-      display: none;
-      background: rgba(248, 113, 113, 0.12);
-      border: 1px solid var(--danger);
-      color: #fecaca;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      margin-bottom: 1.25rem;
-      font-size: 0.9rem;
+      color: #94a3b8;
+      font-size: 0.95rem;
     }
 
     .tabs {
@@ -99,10 +109,10 @@
 
     .tab-btn {
       background: var(--surface);
-      color: var(--muted);
+      color: #cbd5e1;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
@@ -110,67 +120,67 @@
     }
 
     .tab-btn:hover {
-      color: var(--text);
       border-color: var(--accent);
+      color: #fff;
     }
 
     .tab-btn.active {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
       border-color: var(--accent);
+      color: var(--accent);
     }
 
-    .custom-box {
+    .custom-panel {
       display: none;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1rem;
       margin-bottom: 1rem;
     }
 
-    .custom-box.open {
+    .custom-panel.open {
       display: block;
     }
 
-    .custom-box label {
+    .custom-panel label {
       display: block;
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #94a3b8;
       margin-bottom: 0.5rem;
       font-weight: 600;
     }
 
-    .custom-box textarea {
+    .custom-panel textarea {
       width: 100%;
       min-height: 110px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.75rem;
-      font-size: 0.95rem;
       font-family: inherit;
+      font-size: 0.95rem;
       resize: vertical;
       margin-bottom: 0.75rem;
     }
 
-    .controls-panel {
+    .controls-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem 1.15rem;
+      padding: 1rem;
       margin-bottom: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
 
     .spacer {
@@ -181,12 +191,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       border-radius: 9px;
-      padding: 0.52rem 0.95rem;
+      padding: 0.5rem 0.85rem;
       font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
@@ -195,7 +205,7 @@
 
     button:hover {
       border-color: var(--accent);
-      background: #273549;
+      background: #233354;
     }
 
     button:active {
@@ -206,6 +216,7 @@
       background: var(--accent-strong);
       border-color: var(--accent);
       color: #ffffff;
+      min-width: 120px;
     }
 
     button.primary:hover {
@@ -214,48 +225,19 @@
     }
 
     button.active-toggle {
-      background: rgba(52, 211, 153, 0.16);
-      border-color: var(--success);
-      color: var(--success);
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     button.danger {
       color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.4);
+      border-color: rgba(248, 113, 113, 0.35);
     }
 
     button.danger:hover {
-      background: rgba(248, 113, 113, 0.14);
       border-color: var(--danger);
-    }
-
-    .speed-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      background: var(--bg);
-      padding: 0.2rem;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-    }
-
-    .speed-btn {
-      padding: 0.32rem 0.55rem;
-      font-size: 0.78rem;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 6px;
-    }
-
-    .speed-btn:hover {
-      color: var(--text);
-      background: var(--surface-2);
-    }
-
-    .speed-btn.active {
-      background: var(--accent-strong);
-      color: #ffffff;
+      background: rgba(248, 113, 113, 0.12);
     }
 
     select {
@@ -263,23 +245,27 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.48rem 0.7rem;
+      padding: 0.45rem 0.65rem;
       font-size: 0.85rem;
-      max-width: 260px;
       cursor: pointer;
+      max-width: 230px;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      font-weight: 600;
     }
 
     .progress-wrap {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      font-size: 0.8rem;
-      color: var(--muted);
     }
 
-    .progress-bar {
+    .progress-track {
       flex: 1;
-      height: 6px;
+      height: 8px;
       background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
@@ -289,96 +275,85 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--karaoke-bg));
-      transition: width 0.15s ease;
+      background: linear-gradient(90deg, var(--accent-strong), var(--karaoke-bg));
+      transition: width 0.18s ease;
     }
 
-    .sync-badge {
-      font-size: 0.74rem;
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
+    .progress-stats {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
-    }
-
-    .sync-badge.native {
-      color: var(--success);
-      border-color: rgba(52, 211, 153, 0.45);
-    }
-
-    .sync-badge.estimated {
-      color: var(--karaoke-bg);
-      border-color: rgba(250, 204, 21, 0.45);
     }
 
     .stage {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.75rem 1.5rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      padding: 1.75rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
     }
 
     .stage-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
+      padding-bottom: 1rem;
       margin-bottom: 1.25rem;
-      padding-bottom: 0.85rem;
       border-bottom: 1px solid var(--border);
     }
 
     .stage-title {
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      color: var(--text);
+      color: #f8fafc;
     }
 
-    .stage-meta {
-      font-size: 0.8rem;
+    .stage-level {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 0.2rem 0.65rem;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      font-weight: 600;
     }
 
-    .karaoke-text {
-      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
-      line-height: 2.05;
+    .reading-area {
+      font-size: 1.38rem;
+      line-height: 2.15;
       letter-spacing: 0.01em;
     }
 
-    .paragraph {
-      margin-bottom: 1.15rem;
+    .reading-paragraph {
+      margin-bottom: 1.25rem;
     }
 
-    .paragraph:last-child {
+    .reading-paragraph:last-child {
       margin-bottom: 0;
     }
 
     .word {
       display: inline-block;
-      padding: 0.06rem 0.24rem;
-      margin: 0 0.04rem;
-      border-radius: 6px;
+      padding: 0.05rem 0.28rem;
+      margin: 0.05rem 0.06rem;
+      border-radius: 7px;
       cursor: pointer;
-      color: var(--text-dim);
-      transition: background 0.1s ease, color 0.1s ease, transform 0.1s ease, filter 0.18s ease;
+      color: #cbd5e1;
+      transition: background-color 0.12s ease, color 0.12s ease, transform 0.12s ease, filter 0.2s ease, opacity 0.2s ease;
     }
 
     .word:hover {
-      color: var(--text);
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(56, 189, 248, 0.18);
+      color: #ffffff;
     }
 
-    .word.spoken {
-      color: var(--text-spoken);
+    .word.passed {
+      color: var(--text-passed);
+      background: rgba(56, 189, 248, 0.08);
     }
 
     .word.active {
@@ -387,42 +362,26 @@
       font-weight: 700;
       transform: scale(1.06);
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
-      filter: none !important;
-      opacity: 1 !important;
     }
 
-    /* Modo Listening Cego: borra palavras futuras até serem faladas */
-    .karaoke-text.blind-mode .word:not(.spoken):not(.active) {
-      filter: blur(7px);
-      opacity: 0.45;
-      user-select: none;
+    .blind-mode .word:not(.passed):not(.active) {
+      filter: blur(6px);
+      opacity: 0.32;
     }
 
-    .karaoke-text.blind-mode .word:not(.spoken):not(.active):hover {
-      filter: blur(0px);
-      opacity: 1;
-    }
-
-    .hint-bar {
-      margin-top: 1.25rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(39, 53, 73, 0.7);
-      font-size: 0.83rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.5rem;
+    .blind-mode .word:not(.passed):not(.active):hover {
+      filter: blur(0);
+      opacity: 0.9;
     }
 
     .translation-box {
       display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem 1.35rem;
-      color: var(--muted);
-      font-size: 0.96rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border);
+      color: #94a3b8;
+      font-size: 0.98rem;
+      line-height: 1.7;
     }
 
     .translation-box.visible {
@@ -430,234 +389,304 @@
     }
 
     .translation-box h3 {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
       margin-bottom: 0.5rem;
     }
 
-    @media (max-width: 600px) {
+    .translation-box p {
+      margin-bottom: 0.75rem;
+    }
+
+    .translation-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hint-bar {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .warning {
+      display: none;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
       .stage {
-        padding: 1.25rem 1rem;
+        padding: 1.15rem;
       }
-      select {
-        max-width: 100%;
-        width: 100%;
+      .reading-area {
+        font-size: 1.15rem;
+        line-height: 2;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="./">← Voltar ao Painel de 4 Frases</a>
+      <span id="syncPill" class="sync-pill">Sincronia: aguardando reprodução</span>
+    </div>
+
     <header>
-      <div>
-        <h1>Painel Karaokê de Listening</h1>
-        <p>Acompanhe cada palavra falada em tempo real. Clique em qualquer palavra para ouvir a partir dela.</p>
-      </div>
-      <a class="nav-link" href="./index.html">← Painel de 4 Frases</a>
+      <h1>Leitura Interativa em Inglês (Karaokê)</h1>
+      <p>Acompanhe cada palavra destacada em tempo real. Clique em qualquer palavra do texto para começar a ouvir exatamente daquele ponto.</p>
     </header>
 
     <div id="unsupported" class="warning">
-      Seu navegador não suporta a Web Speech API. Abra esta página no Chrome, Edge ou Safari para usar o áudio.
+      Seu navegador não suporta síntese de voz (Web Speech API). Abra esta página no Chrome, Edge ou Safari.
     </div>
 
-    <div class="tabs" id="lessonTabs"></div>
+    <div class="tabs" id="tabsBar"></div>
 
-    <div id="customBox" class="custom-box">
-      <label for="customTextarea">Cole ou digite seu texto em inglês:</label>
-      <textarea id="customTextarea" placeholder="Paste any English paragraph here to practice listening with word-by-word karaoke highlighting..."></textarea>
-      <button id="loadCustomBtn" class="primary" type="button">Carregar texto no Karaokê</button>
-    </div>
-
-    <section class="controls-panel" aria-label="Controles de reprodução">
+    <section id="customPanel" class="custom-panel">
+      <label for="customTextarea">Cole ou digite seu próprio texto em inglês abaixo:</label>
+      <textarea id="customTextarea" placeholder="Ex: Learning English takes patience and daily practice. Listen carefully to each word and repeat out loud..."></textarea>
       <div class="controls-row">
-        <button id="playPauseBtn" class="primary" type="button">▶ Reproduzir</button>
-        <button id="restartBtn" type="button">↺ Reiniciar</button>
-        <button id="stopBtn" class="danger" type="button">■ Parar</button>
+        <button id="applyCustomBtn" class="primary" type="button">Carregar no Karaokê</button>
+      </div>
+    </section>
 
-        <div class="speed-group" role="group" aria-label="Velocidade">
-          <button type="button" class="speed-btn" data-rate="0.65">0.65x</button>
-          <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
-          <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
-          <button type="button" class="speed-btn" data-rate="1.15">1.15x</button>
-          <button type="button" class="speed-btn" data-rate="1.3">1.3x</button>
-        </div>
-
+    <section class="controls-card">
+      <div class="controls-row">
+        <button id="playPauseBtn" class="primary" type="button">▶ Iniciar</button>
+        <button id="prevSentenceBtn" type="button" title="Frase anterior (←)">⏮ Frase</button>
+        <button id="repeatSentenceBtn" type="button" title="Repetir frase atual">↺ Repetir</button>
+        <button id="nextSentenceBtn" type="button" title="Próxima frase (→)">⏭ Frase</button>
+        <button id="stopBtn" class="danger" type="button" title="Reiniciar (R)">■ Zerar</button>
         <div class="spacer"></div>
-
-        <button id="loopBtn" type="button" title="Repetir texto automaticamente">🔁 Loop: Off</button>
+        <button id="loopBtn" type="button">🔁 Loop: Off</button>
       </div>
 
       <div class="controls-row">
-        <label for="voiceSelect" style="font-size: 0.85rem; color: var(--muted);">Voz:</label>
+        <span class="control-label">Velocidade:</span>
+        <select id="rateSelect" aria-label="Velocidade da leitura">
+          <option value="0.6">0.6x (Muito lento)</option>
+          <option value="0.75">0.75x (Lento)</option>
+          <option value="0.9">0.9x (Moderado)</option>
+          <option value="1" selected>1.0x (Normal)</option>
+          <option value="1.15">1.15x (Rápido)</option>
+          <option value="1.25">1.25x (Desafio)</option>
+        </select>
+
+        <span class="control-label" style="margin-left: 0.35rem;">Voz:</span>
         <select id="voiceSelect" aria-label="Selecionar voz em inglês"></select>
 
         <div class="spacer"></div>
 
-        <button id="clickModeBtn" type="button" title="Alterna o comportamento ao clicar em uma palavra">Clique: Ler daqui</button>
-        <button id="blindBtn" type="button" title="Borra palavras futuras até serem faladas">👁 Modo Cego: Off</button>
-        <button id="translationBtn" type="button">Tradução</button>
+        <button id="blindModeBtn" type="button" title="Desfoca as palavras futuras até serem faladas">👁 Listening Cego</button>
+        <button id="translationBtn" type="button">🇧🇷 Tradução</button>
       </div>
 
       <div class="progress-wrap">
-        <span id="wordCounter">0 / 0 palavras</span>
-        <div class="progress-bar">
+        <div class="progress-track">
           <div id="progressFill" class="progress-fill"></div>
         </div>
-        <span id="syncBadge" class="sync-badge">Sincronia: pronta</span>
+        <span id="progressStats" class="progress-stats">Palavra 0 / 0</span>
       </div>
     </section>
 
     <main class="stage">
       <div class="stage-header">
         <h2 id="stageTitle" class="stage-title"></h2>
-        <span id="stageLevel" class="stage-meta"></span>
+        <span id="stageLevel" class="stage-level"></span>
       </div>
-      <div id="karaokeText" class="karaoke-text"></div>
-      <div class="hint-bar">
-        <span id="clickHint">Dica: clique em qualquer palavra para começar a leitura a partir dela.</span>
-        <span>Atalho: barra de espaço (Play/Pausar)</span>
+
+      <div id="readingArea" class="reading-area"></div>
+
+      <div id="translationBox" class="translation-box">
+        <h3>Tradução de Apoio</h3>
+        <div id="translationContent"></div>
       </div>
     </main>
 
-    <section id="translationBox" class="translation-box">
-      <h3>Tradução em Português</h3>
-      <div id="translationContent"></div>
-    </section>
+    <div class="hint-bar">
+      <span>Dica: clique em qualquer palavra para pular direto para ela.</span>
+      <span>Atalhos: <span class="kbd">Espaço</span> Play/Pausar · <span class="kbd">←</span>/<span class="kbd">→</span> Frase · <span class="kbd">R</span> Zerar</span>
+    </div>
   </div>
 
   <script>
-    const lessons = [
+    const PASSAGES = [
       {
-        id: "morning",
+        id: "routine",
         tab: "A2 · Rotina Matinal",
-        title: "A Productive Morning Routine",
-        level: "Nível A2 · Iniciante",
-        paragraphs: [
-          "Every morning, I wake up at six thirty and drink a large glass of cold water. Before checking my phone, I open the window to get some fresh air and stretch for five minutes.",
-          "Then I make a cup of black coffee and review my three most important tasks for the day. Starting slowly helps me stay calm, focused, and ready for work."
-        ],
+        title: "A Quiet Morning Routine",
+        level: "Nível A2 · Básico",
+        text: [
+          "Every morning, Daniel wakes up at six thirty before the city gets noisy. He opens the window, drinks a tall glass of cold water, and stretches his arms for five minutes.",
+          "While the coffee brews in the kitchen, he listens to a short English podcast. He does not worry about catching every single word. Instead, he focuses on the rhythm and repeats useful phrases out loud."
+        ].join("\n\n"),
         translation: [
-          "Todas as manhãs, eu acordo às seis e meia e bebo um copo grande de água gelada. Antes de checar meu celular, abro a janela para pegar um pouco de ar fresco e me alongo por cinco minutos.",
-          "Depois eu faço uma xícara de café preto e reviso minhas três tarefas mais importantes do dia. Começar devagar me ajuda a manter a calma, o foco e a disposição para o trabalho."
+          "Todas as manhãs, Daniel acorda às seis e meia antes que a cidade fique barulhenta. Ele abre a janela, bebe um copo alto de água gelada e alonga os braços por cinco minutos.",
+          "Enquanto o café passa na cozinha, ele escuta um podcast curto em inglês. Ele não se preocupa em entender cada palavra isolada. Em vez disso, foca no ritmo e repete frases úteis em voz alta."
         ]
       },
       {
-        id: "coffee",
-        tab: "B1 · No Café",
-        title: "Working From a Local Coffee Shop",
+        id: "habits",
+        tab: "B1 · Hábitos e Cérebro",
+        title: "How Small Habits Build Fluency",
         level: "Nível B1 · Intermediário",
-        paragraphs: [
-          "Sometimes a change of scenery is the best way to beat procrastination. Last Tuesday, I packed my laptop and walked to a quiet coffee shop near the central park.",
-          "The soft background music and the smell of freshly roasted beans immediately improved my concentration. Within two hours, I finished a report that I had been putting off all week."
-        ],
+        text: [
+          "Most people believe that learning a new language requires hours of intense study every weekend. In reality, your brain responds much better to short, consistent sessions spread throughout the week.",
+          "When you listen and read at the same time, you connect the written shape of a word with its real sound. Over time, common patterns start to feel automatic, and native speakers gradually sound slower and clearer."
+        ].join("\n\n"),
         translation: [
-          "Às vezes, uma mudança de ambiente é a melhor forma de vencer a procrastinação. Na terça-feira passada, guardei meu notebook e fui a pé até uma cafeteria tranquila perto do parque central.",
-          "A música suave ao fundo e o cheiro de grãos recém-torrados melhoraram minha concentração imediatamente. Em duas horas, terminei um relatório que eu vinha adiando a semana inteira."
+          "A maioria das pessoas acredita que aprender um novo idioma exige horas de estudo intenso todo fim de semana. Na realidade, seu cérebro responde muito melhor a sessões curtas e consistentes ao longo da semana.",
+          "Quando você ouve e lê ao mesmo tempo, conecta a forma escrita de uma palavra ao seu som real. Com o tempo, padrões comuns passam a parecer automáticos, e falantes nativos gradualmente soam mais lentos e claros."
         ]
       },
       {
-        id: "listening",
-        tab: "B2 · Como Treinar o Ouvido",
-        title: "Why Active Listening Accelerates Fluency",
-        level: "Nível B2 · Intermediário-Avançado",
-        paragraphs: [
-          "Many language learners assume that understanding native speakers requires memorizing thousands of rare words. In reality, spoken English relies heavily on rhythm, connected speech, and familiar phrases spoken at natural speed.",
-          "When you follow a transcript word by word while listening, your brain bridges the gap between spelling and sound. Repeating short passages aloud trains both your ears and your pronunciation at the same time."
-        ],
+        id: "focus",
+        tab: "B2 · Foco Profundo",
+        title: "The Art of Deep Focus",
+        level: "Nível B2 · Interm.-Avançado",
+        text: [
+          "Modern notifications are carefully engineered to hijack our attention every few minutes. Each tiny interruption seems harmless on its own, yet switching tasks repeatedly drains mental energy and weakens long-term memory.",
+          "Protecting a single uninterrupted hour each day can transform the quality of your work. Put your phone in another room, choose one clear objective, and allow your mind to settle into steady, deliberate concentration."
+        ].join("\n\n"),
         translation: [
-          "Muitos estudantes de idiomas presumem que entender falantes nativos exige memorizar milhares de palavras raras. Na realidade, o inglês falado depende muito de ritmo, fala conectada e expressões familiares ditas em velocidade natural.",
-          "Quando você acompanha uma transcrição palavra por palavra enquanto ouve, seu cérebro cria a ponte entre a escrita e o som. Repetir trechos curtos em voz alta treina tanto seus ouvidos quanto sua pronúncia ao mesmo tempo."
+          "As notificações modernas são cuidadosamente projetadas para sequestrar nossa atenção a cada poucos minutos. Cada pequena interrupção parece inofensiva isoladamente, mas alternar tarefas repetidamente esgota a energia mental e enfraquece a memória de longo prazo.",
+          "Proteger uma única hora ininterrupta por dia pode transformar a qualidade do seu trabalho. Deixe o celular em outro cômodo, escolha um objetivo claro e permita que sua mente entre em concentração constante e deliberada."
         ]
       },
       {
         id: "custom",
         tab: "✎ Texto Próprio",
         title: "Seu Texto Personalizado",
-        level: "Modo Personalizado",
-        paragraphs: [
-          "You can paste any English article, dialogue, or study notes above and click load. Every single word will highlight automatically as it is spoken."
-        ],
-        translation: [
-          "Você pode colar qualquer artigo, diálogo ou anotação de estudo em inglês acima e clicar em carregar. Cada palavra será destacada automaticamente enquanto for falada."
-        ]
+        level: "Modo Livre",
+        text: "Paste any English article, dialogue, or study note in the box above, then press Play to follow every word in karaoke mode.",
+        translation: ["Cole qualquer texto em inglês no campo acima para treinar com acompanhamento palavra por palavra."]
       }
     ];
 
     const hasSpeech = "speechSynthesis" in window;
     const unsupportedEl = document.getElementById("unsupported");
+    const tabsBar = document.getElementById("tabsBar");
+    const customPanel = document.getElementById("customPanel");
+    const customTextarea = document.getElementById("customTextarea");
+    const applyCustomBtn = document.getElementById("applyCustomBtn");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageLevel = document.getElementById("stageLevel");
+    const readingArea = document.getElementById("readingArea");
+    const translationBox = document.getElementById("translationBox");
+    const translationContent = document.getElementById("translationContent");
+    const syncPill = document.getElementById("syncPill");
+
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const prevSentenceBtn = document.getElementById("prevSentenceBtn");
+    const repeatSentenceBtn = document.getElementById("repeatSentenceBtn");
+    const nextSentenceBtn = document.getElementById("nextSentenceBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const loopBtn = document.getElementById("loopBtn");
+    const rateSelect = document.getElementById("rateSelect");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const blindModeBtn = document.getElementById("blindModeBtn");
+    const translationBtn = document.getElementById("translationBtn");
+    const progressFill = document.getElementById("progressFill");
+    const progressStats = document.getElementById("progressStats");
+
     if (!hasSpeech) {
       unsupportedEl.style.display = "block";
     }
 
-    const lessonTabsEl = document.getElementById("lessonTabs");
-    const customBoxEl = document.getElementById("customBox");
-    const customTextareaEl = document.getElementById("customTextarea");
-    const loadCustomBtn = document.getElementById("loadCustomBtn");
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const restartBtn = document.getElementById("restartBtn");
-    const stopBtn = document.getElementById("stopBtn");
-    const loopBtn = document.getElementById("loopBtn");
-    const voiceSelect = document.getElementById("voiceSelect");
-    const clickModeBtn = document.getElementById("clickModeBtn");
-    const blindBtn = document.getElementById("blindBtn");
-    const translationBtn = document.getElementById("translationBtn");
-    const stageTitleEl = document.getElementById("stageTitle");
-    const stageLevelEl = document.getElementById("stageLevel");
-    const karaokeTextEl = document.getElementById("karaokeText");
-    const wordCounterEl = document.getElementById("wordCounter");
-    const progressFillEl = document.getElementById("progressFill");
-    const syncBadgeEl = document.getElementById("syncBadge");
-    const clickHintEl = document.getElementById("clickHint");
-    const translationBoxEl = document.getElementById("translationBox");
-    const translationContentEl = document.getElementById("translationContent");
+    let currentPassage = PASSAGES[0];
+    let normalizedText = "";
+    let tokens = [];
+    let sentences = [];
+    let wordElements = [];
 
-    let currentLessonId = lessons[0].id;
     let availableVoices = [];
-    let rate = 1.0;
-    let isLooping = false;
-    let clickSpeaksSingleWord = false;
     let isPlaying = false;
     let isPaused = false;
-
-    // Estrutura de sentenças e palavras com offsets exatos
-    let sentences = []; // [{ text, paragraphIndex, words: [{ globalIdx, text, start, end, el }] }]
-    let allWords = [];  // referência plana a todos os objetos de palavra
-    let currentGlobalWordIdx = 0;
+    let loopEnabled = false;
+    let currentWordIdx = -1;
     let playbackToken = 0;
     let fallbackTimer = null;
+    let watchdogTimer = null;
+    let activeUtterance = null;
+
+    function setSyncStatus(mode) {
+      syncPill.className = "sync-pill";
+      if (mode === "exact") {
+        syncPill.textContent = "Sincronia: Exata (palavra a palavra)";
+        syncPill.classList.add("exact");
+      } else if (mode === "estimated") {
+        syncPill.textContent = "Sincronia: Estimada por frase";
+        syncPill.classList.add("estimated");
+      } else {
+        syncPill.textContent = "Sincronia: aguardando reprodução";
+      }
+    }
+
+    function clearTimers() {
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      if (watchdogTimer) {
+        clearTimeout(watchdogTimer);
+        watchdogTimer = null;
+      }
+    }
 
     function loadVoices() {
       if (!hasSpeech) return;
-      const voices = window.speechSynthesis.getVoices();
-      const english = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
-      const list = english.length > 0 ? english : voices;
+      const all = window.speechSynthesis.getVoices();
+      const enVoices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
 
-      // Prioriza vozes locais (melhor suporte a eventos onboundary palavra-por-palavra)
-      availableVoices = [...list].sort((a, b) => {
-        if (a.localService !== b.localService) return a.localService ? -1 : 1;
-        const aUS = a.lang.toLowerCase() === "en-us" ? 0 : 1;
-        const bUS = b.lang.toLowerCase() === "en-us" ? 0 : 1;
-        return aUS - bUS;
+      enVoices.sort((a, b) => {
+        const aLocal = a.localService ? 1 : 0;
+        const bLocal = b.localService ? 1 : 0;
+        if (aLocal !== bLocal) return bLocal - aLocal;
+        const aUS = a.lang.toLowerCase() === "en-us" ? 1 : 0;
+        const bUS = b.lang.toLowerCase() === "en-us" ? 1 : 0;
+        if (aUS !== bUS) return bUS - aUS;
+        return a.name.localeCompare(b.name);
       });
 
+      availableVoices = enVoices.length > 0 ? enVoices : all;
       const prevValue = voiceSelect.value;
       voiceSelect.innerHTML = "";
 
       if (availableVoices.length === 0) {
         const opt = document.createElement("option");
         opt.value = "";
-        opt.textContent = "Padrão do navegador (en-US)";
+        opt.textContent = "Padrão (en-US)";
         voiceSelect.appendChild(opt);
         return;
       }
 
-      availableVoices.forEach((voice, i) => {
+      availableVoices.forEach((voice, idx) => {
         const opt = document.createElement("option");
-        opt.value = String(i);
-        const tag = voice.localService ? "★ " : "";
-        opt.textContent = `${tag}${voice.name} (${voice.lang})`;
+        opt.value = String(idx);
+        const tag = voice.localService ? "local" : "online";
+        opt.textContent = `${voice.name} (${voice.lang} · ${tag})`;
         voiceSelect.appendChild(opt);
       });
 
@@ -673,454 +702,424 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    function splitIntoSentences(paragraph) {
-      const matches = paragraph.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
-      if (!matches) return [];
-      return matches.map((s) => s.trim()).filter(Boolean);
-    }
+    function parseAndRenderPassage(passage) {
+      stopPlayback(true);
+      currentPassage = passage;
 
-    function parseParagraphs(paragraphs) {
+      stageTitle.textContent = passage.title;
+      stageLevel.textContent = passage.level;
+
+      const paragraphs = passage.text
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter((p) => p.length > 0);
+
+      normalizedText = paragraphs.join("\n\n");
+      tokens = [];
       sentences = [];
-      allWords = [];
-      let globalIdx = 0;
+      wordElements = [];
+      readingArea.innerHTML = "";
+
+      let offset = 0;
+      let currentSentenceStart = 0;
 
       paragraphs.forEach((para, pIdx) => {
-        const parts = splitIntoSentences(para);
-        parts.forEach((sentenceText) => {
-          const words = [];
-          const regex = /\S+/g;
-          let match;
-          while ((match = regex.exec(sentenceText)) !== null) {
-            const wordObj = {
-              globalIdx,
-              sentenceIdx: sentences.length,
-              text: match[0],
-              start: match.index,
-              end: match.index + match[0].length,
-              el: null
-            };
-            words.push(wordObj);
-            allWords.push(wordObj);
-            globalIdx += 1;
+        const pEl = document.createElement("p");
+        pEl.className = "reading-paragraph";
+
+        const regex = /\S+/g;
+        let match;
+        let firstInPara = true;
+
+        while ((match = regex.exec(para)) !== null) {
+          if (!firstInPara) {
+            pEl.appendChild(document.createTextNode(" "));
           }
-          if (words.length > 0) {
-            sentences.push({
-              text: sentenceText,
-              paragraphIndex: pIdx,
-              words
-            });
-          }
-        });
-      });
-    }
+          firstInPara = false;
 
-    function renderLesson(lesson) {
-      stopPlayback(true);
-      stageTitleEl.textContent = lesson.title;
-      stageLevelEl.textContent = lesson.level;
+          const tokenIdx = tokens.length;
+          const wordText = match[0];
+          const start = offset + match.index;
+          const end = start + wordText.length;
 
-      parseParagraphs(lesson.paragraphs);
-      karaokeTextEl.innerHTML = "";
+          tokens.push({
+            index: tokenIdx,
+            text: wordText,
+            start,
+            end,
+            paraIndex: pIdx
+          });
 
-      const paragraphEls = new Map();
-      sentences.forEach((sent) => {
-        if (!paragraphEls.has(sent.paragraphIndex)) {
-          const pEl = document.createElement("p");
-          pEl.className = "paragraph";
-          paragraphEls.set(sent.paragraphIndex, pEl);
-          karaokeTextEl.appendChild(pEl);
-        }
-        const pEl = paragraphEls.get(sent.paragraphIndex);
-
-        sent.words.forEach((w) => {
           const span = document.createElement("span");
           span.className = "word";
-          span.textContent = w.text;
-          span.dataset.idx = String(w.globalIdx);
-          span.addEventListener("click", () => handleWordClick(w));
-          w.el = span;
+          span.textContent = wordText;
+          span.dataset.idx = String(tokenIdx);
+          span.addEventListener("click", () => {
+            playFromToken(tokenIdx);
+          });
+
           pEl.appendChild(span);
-          pEl.appendChild(document.createTextNode(" "));
-        });
-      });
+          wordElements.push(span);
 
-      translationContentEl.innerHTML = lesson.translation
-        .map((t) => `<p style="margin-bottom:0.65rem;">${t}</p>`)
-        .join("");
-
-      updateProgress(0, false);
-      setSyncBadge("ready");
-    }
-
-    function setSyncBadge(mode) {
-      syncBadgeEl.classList.remove("native", "estimated");
-      if (mode === "native") {
-        syncBadgeEl.textContent = "Sincronia: palavra exata";
-        syncBadgeEl.classList.add("native");
-      } else if (mode === "estimated") {
-        syncBadgeEl.textContent = "Sincronia: ritmo estimado";
-        syncBadgeEl.classList.add("estimated");
-      } else {
-        syncBadgeEl.textContent = "Sincronia: pronta";
-      }
-    }
-
-    function clearFallbackTimer() {
-      if (fallbackTimer) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
-    }
-
-    function highlightWord(globalIdx, shouldScroll = true) {
-      if (globalIdx < 0 || globalIdx >= allWords.length) return;
-      currentGlobalWordIdx = globalIdx;
-
-      allWords.forEach((w, idx) => {
-        if (!w.el) return;
-        w.el.classList.remove("active", "spoken");
-        if (idx < globalIdx) {
-          w.el.classList.add("spoken");
-        } else if (idx === globalIdx) {
-          w.el.classList.add("active");
+          if (/[.!?]["'”’)\]]*$/.test(wordText)) {
+            sentences.push({
+              startTokenIdx: currentSentenceStart,
+              endTokenIdx: tokenIdx
+            });
+            currentSentenceStart = tokenIdx + 1;
+          }
         }
+
+        if (currentSentenceStart < tokens.length) {
+          sentences.push({
+            startTokenIdx: currentSentenceStart,
+            endTokenIdx: tokens.length - 1
+          });
+          currentSentenceStart = tokens.length;
+        }
+
+        readingArea.appendChild(pEl);
+        offset += para.length + 2;
       });
 
-      const activeEl = allWords[globalIdx].el;
-      if (shouldScroll && activeEl) {
-        activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      translationContent.innerHTML = "";
+      (passage.translation || []).forEach((tr) => {
+        const p = document.createElement("p");
+        p.textContent = tr;
+        translationContent.appendChild(p);
+      });
 
-      updateProgress(globalIdx + 1, true);
+      updateProgressUI(-1);
     }
 
-    function updateProgress(spokenCount, active) {
-      const total = allWords.length;
-      const clamped = Math.min(spokenCount, total);
-      wordCounterEl.textContent = `${clamped} / ${total} palavras`;
-      const pct = total > 0 ? (clamped / total) * 100 : 0;
-      progressFillEl.style.width = `${pct}%`;
-      if (!active && spokenCount === 0) {
-        allWords.forEach((w) => w.el && w.el.classList.remove("active", "spoken"));
+    function updateProgressUI(activeIdx) {
+      const total = tokens.length;
+      const shown = activeIdx >= 0 ? activeIdx + 1 : 0;
+      const pct = total > 0 ? Math.round((shown / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+      progressStats.textContent = `Palavra ${shown} / ${total}`;
+    }
+
+    function highlightWord(idx) {
+      if (idx < 0 || idx >= wordElements.length) return;
+      currentWordIdx = idx;
+
+      for (let i = 0; i < wordElements.length; i++) {
+        const el = wordElements[i];
+        if (i < idx) {
+          el.classList.add("passed");
+          el.classList.remove("active");
+        } else if (i === idx) {
+          el.classList.remove("passed");
+          el.classList.add("active");
+        } else {
+          el.classList.remove("passed");
+          el.classList.remove("active");
+        }
+      }
+
+      updateProgressUI(idx);
+
+      const activeEl = wordElements[idx];
+      const rect = activeEl.getBoundingClientRect();
+      if (rect.top < 110 || rect.bottom > window.innerHeight - 90) {
+        activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
 
-    function updatePlayButton() {
+    function findSentenceIndexForToken(tokenIdx) {
+      const safeIdx = Math.max(0, tokenIdx);
+      for (let i = 0; i < sentences.length; i++) {
+        if (safeIdx >= sentences[i].startTokenIdx && safeIdx <= sentences[i].endTokenIdx) {
+          return i;
+        }
+      }
+      return 0;
+    }
+
+    function findTokenByGlobalChar(globalCharIdx, minIdx, maxIdx) {
+      for (let i = minIdx; i <= maxIdx; i++) {
+        if (globalCharIdx >= tokens[i].start && globalCharIdx < tokens[i].end) {
+          return i;
+        }
+      }
+      for (let i = minIdx; i <= maxIdx; i++) {
+        if (tokens[i].start >= globalCharIdx) {
+          return i;
+        }
+      }
+      return maxIdx;
+    }
+
+    function estimateWordDurationMs(wordText, rate) {
+      const cleanLen = wordText.replace(/[^a-zA-Z0-9]/g, "").length;
+      let ms = 115 + cleanLen * 44;
+      if (/[,;:]$/.test(wordText)) ms += 160;
+      if (/[.!?]["'”’)\]]*$/.test(wordText)) ms += 240;
+      return Math.max(120, ms / rate);
+    }
+
+    function updatePlayButtonUI() {
       if (isPlaying) {
         playPauseBtn.textContent = "⏸ Pausar";
-      } else if (isPaused) {
+      } else if (isPaused && currentWordIdx >= 0) {
         playPauseBtn.textContent = "▶ Continuar";
       } else {
-        playPauseBtn.textContent = "▶ Reproduzir";
+        playPauseBtn.textContent = "▶ Iniciar";
       }
     }
 
-    function getSelectedVoice() {
-      const idx = Number(voiceSelect.value);
-      if (!Number.isNaN(idx) && availableVoices[idx]) {
-        return availableVoices[idx];
-      }
-      return null;
-    }
-
-    function estimateWordMs(wordText, currentRate) {
-      const cleanLen = wordText.replace(/[^a-zA-Z0-9]/g, "").length;
-      const baseMs = Math.max(170, 95 + cleanLen * 52);
-      const commaPause = /[,;:]/.test(wordText) ? 160 : 0;
-      const endPause = /[.!?]$/.test(wordText) ? 240 : 0;
-      return (baseMs + commaPause + endPause) / currentRate;
-    }
-
-    function speakFromWord(startGlobalIdx) {
-      if (!hasSpeech || allWords.length === 0) return;
-
+    function stopPlayback(resetHighlight = true) {
       playbackToken += 1;
-      const myToken = playbackToken;
-      clearFallbackTimer();
-      window.speechSynthesis.cancel();
-
-      isPlaying = true;
+      clearTimers();
+      isPlaying = false;
       isPaused = false;
-      updatePlayButton();
+      activeUtterance = null;
 
-      const startWord = allWords[startGlobalIdx];
-      if (!startWord) {
-        stopPlayback(true);
-        return;
+      if (hasSpeech) {
+        window.speechSynthesis.cancel();
       }
 
-      speakSentenceFrom(startWord.sentenceIdx, startWord.start, myToken);
+      if (resetHighlight) {
+        currentWordIdx = -1;
+        wordElements.forEach((el) => {
+          el.classList.remove("active");
+          el.classList.remove("passed");
+        });
+        updateProgressUI(-1);
+        setSyncStatus("idle");
+      }
+
+      updatePlayButtonUI();
     }
 
-    function speakSentenceFrom(sentenceIdx, charOffsetInSentence, myToken) {
+    function pausePlayback() {
+      if (!isPlaying) return;
+      playbackToken += 1;
+      clearTimers();
+      isPlaying = false;
+      isPaused = true;
+      activeUtterance = null;
+      if (hasSpeech) {
+        window.speechSynthesis.cancel();
+      }
+      updatePlayButtonUI();
+    }
+
+    function speakChunkFrom(startTokenIdx, myToken) {
       if (myToken !== playbackToken) return;
-
-      if (sentenceIdx >= sentences.length) {
-        if (isLooping) {
-          speakSentenceFrom(0, 0, myToken);
-        } else {
-          // Marca todas como faladas ao concluir
-          allWords.forEach((w) => {
-            if (w.el) {
-              w.el.classList.remove("active");
-              w.el.classList.add("spoken");
-            }
-          });
-          updateProgress(allWords.length, true);
-          isPlaying = false;
-          isPaused = false;
-          currentGlobalWordIdx = 0;
-          updatePlayButton();
+      if (startTokenIdx >= tokens.length) {
+        if (loopEnabled && tokens.length > 0) {
+          speakChunkFrom(0, myToken);
+          return;
         }
+        wordElements.forEach((el) => {
+          el.classList.remove("active");
+          el.classList.add("passed");
+        });
+        updateProgressUI(tokens.length - 1);
+        isPlaying = false;
+        isPaused = false;
+        currentWordIdx = -1;
+        updatePlayButtonUI();
         return;
       }
 
+      const sentenceIdx = findSentenceIndexForToken(startTokenIdx);
       const sentence = sentences[sentenceIdx];
-      const sliceText = sentence.text.slice(charOffsetInSentence);
-      const remainingWords = sentence.words.filter((w) => w.start >= charOffsetInSentence);
+      const sliceStart = tokens[startTokenIdx].start;
+      const sliceEnd = tokens[sentence.endTokenIdx].end;
+      const chunkText = normalizedText.slice(sliceStart, sliceEnd);
+      const rate = parseFloat(rateSelect.value) || 1.0;
 
-      if (!sliceText.trim() || remainingWords.length === 0) {
-        speakSentenceFrom(sentenceIdx + 1, 0, myToken);
-        return;
-      }
-
-      const utterance = new SpeechSynthesisUtterance(sliceText);
+      const utterance = new SpeechSynthesisUtterance(chunkText);
       utterance.lang = "en-US";
       utterance.rate = rate;
 
-      const voice = getSelectedVoice();
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
+      const selectedVoiceIdx = Number(voiceSelect.value);
+      if (!Number.isNaN(selectedVoiceIdx) && availableVoices[selectedVoiceIdx]) {
+        utterance.voice = availableVoices[selectedVoiceIdx];
+        utterance.lang = availableVoices[selectedVoiceIdx].lang;
       }
 
+      activeUtterance = utterance;
       let nativeBoundaryFired = false;
 
-      function runFallbackStepper(localIndex) {
+      function scheduleFallbackStep(nextIdx) {
         if (myToken !== playbackToken || nativeBoundaryFired) return;
-        if (localIndex >= remainingWords.length) return;
-
-        setSyncBadge("estimated");
-        const w = remainingWords[localIndex];
-        highlightWord(w.globalIdx);
-
-        const delay = estimateWordMs(w.text, rate);
+        if (nextIdx > sentence.endTokenIdx) return;
+        highlightWord(nextIdx);
+        const delay = estimateWordDurationMs(tokens[nextIdx].text, rate);
         fallbackTimer = setTimeout(() => {
-          runFallbackStepper(localIndex + 1);
+          scheduleFallbackStep(nextIdx + 1);
         }, delay);
       }
 
       utterance.onstart = () => {
         if (myToken !== playbackToken) return;
-        highlightWord(remainingWords[0].globalIdx);
+        highlightWord(startTokenIdx);
 
-        // Se o navegador não disparar onboundary logo, ativa o temporizador estimado
-        clearFallbackTimer();
-        const firstWordDelay = estimateWordMs(remainingWords[0].text, rate);
-        fallbackTimer = setTimeout(() => {
-          if (!nativeBoundaryFired && myToken === playbackToken) {
-            runFallbackStepper(1);
+        const firstWordWait = estimateWordDurationMs(tokens[startTokenIdx].text, rate) + 120;
+        watchdogTimer = setTimeout(() => {
+          if (myToken !== playbackToken || nativeBoundaryFired) return;
+          setSyncStatus("estimated");
+          if (startTokenIdx + 1 <= sentence.endTokenIdx) {
+            scheduleFallbackStep(startTokenIdx + 1);
           }
-        }, firstWordDelay);
+        }, firstWordWait);
       };
 
       utterance.onboundary = (event) => {
         if (myToken !== playbackToken) return;
         if (event.name && event.name !== "word") return;
-
         nativeBoundaryFired = true;
-        clearFallbackTimer();
-        setSyncBadge("native");
+        clearTimers();
+        setSyncStatus("exact");
 
-        const absCharIndex = event.charIndex + charOffsetInSentence;
-        let matched = null;
-
-        for (let i = 0; i < sentence.words.length; i++) {
-          const w = sentence.words[i];
-          if (absCharIndex >= w.start && absCharIndex < w.end) {
-            matched = w;
-            break;
-          }
-          if (w.start >= absCharIndex) {
-            matched = w;
-            break;
-          }
-        }
-
-        if (matched) {
-          highlightWord(matched.globalIdx);
-        }
+        const globalChar = sliceStart + event.charIndex;
+        const matchedIdx = findTokenByGlobalChar(globalChar, startTokenIdx, sentence.endTokenIdx);
+        highlightWord(matchedIdx);
       };
 
       utterance.onend = () => {
-        clearFallbackTimer();
         if (myToken !== playbackToken) return;
+        clearTimers();
+        const nextSentenceFirstToken = sentence.endTokenIdx + 1;
         setTimeout(() => {
-          if (myToken === playbackToken) {
-            speakSentenceFrom(sentenceIdx + 1, 0, myToken);
-          }
-        }, 220);
+          speakChunkFrom(nextSentenceFirstToken, myToken);
+        }, 120);
       };
 
-      utterance.onerror = (e) => {
-        clearFallbackTimer();
-        if (e.error === "interrupted" || e.error === "canceled") return;
+      utterance.onerror = (err) => {
+        if (myToken !== playbackToken) return;
+        if (err && (err.error === "canceled" || err.error === "interrupted")) return;
+        clearTimers();
         isPlaying = false;
-        isPaused = false;
-        updatePlayButton();
+        isPaused = true;
+        updatePlayButtonUI();
       };
 
       window.speechSynthesis.speak(utterance);
     }
 
-    function pausePlayback() {
+    function playFromToken(tokenIdx) {
+      if (!hasSpeech || tokens.length === 0) return;
+      const clamped = Math.max(0, Math.min(tokenIdx, tokens.length - 1));
       playbackToken += 1;
-      clearFallbackTimer();
-      if (hasSpeech) {
-        window.speechSynthesis.cancel();
-      }
-      isPlaying = false;
-      isPaused = true;
-      updatePlayButton();
-    }
+      clearTimers();
+      window.speechSynthesis.cancel();
 
-    function stopPlayback(resetVisuals = true) {
-      playbackToken += 1;
-      clearFallbackTimer();
-      if (hasSpeech) {
-        window.speechSynthesis.cancel();
-      }
-      isPlaying = false;
+      isPlaying = true;
       isPaused = false;
-      currentGlobalWordIdx = 0;
-      if (resetVisuals) {
-        updateProgress(0, false);
-        setSyncBadge("ready");
-      }
-      updatePlayButton();
+      updatePlayButtonUI();
+
+      const myToken = playbackToken;
+      setTimeout(() => {
+        speakChunkFrom(clamped, myToken);
+      }, 45);
     }
 
-    function handleWordClick(wordObj) {
-      if (!hasSpeech) return;
-
-      if (clickSpeaksSingleWord) {
+    function togglePlayPause() {
+      if (isPlaying) {
         pausePlayback();
-        isPaused = false;
-        updatePlayButton();
-
-        const cleanWord = wordObj.text.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, "") || wordObj.text;
-        const utter = new SpeechSynthesisUtterance(cleanWord);
-        utter.lang = "en-US";
-        utter.rate = Math.min(rate, 0.95);
-        const voice = getSelectedVoice();
-        if (voice) {
-          utter.voice = voice;
-          utter.lang = voice.lang;
-        }
-        highlightWord(wordObj.globalIdx, false);
-        window.speechSynthesis.speak(utter);
       } else {
-        speakFromWord(wordObj.globalIdx);
+        const startIdx = isPaused && currentWordIdx >= 0 ? currentWordIdx : 0;
+        playFromToken(startIdx);
       }
+    }
+
+    function jumpSentence(delta) {
+      if (sentences.length === 0) return;
+      const curSent = currentWordIdx >= 0 ? findSentenceIndexForToken(currentWordIdx) : 0;
+      const targetSent = Math.max(0, Math.min(sentences.length - 1, curSent + delta));
+      playFromToken(sentences[targetSent].startTokenIdx);
     }
 
     function renderTabs() {
-      lessonTabsEl.innerHTML = "";
-      lessons.forEach((lesson) => {
+      tabsBar.innerHTML = "";
+      PASSAGES.forEach((p) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `tab-btn ${lesson.id === currentLessonId ? "active" : ""}`;
-        btn.textContent = lesson.tab;
+        btn.className = "tab-btn" + (p.id === currentPassage.id ? " active" : "");
+        btn.textContent = p.tab;
         btn.addEventListener("click", () => {
-          currentLessonId = lesson.id;
-          renderTabs();
-          customBoxEl.classList.toggle("open", lesson.id === "custom");
-          renderLesson(lesson);
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          customPanel.classList.toggle("open", p.id === "custom");
+          if (p.id === "custom" && !customTextarea.value.trim()) {
+            customTextarea.value = p.text;
+          }
+          parseAndRenderPassage(p);
         });
-        lessonTabsEl.appendChild(btn);
+        tabsBar.appendChild(btn);
       });
     }
 
-    loadCustomBtn.addEventListener("click", () => {
-      const raw = customTextareaEl.value.trim();
+    applyCustomBtn.addEventListener("click", () => {
+      const raw = customTextarea.value.trim();
       if (!raw) return;
-      const customLesson = lessons.find((l) => l.id === "custom");
-      customLesson.paragraphs = raw
-        .split(/\n+/)
-        .map((p) => p.trim())
-        .filter(Boolean);
-      customLesson.translation = ["Texto personalizado (tradução não disponível automaticamente)."];
-      renderLesson(customLesson);
+      const customObj = PASSAGES.find((p) => p.id === "custom");
+      customObj.text = raw;
+      customObj.translation = ["Texto personalizado carregado (sem tradução automática)."];
+      parseAndRenderPassage(customObj);
+      playFromToken(0);
     });
 
-    playPauseBtn.addEventListener("click", () => {
-      if (isPlaying) {
-        pausePlayback();
-      } else {
-        speakFromWord(isPaused ? currentGlobalWordIdx : 0);
-      }
-    });
-
-    restartBtn.addEventListener("click", () => {
-      speakFromWord(0);
-    });
-
-    stopBtn.addEventListener("click", () => {
-      stopPlayback(true);
-    });
-
-    document.querySelectorAll(".speed-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        rate = Number(btn.dataset.rate);
-        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        if (isPlaying) {
-          speakFromWord(currentGlobalWordIdx);
-        }
-      });
-    });
-
-    voiceSelect.addEventListener("change", () => {
-      if (isPlaying) {
-        speakFromWord(currentGlobalWordIdx);
-      }
-    });
+    playPauseBtn.addEventListener("click", togglePlayPause);
+    stopBtn.addEventListener("click", () => stopPlayback(true));
+    prevSentenceBtn.addEventListener("click", () => jumpSentence(-1));
+    repeatSentenceBtn.addEventListener("click", () => jumpSentence(0));
+    nextSentenceBtn.addEventListener("click", () => jumpSentence(1));
 
     loopBtn.addEventListener("click", () => {
-      isLooping = !isLooping;
-      loopBtn.textContent = isLooping ? "🔁 Loop: On" : "🔁 Loop: Off";
-      loopBtn.classList.toggle("active-toggle", isLooping);
+      loopEnabled = !loopEnabled;
+      loopBtn.textContent = loopEnabled ? "🔁 Loop: On" : "🔁 Loop: Off";
+      loopBtn.classList.toggle("active-toggle", loopEnabled);
     });
 
-    clickModeBtn.addEventListener("click", () => {
-      clickSpeaksSingleWord = !clickSpeaksSingleWord;
-      clickModeBtn.textContent = clickSpeaksSingleWord ? "Clique: Só a palavra" : "Clique: Ler daqui";
-      clickModeBtn.classList.toggle("active-toggle", clickSpeaksSingleWord);
-      clickHintEl.textContent = clickSpeaksSingleWord
-        ? "Dica: clique em qualquer palavra para ouvir a pronúncia isolada dela."
-        : "Dica: clique em qualquer palavra para começar a leitura a partir dela.";
-    });
-
-    blindBtn.addEventListener("click", () => {
-      const active = karaokeTextEl.classList.toggle("blind-mode");
-      blindBtn.textContent = active ? "👁 Modo Cego: On" : "👁 Modo Cego: Off";
-      blindBtn.classList.toggle("active-toggle", active);
+    blindModeBtn.addEventListener("click", () => {
+      const active = readingArea.classList.toggle("blind-mode");
+      blindModeBtn.classList.toggle("active-toggle", active);
     });
 
     translationBtn.addEventListener("click", () => {
-      const visible = translationBoxEl.classList.toggle("visible");
+      const visible = translationBox.classList.toggle("visible");
       translationBtn.classList.toggle("active-toggle", visible);
     });
 
+    rateSelect.addEventListener("change", () => {
+      if (isPlaying && currentWordIdx >= 0) {
+        playFromToken(currentWordIdx);
+      }
+    });
+
+    voiceSelect.addEventListener("change", () => {
+      if (isPlaying && currentWordIdx >= 0) {
+        playFromToken(currentWordIdx);
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && document.activeElement !== customTextareaEl) {
+      if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) {
+        return;
+      }
+      if (e.code === "Space") {
         e.preventDefault();
-        playPauseBtn.click();
+        togglePlayPause();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        jumpSentence(-1);
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        jumpSentence(1);
+      } else if (e.key === "r" || e.key === "R") {
+        e.preventDefault();
+        stopPlayback(true);
       }
     });
 
     renderTabs();
-    renderLesson(lessons[0]);
+    parseAndRenderPassage(PASSAGES[0]);
   </script>
 </body>
 </html>
