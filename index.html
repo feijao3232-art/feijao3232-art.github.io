@@ -3,9 +3,398 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heelo word</title>
+  <title>Painel de Frases em Inglês com Áudio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #26354d;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --active: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.1s ease, border-color 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.95rem;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #475569;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card.speaking {
+      border-color: var(--active);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .card.speaking .status-dot {
+      background: var(--active);
+      box-shadow: 0 0 8px var(--active);
+    }
+
+    .phrase-en {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .phrase-pt {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 0.45rem;
+    }
+
+    .hidden-translation .phrase-pt {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.55rem;
+      padding-top: 0.25rem;
+    }
+
+    .actions button {
+      flex: 1;
+      padding: 0.62rem 0.8rem;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .warning {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
 </head>
 <body>
-Heelo word
+  <main class="container">
+    <header>
+      <div>
+        <h1>Painel de Frases em Inglês</h1>
+        <p class="subtitle">Clique para ouvir cada frase em velocidade normal ou lenta.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn-primary" id="playAllBtn" type="button">Ouvir todas</button>
+        <button class="btn-secondary" id="toggleTransBtn" type="button">Ocultar traduções</button>
+      </div>
+    </header>
+
+    <section class="grid" id="cardsGrid"></section>
+
+    <div class="warning" id="unsupportedWarning">
+      Seu navegador não oferece suporte à síntese de voz (Web Speech API) para reprodução de áudio.
+    </div>
+
+    <footer>
+      Áudio gerado diretamente no navegador via Web Speech API (en-US).
+    </footer>
+  </main>
+
+  <script>
+    const phrases = [
+      {
+        tag: "Conversação",
+        en: "Could you please repeat that a bit more slowly?",
+        pt: "Você poderia repetir isso um pouco mais devagar, por favor?"
+      },
+      {
+        tag: "Trabalho",
+        en: "I'm working on a new project right now.",
+        pt: "Estou trabalhando em um novo projeto neste momento."
+      },
+      {
+        tag: "Reação",
+        en: "That makes a lot of sense, thank you.",
+        pt: "Isso faz muito sentido, obrigado."
+      },
+      {
+        tag: "Agenda",
+        en: "Let's schedule a quick call for tomorrow morning.",
+        pt: "Vamos agendar uma ligação rápida para amanhã de manhã."
+      }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const toggleTransBtn = document.getElementById("toggleTransBtn");
+    const warning = document.getElementById("unsupportedWarning");
+
+    const speechSupported = "speechSynthesis" in window;
+    if (!speechSupported) {
+      warning.style.display = "block";
+    }
+
+    let preferredVoice = null;
+    let playQueueActive = false;
+
+    function loadVoices() {
+      if (!speechSupported) return;
+      const voices = window.speechSynthesis.getVoices();
+      preferredVoice =
+        voices.find(v => v.lang === "en-US" && /Google|Samantha|Natural|Microsoft/i.test(v.name)) ||
+        voices.find(v => v.lang === "en-US") ||
+        voices.find(v => v.lang.startsWith("en")) ||
+        null;
+    }
+
+    if (speechSupported) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function clearActiveCards() {
+      document.querySelectorAll(".card.speaking").forEach(el => el.classList.remove("speaking"));
+    }
+
+    function speakPhrase(index, rate = 1.0, onComplete = null) {
+      if (!speechSupported) return;
+
+      window.speechSynthesis.cancel();
+      clearActiveCards();
+
+      const card = document.querySelector(`.card[data-index="${index}"]`);
+      const utterance = new SpeechSynthesisUtterance(phrases[index].en);
+      utterance.lang = "en-US";
+      utterance.rate = rate;
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      utterance.onstart = () => {
+        if (card) card.classList.add("speaking");
+      };
+
+      utterance.onend = () => {
+        if (card) card.classList.remove("speaking");
+        if (onComplete) onComplete();
+      };
+
+      utterance.onerror = () => {
+        if (card) card.classList.remove("speaking");
+        playQueueActive = false;
+        playAllBtn.textContent = "Ouvir todas";
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playAllSequentially() {
+      if (!speechSupported) return;
+
+      if (playQueueActive) {
+        playQueueActive = false;
+        window.speechSynthesis.cancel();
+        clearActiveCards();
+        playAllBtn.textContent = "Ouvir todas";
+        return;
+      }
+
+      playQueueActive = true;
+      playAllBtn.textContent = "Parar reprodução";
+
+      let current = 0;
+      function next() {
+        if (!playQueueActive || current >= phrases.length) {
+          playQueueActive = false;
+          playAllBtn.textContent = "Ouvir todas";
+          return;
+        }
+        speakPhrase(current, 1.0, () => {
+          current += 1;
+          if (playQueueActive) {
+            setTimeout(next, 350);
+          }
+        });
+      }
+      next();
+    }
+
+    phrases.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.index = index;
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="badge">${item.tag}</span>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+          <p class="phrase-en" style="margin-top: 0.85rem;">${item.en}</p>
+          <p class="phrase-pt">${item.pt}</p>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" type="button" data-action="normal">&#9654; Ouvir</button>
+          <button class="btn-secondary" type="button" data-action="slow">0.7x Lento</button>
+        </div>
+      `;
+
+      card.querySelector('[data-action="normal"]').addEventListener("click", () => {
+        playQueueActive = false;
+        playAllBtn.textContent = "Ouvir todas";
+        speakPhrase(index, 1.0);
+      });
+
+      card.querySelector('[data-action="slow"]').addEventListener("click", () => {
+        playQueueActive = false;
+        playAllBtn.textContent = "Ouvir todas";
+        speakPhrase(index, 0.7);
+      });
+
+      grid.appendChild(card);
+    });
+
+    playAllBtn.addEventListener("click", playAllSequentially);
+
+    toggleTransBtn.addEventListener("click", () => {
+      const hidden = grid.classList.toggle("hidden-translation");
+      toggleTransBtn.textContent = hidden ? "Mostrar traduções" : "Ocultar traduções";
+    });
+  </script>
 </body>
 </html>
