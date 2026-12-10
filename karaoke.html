@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karaokê de Listening em Inglês</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273549;
+      --text: #f8fafc;
+      --text-dim: #64748b;
+      --text-spoken: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --karaoke-bg: #facc15;
+      --karaoke-text: #0f172a;
+      --success: #34d399;
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+
+    .nav-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      background: var(--surface);
+      transition: border-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--accent);
+    }
+
+    .warning {
+      display: none;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .custom-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .custom-box.open {
+      display: block;
+    }
+
+    .custom-box label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .custom-box textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 0.52rem 0.95rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: #273549;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    button.active-toggle {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    button.danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    button.danger:hover {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: var(--danger);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg);
+      padding: 0.2rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .speed-btn {
+      padding: 0.32rem 0.55rem;
+      font-size: 0.78rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+    }
+
+    .speed-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .speed-btn.active {
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.48rem 0.7rem;
+      font-size: 0.85rem;
+      max-width: 260px;
+      cursor: pointer;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--karaoke-bg));
+      transition: width 0.15s ease;
+    }
+
+    .sync-badge {
+      font-size: 0.74rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sync-badge.native {
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .sync-badge.estimated {
+      color: var(--karaoke-bg);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stage-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .karaoke-text {
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      line-height: 2.05;
+      letter-spacing: 0.01em;
+    }
+
+    .paragraph {
+      margin-bottom: 1.15rem;
+    }
+
+    .paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    .word {
+      display: inline-block;
+      padding: 0.06rem 0.24rem;
+      margin: 0 0.04rem;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-dim);
+      transition: background 0.1s ease, color 0.1s ease, transform 0.1s ease, filter 0.18s ease;
+    }
+
+    .word:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .word.spoken {
+      color: var(--text-spoken);
+    }
+
+    .word.active {
+      background: var(--karaoke-bg);
+      color: var(--karaoke-text);
+      font-weight: 700;
+      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+      filter: none !important;
+      opacity: 1 !important;
+    }
+
+    /* Modo Listening Cego: borra palavras futuras até serem faladas */
+    .karaoke-text.blind-mode .word:not(.spoken):not(.active) {
+      filter: blur(7px);
+      opacity: 0.45;
+      user-select: none;
+    }
+
+    .karaoke-text.blind-mode .word:not(.spoken):not(.active):hover {
+      filter: blur(0px);
+      opacity: 1;
+    }
+
+    .hint-bar {
+      margin-top: 1.25rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(39, 53, 73, 0.7);
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .translation-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .translation-box.visible {
+      display: block;
+    }
+
+    .translation-box h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .stage {
+        padding: 1.25rem 1rem;
+      }
+      select {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Painel Karaokê de Listening</h1>
+        <p>Acompanhe cada palavra falada em tempo real. Clique em qualquer palavra para ouvir a partir dela.</p>
+      </div>
+      <a class="nav-link" href="./index.html">← Painel de 4 Frases</a>
+    </header>
+
+    <div id="unsupported" class="warning">
+      Seu navegador não suporta a Web Speech API. Abra esta página no Chrome, Edge ou Safari para usar o áudio.
+    </div>
+
+    <div class="tabs" id="lessonTabs"></div>
+
+    <div id="customBox" class="custom-box">
+      <label for="customTextarea">Cole ou digite seu texto em inglês:</label>
+      <textarea id="customTextarea" placeholder="Paste any English paragraph here to practice listening with word-by-word karaoke highlighting..."></textarea>
+      <button id="loadCustomBtn" class="primary" type="button">Carregar texto no Karaokê</button>
+    </div>
+
+    <section class="controls-panel" aria-label="Controles de reprodução">
+      <div class="controls-row">
+        <button id="playPauseBtn" class="primary" type="button">▶ Reproduzir</button>
+        <button id="restartBtn" type="button">↺ Reiniciar</button>
+        <button id="stopBtn" class="danger" type="button">■ Parar</button>
+
+        <div class="speed-group" role="group" aria-label="Velocidade">
+          <button type="button" class="speed-btn" data-rate="0.65">0.65x</button>
+          <button type="button" class="speed-btn" data-rate="0.8">0.8x</button>
+          <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+          <button type="button" class="speed-btn" data-rate="1.15">1.15x</button>
+          <button type="button" class="speed-btn" data-rate="1.3">1.3x</button>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button id="loopBtn" type="button" title="Repetir texto automaticamente">🔁 Loop: Off</button>
+      </div>
+
+      <div class="controls-row">
+        <label for="voiceSelect" style="font-size: 0.85rem; color: var(--muted);">Voz:</label>
+        <select id="voiceSelect" aria-label="Selecionar voz em inglês"></select>
+
+        <div class="spacer"></div>
+
+        <button id="clickModeBtn" type="button" title="Alterna o comportamento ao clicar em uma palavra">Clique: Ler daqui</button>
+        <button id="blindBtn" type="button" title="Borra palavras futuras até serem faladas">👁 Modo Cego: Off</button>
+        <button id="translationBtn" type="button">Tradução</button>
+      </div>
+
+      <div class="progress-wrap">
+        <span id="wordCounter">0 / 0 palavras</span>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="syncBadge" class="sync-badge">Sincronia: pronta</span>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div class="stage-header">
+        <h2 id="stageTitle" class="stage-title"></h2>
+        <span id="stageLevel" class="stage-meta"></span>
+      </div>
+      <div id="karaokeText" class="karaoke-text"></div>
+      <div class="hint-bar">
+        <span id="clickHint">Dica: clique em qualquer palavra para começar a leitura a partir dela.</span>
+        <span>Atalho: barra de espaço (Play/Pausar)</span>
+      </div>
+    </main>
+
+    <section id="translationBox" class="translation-box">
+      <h3>Tradução em Português</h3>
+      <div id="translationContent"></div>
+    </section>
+  </div>
+
+  <script>
+    const lessons = [
+      {
+        id: "morning",
+        tab: "A2 · Rotina Matinal",
+        title: "A Productive Morning Routine",
+        level: "Nível A2 · Iniciante",
+        paragraphs: [
+          "Every morning, I wake up at six thirty and drink a large glass of cold water. Before checking my phone, I open the window to get some fresh air and stretch for five minutes.",
+          "Then I make a cup of black coffee and review my three most important tasks for the day. Starting slowly helps me stay calm, focused, and ready for work."
+        ],
+        translation: [
+          "Todas as manhãs, eu acordo às seis e meia e bebo um copo grande de água gelada. Antes de checar meu celular, abro a janela para pegar um pouco de ar fresco e me alongo por cinco minutos.",
+          "Depois eu faço uma xícara de café preto e reviso minhas três tarefas mais importantes do dia. Começar devagar me ajuda a manter a calma, o foco e a disposição para o trabalho."
+        ]
+      },
+      {
+        id: "coffee",
+        tab: "B1 · No Café",
+        title: "Working From a Local Coffee Shop",
+        level: "Nível B1 · Intermediário",
+        paragraphs: [
+          "Sometimes a change of scenery is the best way to beat procrastination. Last Tuesday, I packed my laptop and walked to a quiet coffee shop near the central park.",
+          "The soft background music and the smell of freshly roasted beans immediately improved my concentration. Within two hours, I finished a report that I had been putting off all week."
+        ],
+        translation: [
+          "Às vezes, uma mudança de ambiente é a melhor forma de vencer a procrastinação. Na terça-feira passada, guardei meu notebook e fui a pé até uma cafeteria tranquila perto do parque central.",
+          "A música suave ao fundo e o cheiro de grãos recém-torrados melhoraram minha concentração imediatamente. Em duas horas, terminei um relatório que eu vinha adiando a semana inteira."
+        ]
+      },
+      {
+        id: "listening",
+        tab: "B2 · Como Treinar o Ouvido",
+        title: "Why Active Listening Accelerates Fluency",
+        level: "Nível B2 · Intermediário-Avançado",
+        paragraphs: [
+          "Many language learners assume that understanding native speakers requires memorizing thousands of rare words. In reality, spoken English relies heavily on rhythm, connected speech, and familiar phrases spoken at natural speed.",
+          "When you follow a transcript word by word while listening, your brain bridges the gap between spelling and sound. Repeating short passages aloud trains both your ears and your pronunciation at the same time."
+        ],
+        translation: [
+          "Muitos estudantes de idiomas presumem que entender falantes nativos exige memorizar milhares de palavras raras. Na realidade, o inglês falado depende muito de ritmo, fala conectada e expressões familiares ditas em velocidade natural.",
+          "Quando você acompanha uma transcrição palavra por palavra enquanto ouve, seu cérebro cria a ponte entre a escrita e o som. Repetir trechos curtos em voz alta treina tanto seus ouvidos quanto sua pronúncia ao mesmo tempo."
+        ]
+      },
+      {
+        id: "custom",
+        tab: "✎ Texto Próprio",
+        title: "Seu Texto Personalizado",
+        level: "Modo Personalizado",
+        paragraphs: [
+          "You can paste any English article, dialogue, or study notes above and click load. Every single word will highlight automatically as it is spoken."
+        ],
+        translation: [
+          "Você pode colar qualquer artigo, diálogo ou anotação de estudo em inglês acima e clicar em carregar. Cada palavra será destacada automaticamente enquanto for falada."
+        ]
+      }
+    ];
+
+    const hasSpeech = "speechSynthesis" in window;
+    const unsupportedEl = document.getElementById("unsupported");
+    if (!hasSpeech) {
+      unsupportedEl.style.display = "block";
+    }
+
+    const lessonTabsEl = document.getElementById("lessonTabs");
+    const customBoxEl = document.getElementById("customBox");
+    const customTextareaEl = document.getElementById("customTextarea");
+    const loadCustomBtn = document.getElementById("loadCustomBtn");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const loopBtn = document.getElementById("loopBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const clickModeBtn = document.getElementById("clickModeBtn");
+    const blindBtn = document.getElementById("blindBtn");
+    const translationBtn = document.getElementById("translationBtn");
+    const stageTitleEl = document.getElementById("stageTitle");
+    const stageLevelEl = document.getElementById("stageLevel");
+    const karaokeTextEl = document.getElementById("karaokeText");
+    const wordCounterEl = document.getElementById("wordCounter");
+    const progressFillEl = document.getElementById("progressFill");
+    const syncBadgeEl = document.getElementById("syncBadge");
+    const clickHintEl = document.getElementById("clickHint");
+    const translationBoxEl = document.getElementById("translationBox");
+    const translationContentEl = document.getElementById("translationContent");
+
+    let currentLessonId = lessons[0].id;
+    let availableVoices = [];
+    let rate = 1.0;
+    let isLooping = false;
+    let clickSpeaksSingleWord = false;
+    let isPlaying = false;
+    let isPaused = false;
+
+    // Estrutura de sentenças e palavras com offsets exatos
+    let sentences = []; // [{ text, paragraphIndex, words: [{ globalIdx, text, start, end, el }] }]
+    let allWords = [];  // referência plana a todos os objetos de palavra
+    let currentGlobalWordIdx = 0;
+    let playbackToken = 0;
+    let fallbackTimer = null;
+
+    function loadVoices() {
+      if (!hasSpeech) return;
+      const voices = window.speechSynthesis.getVoices();
+      const english = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const list = english.length > 0 ? english : voices;
+
+      // Prioriza vozes locais (melhor suporte a eventos onboundary palavra-por-palavra)
+      availableVoices = [...list].sort((a, b) => {
+        if (a.localService !== b.localService) return a.localService ? -1 : 1;
+        const aUS = a.lang.toLowerCase() === "en-us" ? 0 : 1;
+        const bUS = b.lang.toLowerCase() === "en-us" ? 0 : 1;
+        return aUS - bUS;
+      });
+
+      const prevValue = voiceSelect.value;
+      voiceSelect.innerHTML = "";
+
+      if (availableVoices.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Padrão do navegador (en-US)";
+        voiceSelect.appendChild(opt);
+        return;
+      }
+
+      availableVoices.forEach((voice, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        const tag = voice.localService ? "★ " : "";
+        opt.textContent = `${tag}${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      if (prevValue && Number(prevValue) < availableVoices.length) {
+        voiceSelect.value = prevValue;
+      } else {
+        voiceSelect.value = "0";
+      }
+    }
+
+    if (hasSpeech) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function splitIntoSentences(paragraph) {
+      const matches = paragraph.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
+      if (!matches) return [];
+      return matches.map((s) => s.trim()).filter(Boolean);
+    }
+
+    function parseParagraphs(paragraphs) {
+      sentences = [];
+      allWords = [];
+      let globalIdx = 0;
+
+      paragraphs.forEach((para, pIdx) => {
+        const parts = splitIntoSentences(para);
+        parts.forEach((sentenceText) => {
+          const words = [];
+          const regex = /\S+/g;
+          let match;
+          while ((match = regex.exec(sentenceText)) !== null) {
+            const wordObj = {
+              globalIdx,
+              sentenceIdx: sentences.length,
+              text: match[0],
+              start: match.index,
+              end: match.index + match[0].length,
+              el: null
+            };
+            words.push(wordObj);
+            allWords.push(wordObj);
+            globalIdx += 1;
+          }
+          if (words.length > 0) {
+            sentences.push({
+              text: sentenceText,
+              paragraphIndex: pIdx,
+              words
+            });
+          }
+        });
+      });
+    }
+
+    function renderLesson(lesson) {
+      stopPlayback(true);
+      stageTitleEl.textContent = lesson.title;
+      stageLevelEl.textContent = lesson.level;
+
+      parseParagraphs(lesson.paragraphs);
+      karaokeTextEl.innerHTML = "";
+
+      const paragraphEls = new Map();
+      sentences.forEach((sent) => {
+        if (!paragraphEls.has(sent.paragraphIndex)) {
+          const pEl = document.createElement("p");
+          pEl.className = "paragraph";
+          paragraphEls.set(sent.paragraphIndex, pEl);
+          karaokeTextEl.appendChild(pEl);
+        }
+        const pEl = paragraphEls.get(sent.paragraphIndex);
+
+        sent.words.forEach((w) => {
+          const span = document.createElement("span");
+          span.className = "word";
+          span.textContent = w.text;
+          span.dataset.idx = String(w.globalIdx);
+          span.addEventListener("click", () => handleWordClick(w));
+          w.el = span;
+          pEl.appendChild(span);
+          pEl.appendChild(document.createTextNode(" "));
+        });
+      });
+
+      translationContentEl.innerHTML = lesson.translation
+        .map((t) => `<p style="margin-bottom:0.65rem;">${t}</p>`)
+        .join("");
+
+      updateProgress(0, false);
+      setSyncBadge("ready");
+    }
+
+    function setSyncBadge(mode) {
+      syncBadgeEl.classList.remove("native", "estimated");
+      if (mode === "native") {
+        syncBadgeEl.textContent = "Sincronia: palavra exata";
+        syncBadgeEl.classList.add("native");
+      } else if (mode === "estimated") {
+        syncBadgeEl.textContent = "Sincronia: ritmo estimado";
+        syncBadgeEl.classList.add("estimated");
+      } else {
+        syncBadgeEl.textContent = "Sincronia: pronta";
+      }
+    }
+
+    function clearFallbackTimer() {
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+    }
+
+    function highlightWord(globalIdx, shouldScroll = true) {
+      if (globalIdx < 0 || globalIdx >= allWords.length) return;
+      currentGlobalWordIdx = globalIdx;
+
+      allWords.forEach((w, idx) => {
+        if (!w.el) return;
+        w.el.classList.remove("active", "spoken");
+        if (idx < globalIdx) {
+          w.el.classList.add("spoken");
+        } else if (idx === globalIdx) {
+          w.el.classList.add("active");
+        }
+      });
+
+      const activeEl = allWords[globalIdx].el;
+      if (shouldScroll && activeEl) {
+        activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      updateProgress(globalIdx + 1, true);
+    }
+
+    function updateProgress(spokenCount, active) {
+      const total = allWords.length;
+      const clamped = Math.min(spokenCount, total);
+      wordCounterEl.textContent = `${clamped} / ${total} palavras`;
+      const pct = total > 0 ? (clamped / total) * 100 : 0;
+      progressFillEl.style.width = `${pct}%`;
+      if (!active && spokenCount === 0) {
+        allWords.forEach((w) => w.el && w.el.classList.remove("active", "spoken"));
+      }
+    }
+
+    function updatePlayButton() {
+      if (isPlaying) {
+        playPauseBtn.textContent = "⏸ Pausar";
+      } else if (isPaused) {
+        playPauseBtn.textContent = "▶ Continuar";
+      } else {
+        playPauseBtn.textContent = "▶ Reproduzir";
+      }
+    }
+
+    function getSelectedVoice() {
+      const idx = Number(voiceSelect.value);
+      if (!Number.isNaN(idx) && availableVoices[idx]) {
+        return availableVoices[idx];
+      }
+      return null;
+    }
+
+    function estimateWordMs(wordText, currentRate) {
+      const cleanLen = wordText.replace(/[^a-zA-Z0-9]/g, "").length;
+      const baseMs = Math.max(170, 95 + cleanLen * 52);
+      const commaPause = /[,;:]/.test(wordText) ? 160 : 0;
+      const endPause = /[.!?]$/.test(wordText) ? 240 : 0;
+      return (baseMs + commaPause + endPause) / currentRate;
+    }
+
+    function speakFromWord(startGlobalIdx) {
+      if (!hasSpeech || allWords.length === 0) return;
+
+      playbackToken += 1;
+      const myToken = playbackToken;
+      clearFallbackTimer();
+      window.speechSynthesis.cancel();
+
+      isPlaying = true;
+      isPaused = false;
+      updatePlayButton();
+
+      const startWord = allWords[startGlobalIdx];
+      if (!startWord) {
+        stopPlayback(true);
+        return;
+      }
+
+      speakSentenceFrom(startWord.sentenceIdx, startWord.start, myToken);
+    }
+
+    function speakSentenceFrom(sentenceIdx, charOffsetInSentence, myToken) {
+      if (myToken !== playbackToken) return;
+
+      if (sentenceIdx >= sentences.length) {
+        if (isLooping) {
+          speakSentenceFrom(0, 0, myToken);
+        } else {
+          // Marca todas como faladas ao concluir
+          allWords.forEach((w) => {
+            if (w.el) {
+              w.el.classList.remove("active");
+              w.el.classList.add("spoken");
+            }
+          });
+          updateProgress(allWords.length, true);
+          isPlaying = false;
+          isPaused = false;
+          currentGlobalWordIdx = 0;
+          updatePlayButton();
+        }
+        return;
+      }
+
+      const sentence = sentences[sentenceIdx];
+      const sliceText = sentence.text.slice(charOffsetInSentence);
+      const remainingWords = sentence.words.filter((w) => w.start >= charOffsetInSentence);
+
+      if (!sliceText.trim() || remainingWords.length === 0) {
+        speakSentenceFrom(sentenceIdx + 1, 0, myToken);
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(sliceText);
+      utterance.lang = "en-US";
+      utterance.rate = rate;
+
+      const voice = getSelectedVoice();
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      }
+
+      let nativeBoundaryFired = false;
+
+      function runFallbackStepper(localIndex) {
+        if (myToken !== playbackToken || nativeBoundaryFired) return;
+        if (localIndex >= remainingWords.length) return;
+
+        setSyncBadge("estimated");
+        const w = remainingWords[localIndex];
+        highlightWord(w.globalIdx);
+
+        const delay = estimateWordMs(w.text, rate);
+        fallbackTimer = setTimeout(() => {
+          runFallbackStepper(localIndex + 1);
+        }, delay);
+      }
+
+      utterance.onstart = () => {
+        if (myToken !== playbackToken) return;
+        highlightWord(remainingWords[0].globalIdx);
+
+        // Se o navegador não disparar onboundary logo, ativa o temporizador estimado
+        clearFallbackTimer();
+        const firstWordDelay = estimateWordMs(remainingWords[0].text, rate);
+        fallbackTimer = setTimeout(() => {
+          if (!nativeBoundaryFired && myToken === playbackToken) {
+            runFallbackStepper(1);
+          }
+        }, firstWordDelay);
+      };
+
+      utterance.onboundary = (event) => {
+        if (myToken !== playbackToken) return;
+        if (event.name && event.name !== "word") return;
+
+        nativeBoundaryFired = true;
+        clearFallbackTimer();
+        setSyncBadge("native");
+
+        const absCharIndex = event.charIndex + charOffsetInSentence;
+        let matched = null;
+
+        for (let i = 0; i < sentence.words.length; i++) {
+          const w = sentence.words[i];
+          if (absCharIndex >= w.start && absCharIndex < w.end) {
+            matched = w;
+            break;
+          }
+          if (w.start >= absCharIndex) {
+            matched = w;
+            break;
+          }
+        }
+
+        if (matched) {
+          highlightWord(matched.globalIdx);
+        }
+      };
+
+      utterance.onend = () => {
+        clearFallbackTimer();
+        if (myToken !== playbackToken) return;
+        setTimeout(() => {
+          if (myToken === playbackToken) {
+            speakSentenceFrom(sentenceIdx + 1, 0, myToken);
+          }
+        }, 220);
+      };
+
+      utterance.onerror = (e) => {
+        clearFallbackTimer();
+        if (e.error === "interrupted" || e.error === "canceled") return;
+        isPlaying = false;
+        isPaused = false;
+        updatePlayButton();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function pausePlayback() {
+      playbackToken += 1;
+      clearFallbackTimer();
+      if (hasSpeech) {
+        window.speechSynthesis.cancel();
+      }
+      isPlaying = false;
+      isPaused = true;
+      updatePlayButton();
+    }
+
+    function stopPlayback(resetVisuals = true) {
+      playbackToken += 1;
+      clearFallbackTimer();
+      if (hasSpeech) {
+        window.speechSynthesis.cancel();
+      }
+      isPlaying = false;
+      isPaused = false;
+      currentGlobalWordIdx = 0;
+      if (resetVisuals) {
+        updateProgress(0, false);
+        setSyncBadge("ready");
+      }
+      updatePlayButton();
+    }
+
+    function handleWordClick(wordObj) {
+      if (!hasSpeech) return;
+
+      if (clickSpeaksSingleWord) {
+        pausePlayback();
+        isPaused = false;
+        updatePlayButton();
+
+        const cleanWord = wordObj.text.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, "") || wordObj.text;
+        const utter = new SpeechSynthesisUtterance(cleanWord);
+        utter.lang = "en-US";
+        utter.rate = Math.min(rate, 0.95);
+        const voice = getSelectedVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        }
+        highlightWord(wordObj.globalIdx, false);
+        window.speechSynthesis.speak(utter);
+      } else {
+        speakFromWord(wordObj.globalIdx);
+      }
+    }
+
+    function renderTabs() {
+      lessonTabsEl.innerHTML = "";
+      lessons.forEach((lesson) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn ${lesson.id === currentLessonId ? "active" : ""}`;
+        btn.textContent = lesson.tab;
+        btn.addEventListener("click", () => {
+          currentLessonId = lesson.id;
+          renderTabs();
+          customBoxEl.classList.toggle("open", lesson.id === "custom");
+          renderLesson(lesson);
+        });
+        lessonTabsEl.appendChild(btn);
+      });
+    }
+
+    loadCustomBtn.addEventListener("click", () => {
+      const raw = customTextareaEl.value.trim();
+      if (!raw) return;
+      const customLesson = lessons.find((l) => l.id === "custom");
+      customLesson.paragraphs = raw
+        .split(/\n+/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+      customLesson.translation = ["Texto personalizado (tradução não disponível automaticamente)."];
+      renderLesson(customLesson);
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        speakFromWord(isPaused ? currentGlobalWordIdx : 0);
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      speakFromWord(0);
+    });
+
+    stopBtn.addEventListener("click", () => {
+      stopPlayback(true);
+    });
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rate = Number(btn.dataset.rate);
+        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (isPlaying) {
+          speakFromWord(currentGlobalWordIdx);
+        }
+      });
+    });
+
+    voiceSelect.addEventListener("change", () => {
+      if (isPlaying) {
+        speakFromWord(currentGlobalWordIdx);
+      }
+    });
+
+    loopBtn.addEventListener("click", () => {
+      isLooping = !isLooping;
+      loopBtn.textContent = isLooping ? "🔁 Loop: On" : "🔁 Loop: Off";
+      loopBtn.classList.toggle("active-toggle", isLooping);
+    });
+
+    clickModeBtn.addEventListener("click", () => {
+      clickSpeaksSingleWord = !clickSpeaksSingleWord;
+      clickModeBtn.textContent = clickSpeaksSingleWord ? "Clique: Só a palavra" : "Clique: Ler daqui";
+      clickModeBtn.classList.toggle("active-toggle", clickSpeaksSingleWord);
+      clickHintEl.textContent = clickSpeaksSingleWord
+        ? "Dica: clique em qualquer palavra para ouvir a pronúncia isolada dela."
+        : "Dica: clique em qualquer palavra para começar a leitura a partir dela.";
+    });
+
+    blindBtn.addEventListener("click", () => {
+      const active = karaokeTextEl.classList.toggle("blind-mode");
+      blindBtn.textContent = active ? "👁 Modo Cego: On" : "👁 Modo Cego: Off";
+      blindBtn.classList.toggle("active-toggle", active);
+    });
+
+    translationBtn.addEventListener("click", () => {
+      const visible = translationBoxEl.classList.toggle("visible");
+      translationBtn.classList.toggle("active-toggle", visible);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.activeElement !== customTextareaEl) {
+        e.preventDefault();
+        playPauseBtn.click();
+      }
+    });
+
+    renderTabs();
+    renderLesson(lessons[0]);
+  </script>
+</body>
+</html>
