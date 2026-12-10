@@ -3,55 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Studio · Painéis Interativos de Listening</title>
+  <title>English Studio — Painéis Interativos de Inglês</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --bg-mesh-1: rgba(56, 189, 248, 0.16);
-      --bg-mesh-2: rgba(250, 204, 21, 0.11);
-      --bg-mesh-3: rgba(129, 140, 248, 0.14);
-      --surface: rgba(17, 24, 39, 0.74);
-      --surface-solid: #111827;
-      --surface-hover: rgba(30, 41, 59, 0.88);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --amber: #facc15;
-      --amber-text: #0f172a;
-      --emerald: #34d399;
-      --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
-      --pill-bg: rgba(15, 23, 42, 0.75);
-      --preview-bg: #0b1222;
+      --bg: #f6f8fc;
+      --bg-glow-1: rgba(56, 189, 248, 0.16);
+      --bg-glow-2: rgba(129, 140, 248, 0.14);
+      --bg-glow-3: rgba(251, 191, 36, 0.11);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.11);
+      --amber-bg: #fef08a;
+      --amber-text: #713f12;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 22px 48px rgba(37, 99, 235, 0.12);
     }
 
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-mesh-1: rgba(56, 189, 248, 0.18);
-      --bg-mesh-2: rgba(251, 191, 36, 0.16);
-      --bg-mesh-3: rgba(129, 140, 248, 0.14);
-      --surface: rgba(255, 255, 255, 0.84);
-      --surface-solid: #ffffff;
-      --surface-hover: rgba(255, 255, 255, 0.98);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(2, 132, 199, 0.45);
-      --text: #0f172a;
-      --text-soft: #334155;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --accent-2: #4f46e5;
-      --amber: #f59e0b;
-      --amber-text: #ffffff;
-      --emerald: #059669;
-      --shadow: 0 18px 45px -16px rgba(15, 23, 42, 0.14);
-      --pill-bg: rgba(241, 245, 249, 0.9);
-      --preview-bg: #f1f5f9;
+    [data-theme="dark"] {
+      --bg: #090e1a;
+      --bg-glow-1: rgba(56, 189, 248, 0.14);
+      --bg-glow-2: rgba(99, 102, 241, 0.16);
+      --bg-glow-3: rgba(250, 204, 21, 0.08);
+      --surface: rgba(17, 24, 39, 0.82);
+      --surface-solid: #111827;
+      --surface-subtle: #1e293b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.13);
+      --amber-bg: #facc15;
+      --amber-text: #0f172a;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 22px 48px rgba(56, 189, 248, 0.16);
     }
 
     * {
@@ -67,565 +71,513 @@
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(at 12% 8%, var(--bg-glow-1) 0px, transparent 48%),
+        radial-gradient(at 88% 12%, var(--bg-glow-2) 0px, transparent 50%),
+        radial-gradient(at 52% 90%, var(--bg-glow-3) 0px, transparent 55%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
-      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Fundo atmosférico suave */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 14% 12%, var(--bg-mesh-1), transparent 42%),
-        radial-gradient(circle at 86% 18%, var(--bg-mesh-2), transparent 38%),
-        radial-gradient(circle at 52% 88%, var(--bg-mesh-3), transparent 45%);
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
     }
 
-    /* Barra superior */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 76%, transparent);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0.9rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 68px;
       gap: 1rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
       text-decoration: none;
       color: var(--text);
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       letter-spacing: -0.02em;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff;
-      font-size: 1rem;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.3);
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
     }
 
-    .top-actions {
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
-    .top-link {
+    .nav-pill {
       text-decoration: none;
-      color: var(--muted);
+      color: var(--text-secondary);
       font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.42rem 0.75rem;
-      border-radius: 8px;
-      transition: color 0.15s ease, background 0.15s ease;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .top-link:hover {
+    .nav-pill:hover {
+      background: var(--surface-subtle);
       color: var(--text);
-      background: var(--pill-bg);
     }
 
     .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 1rem;
+      box-shadow: var(--shadow-sm);
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .theme-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--primary);
       transform: translateY(-1px);
-    }
-
-    /* Container principal */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 3.25rem 1.25rem 4rem;
     }
 
     /* Hero */
     .hero {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 3.25rem;
+      padding: 4rem 0 2.75rem;
+      max-width: 740px;
+      margin: 0 auto;
     }
 
-    .hero-eyebrow {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       margin-bottom: 1.25rem;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
     }
 
     .hero h1 {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2rem, 4.5vw, 3.15rem);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.035em;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
       margin-bottom: 1rem;
     }
 
-    .hero h1 .gradient-text {
-      background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 55%, var(--amber) 100%);
+    .gradient-text {
+      background: linear-gradient(120deg, #2563eb 0%, #0ea5e9 55%, #0d9488 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="dark"] .gradient-text {
+      background: linear-gradient(120deg, #60a5fa 0%, #38bdf8 55%, #2dd4bf 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .hero p {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 1.75rem;
+      font-size: clamp(1rem, 1.8vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
     }
 
-    .hero-cta-row {
+    .highlights {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
-    .btn {
+    .highlight-chip {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.3rem;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff;
-      box-shadow: 0 10px 26px -6px rgba(56, 189, 248, 0.45);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -6px rgba(56, 189, 248, 0.58);
-    }
-
-    .btn-ghost {
+      gap: 0.4rem;
       background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .audio-feedback {
-      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
       font-size: 0.82rem;
-      color: var(--emerald);
-      min-height: 1.3em;
       font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
     }
 
-    /* Grade dos painéis */
-    .section-label {
+    /* Panels Section */
+    .section-header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
     }
 
-    .section-label h2 {
+    .section-header h2 {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
 
-    .section-label span {
-      font-size: 0.82rem;
+    .section-header span {
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .panels-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 1.5rem;
-      margin-bottom: 3rem;
+      margin-bottom: 3.25rem;
     }
 
     .panel-card {
       position: relative;
-      display: flex;
-      flex-direction: column;
       background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .panel-card:hover {
       transform: translateY(-4px);
-      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
     }
 
-    .panel-card.featured::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--amber), var(--accent-2));
-    }
-
-    .card-header {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      margin-bottom: 1.1rem;
     }
 
     .card-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
-
-    .badge-karaoke {
-      background: rgba(250, 204, 21, 0.14);
-      color: var(--amber);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-    }
-
-    [data-theme="light"] .badge-karaoke {
-      color: #b45309;
-      background: rgba(245, 158, 11, 0.14);
-    }
-
-    .badge-phrases {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .card-level {
+      gap: 0.35rem;
       font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 500;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
     }
 
-    /* Mini prévia visual dentro do cartão */
-    .card-preview {
-      background: var(--preview-bg);
+    .badge-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .card-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Mini Interactive Previews */
+    .preview-box {
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.1rem 1.15rem;
-      margin-bottom: 1.25rem;
-      min-height: 112px;
+      min-height: 118px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 0.55rem;
-    }
-
-    .preview-karaoke-line {
-      font-size: 1.02rem;
-      font-weight: 600;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-
-    .pk-word {
-      display: inline-block;
-      padding: 0.04rem 0.25rem;
-      border-radius: 5px;
-      transition: all 0.2s ease;
-    }
-
-    .pk-word.done {
-      color: var(--text-soft);
-    }
-
-    .pk-word.now {
-      background: var(--amber);
-      color: var(--amber-text);
-      font-weight: 700;
-      transform: scale(1.05);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.4);
-    }
-
-    .preview-mini-bar {
-      height: 5px;
-      width: 100%;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .preview-mini-fill {
-      height: 100%;
-      width: 20%;
-      background: linear-gradient(90deg, var(--accent), var(--amber));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .preview-phrase-row {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
     }
 
-    .preview-phrase-en {
-      font-size: 0.98rem;
+    .karaoke-preview-line {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .kp-word {
+      display: inline-block;
+      padding: 0.04rem 0.28rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .kp-word.done {
+      color: var(--text);
+    }
+
+    .kp-word.now {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-weight: 700;
+      transform: scale(1.04);
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .phrase-preview-en {
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--text);
     }
 
-    .preview-phrase-pt {
-      font-size: 0.82rem;
+    .phrase-preview-pt {
+      font-size: 0.86rem;
       color: var(--muted);
+      margin-top: 0.2rem;
     }
 
-    .wave-bars {
+    .mini-audio-btn {
       display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 22px;
-      flex-shrink: 0;
-    }
-
-    .wave-bars span {
-      width: 4px;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
       border-radius: 999px;
-      background: var(--accent);
-      animation: wavePulse 1.3s ease-in-out infinite;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .wave-bars span:nth-child(1) { height: 9px; animation-delay: 0s; }
-    .wave-bars span:nth-child(2) { height: 18px; animation-delay: 0.15s; }
-    .wave-bars span:nth-child(3) { height: 13px; animation-delay: 0.3s; }
-    .wave-bars span:nth-child(4) { height: 22px; animation-delay: 0.45s; }
-    .wave-bars span:nth-child(5) { height: 11px; animation-delay: 0.6s; }
-
-    @keyframes wavePulse {
-      0%, 100% { transform: scaleY(0.5); opacity: 0.65; }
-      50% { transform: scaleY(1); opacity: 1; }
+    .mini-audio-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .panel-card h3 {
+    .card-body h3 {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.32rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 0.45rem;
     }
 
-    .panel-desc {
-      color: var(--muted);
+    .card-body p {
       font-size: 0.94rem;
-      margin-bottom: 1.15rem;
+      color: var(--text-secondary);
     }
 
-    .feature-list {
+    .feature-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-bottom: 1.5rem;
-      list-style: none;
     }
 
-    .feature-list li {
+    .feature-tag {
       font-size: 0.78rem;
       font-weight: 500;
-      color: var(--text-soft);
-      background: var(--pill-bg);
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      padding: 0.28rem 0.65rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 8px;
     }
 
-    .card-footer {
+    .card-cta {
       margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-footer .btn {
-      width: 100%;
-    }
-
-    /* Roteiro de estudo rápido */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.2rem;
-    }
-
-    .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
+      gap: 0.5rem;
+      width: 100%;
+      text-decoration: none;
+      padding: 0.82rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    [data-theme="dark"] .cta-primary {
+      color: #061224;
+    }
+
+    .cta-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .cta-secondary:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    /* Study Routine Section */
+    .routine-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.75rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .step-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: 0.85rem;
-      margin-bottom: 0.65rem;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.7rem;
     }
 
     .step-card h4 {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
     .step-card p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
       font-size: 0.85rem;
       color: var(--muted);
     }
 
-    /* Rodapé */
-    footer {
-      text-align: center;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.84rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
     footer a {
-      color: var(--accent);
+      color: var(--primary);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     footer a:hover {
       text-decoration: underline;
     }
 
-    @media (max-width: 820px) {
-      .panels-grid {
-        grid-template-columns: 1fr;
-      }
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-      .top-link {
+    @media (max-width: 640px) {
+      .nav-pill {
         display: none;
       }
-      footer {
-        justify-content: center;
+      .hero {
+        padding: 2.75rem 0 2rem;
+      }
+      .panels-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
-
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="container topbar-inner">
       <a class="brand" href="./index.html">
         <span class="brand-icon" aria-hidden="true">🎧</span>
         <span>English Studio</span>
       </a>
-      <nav class="top-actions" aria-label="Navegação principal">
-        <a class="top-link" href="./karaoke.html">Karaokê</a>
-        <a class="top-link" href="./frases.html">4 Frases</a>
-        <button id="themeToggle" class="theme-btn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema">
-          ☀️
+      <nav class="nav-actions" aria-label="Navegação principal">
+        <a class="nav-pill" href="./karaoke.html">Karaokê</a>
+        <a class="nav-pill" href="./frases.html">Frases</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Alternar tema claro e escuro">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Escuro</span>
         </button>
       </nav>
     </div>
@@ -633,214 +585,210 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-eyebrow">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Treino Interativo · Áudio Nativo no Navegador</span>
-      </div>
-      <h1>
-        Treine seu <span class="gradient-text">listening em inglês</span> com leitura sincronizada
-      </h1>
+      <div class="eyebrow">✨ Ambiente Interativo de Prática</div>
+      <h1>Treine seu <span class="gradient-text">listening em inglês</span> no seu ritmo</h1>
       <p>
-        Escolha um painel abaixo para praticar pronúncia, ritmo e compreensão auditiva em tempo real — sem cadastros, sem anúncios e direto do navegador.
+        Escolha um dos painéis abaixo para ouvir pronúncias naturais, acompanhar cada palavra em estilo karaokê e destravar sua compreensão auditiva direto no navegador.
       </p>
-      <div class="hero-cta-row">
-        <a class="btn btn-primary" href="./karaoke.html">🎤 Começar pelo Karaokê</a>
-        <button id="testAudioBtn" class="btn btn-ghost" type="button">🔊 Testar áudio (en-US)</button>
+      <div class="highlights">
+        <span class="highlight-chip">🔊 Áudio nativo en-US</span>
+        <span class="highlight-chip">🐢 Controle de velocidade</span>
+        <span class="highlight-chip">⚡ Zero cadastro</span>
+        <span class="highlight-chip">📱 Funciona no celular e PC</span>
       </div>
-      <div id="audioFeedback" class="audio-feedback" role="status" aria-live="polite"></div>
     </section>
 
-    <div class="section-label">
-      <h2>Painéis disponíveis</h2>
-      <span>2 ferramentas prontas para usar</span>
-    </div>
+    <section aria-labelledby="panels-heading">
+      <div class="section-header">
+        <h2 id="panels-heading">Painéis disponíveis</h2>
+        <span>2 ferramentas interativas prontas para uso</span>
+      </div>
 
-    <section class="panels-grid" aria-label="Lista de painéis de estudo">
-      <!-- Card 1: Karaokê -->
-      <article class="panel-card featured">
-        <div class="card-header">
-          <span class="card-badge badge-karaoke">🎤 Destaque · Karaokê</span>
-          <span class="card-level">Níveis A2 · B1 · B2 + Livre</span>
-        </div>
-
-        <div class="card-preview" aria-hidden="true">
-          <div class="preview-karaoke-line" id="karaokePreview">
-            <span class="pk-word">Listening</span>
-            <span class="pk-word">every</span>
-            <span class="pk-word">day</span>
-            <span class="pk-word">builds</span>
-            <span class="pk-word">real</span>
-            <span class="pk-word">fluency.</span>
+      <div class="panels-grid">
+        <!-- Card 1: Karaokê -->
+        <article class="panel-card">
+          <div class="card-top">
+            <span class="card-badge badge-blue">🎤 Destaque · Listening</span>
+            <span class="card-status">A2 · B1 · B2 + Texto Próprio</span>
           </div>
-          <div class="preview-mini-bar">
-            <div class="preview-mini-fill" id="karaokePreviewBar"></div>
+
+          <div class="preview-box" aria-label="Prévia animada do painel karaokê">
+            <div id="karaokePreview" class="karaoke-preview-line">
+              <span class="kp-word">Practice</span>
+              <span class="kp-word">makes</span>
+              <span class="kp-word">progress,</span>
+              <span class="kp-word">one</span>
+              <span class="kp-word">word</span>
+              <span class="kp-word">at</span>
+              <span class="kp-word">a</span>
+              <span class="kp-word">time.</span>
+            </div>
+            <div class="preview-footer">
+              <span>● Destaque sincronizado</span>
+              <button type="button" class="mini-audio-btn" data-sample="Practice makes progress, one word at a time.">
+                ▶ Ouvir amostra
+              </button>
+            </div>
           </div>
-        </div>
 
-        <h3>Karaokê de Listening</h3>
-        <p class="panel-desc">
-          Acompanhe textos em inglês com iluminação palavra por palavra sincronizada com a fala. Ideal para conectar som e escrita em velocidade natural.
-        </p>
+          <div class="card-body">
+            <h3>Painel Karaokê de Listening</h3>
+            <p>
+              Leia textos em inglês enquanto cada palavra acende no momento exato em que é falada. Inclui Modo Cego, clique em palavras isoladas, loop e campo para colar seu próprio texto.
+            </p>
+          </div>
 
-        <ul class="feature-list">
-          <li>Destaque palavra por palavra</li>
-          <li>Clique na palavra para ouvir</li>
-          <li>Modo Cego (borra futuras)</li>
-          <li>Velocidade 0.65x a 1.3x</li>
-          <li>Cole seu próprio texto</li>
-        </ul>
+          <div class="feature-tags">
+            <span class="feature-tag">Palavra por palavra</span>
+            <span class="feature-tag">Modo Cego</span>
+            <span class="feature-tag">0.65x até 1.3x</span>
+            <span class="feature-tag">Tradução ocultável</span>
+          </div>
 
-        <div class="card-footer">
-          <a class="btn btn-primary" href="./karaoke.html">Abrir Painel Karaokê →</a>
-        </div>
-      </article>
+          <a class="card-cta cta-primary" href="./karaoke.html">
+            Abrir Painel Karaokê →
+          </a>
+        </article>
 
-      <!-- Card 2: 4 Frases -->
-      <article class="panel-card">
-        <div class="card-header">
-          <span class="card-badge badge-phrases">🔊 Essenciais</span>
-          <span class="card-level">Treino rápido · 4 frases</span>
-        </div>
+        <!-- Card 2: Frases -->
+        <article class="panel-card">
+          <div class="card-top">
+            <span class="card-badge badge-teal">💬 Prática Rápida</span>
+            <span class="card-status">4 Frases Essenciais</span>
+          </div>
 
-        <div class="card-preview" aria-hidden="true">
-          <div class="preview-phrase-row">
+          <div class="preview-box" aria-label="Prévia do painel de frases">
             <div>
-              <div class="preview-phrase-en">"Could you please speak a little more slowly?"</div>
-              <div class="preview-phrase-pt">Você poderia falar um pouco mais devagar, por favor?</div>
+              <div class="phrase-preview-en">“Could you please speak a little more slowly?”</div>
+              <div class="phrase-preview-pt">Você poderia falar um pouco mais devagar, por favor?</div>
             </div>
-            <div class="wave-bars">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="preview-footer">
+              <span>● Normal (1.0x) e Lento (0.7x)</span>
+              <button type="button" class="mini-audio-btn" data-sample="Could you please speak a little more slowly?">
+                ▶ Ouvir amostra
+              </button>
             </div>
           </div>
-        </div>
 
-        <h3>Painel de 4 Frases com Áudio</h3>
-        <p class="panel-desc">
-          Cartões diretos ao ponto com frases úteis do cotidiano, trabalho e estudos. Perfeito para aquecer o ouvido em poucos minutos.
-        </p>
+          <div class="card-body">
+            <h3>Painel de Frases com Áudio</h3>
+            <p>
+              Cartões diretos para treinar frases úteis do dia a dia, trabalho e estudos. Ouça individualmente, reproduza todas em sequência ou oculte as traduções para testar sua memória.
+            </p>
+          </div>
 
-        <ul class="feature-list">
-          <li>Áudio normal e Lento (0.7x)</li>
-          <li>Reprodução em sequência</li>
-          <li>Ocultar/mostrar tradução</li>
-          <li>Seletor de vozes em inglês</li>
-        </ul>
+          <div class="feature-tags">
+            <span class="feature-tag">Modo Lento 0.7x</span>
+            <span class="feature-tag">Ouvir todas</span>
+            <span class="feature-tag">Seletor de vozes</span>
+            <span class="feature-tag">Ocultar tradução</span>
+          </div>
 
-        <div class="card-footer">
-          <a class="btn btn-ghost" href="./frases.html">Abrir Painel de Frases →</a>
-        </div>
-      </article>
-    </section>
-
-    <div class="section-label">
-      <h2>Como aproveitar melhor em 10 minutos</h2>
-      <span>Rotina sugerida</span>
-    </div>
-
-    <section class="steps-grid" aria-label="Dicas de estudo">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h4>Ouça em velocidade reduzida</h4>
-        <p>Comece em <strong>0.8x</strong> no Karaokê ou <strong>0.7x</strong> nas frases para captar as conexões entre palavras.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h4>Ative o Modo Cego</h4>
-        <p>Deixe as próximas palavras borradas e tente reconhecer o som antes de ler o destaque amarelo.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h4>Repita em voz alta</h4>
-        <p>Use o <strong>Loop</strong> ou clique nas palavras difíceis para imitar a entonação nativa logo em seguida.</p>
+          <a class="card-cta cta-secondary" href="./frases.html">
+            Abrir Painel de Frases →
+          </a>
+        </article>
       </div>
     </section>
 
-    <footer>
-      <span>English Studio · Áudio via Web Speech API (100% local no navegador)</span>
-      <a href="https://github.com/feijao3232-art/feijao3232-art.github.io" target="_blank" rel="noopener noreferrer">
-        Ver repositório no GitHub ↗
-      </a>
-    </footer>
+    <section class="routine-section" aria-labelledby="routine-heading">
+      <div class="section-header" style="margin-bottom: 0;">
+        <h2 id="routine-heading">Roteiro rápido de 10 minutos</h2>
+        <span>Sugestão para evoluir mais rápido no listening</span>
+      </div>
+
+      <div class="routine-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Aqueça com frases curtas</h4>
+          <p>Comece no Painel de Frases em 0.7x e depois repita em 1.0x tentando imitar a entonação.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Acompanhe no Karaokê</h4>
+          <p>Ouça um texto inteiro acompanhando cada palavra iluminada para conectar escrita e som.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Ative o Modo Cego</h4>
+          <p>Com as palavras futuras borradas, desafie seu ouvido antes que cada palavra apareça na tela.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer class="container">
+    <span>English Studio · Áudio gerado localmente via Web Speech API</span>
+    <a href="https://github.com/feijao3232-art/feijao3232-art.github.io" target="_blank" rel="noopener noreferrer">
+      Ver repositório no GitHub ↗
+    </a>
+  </footer>
+
   <script>
-    // Tema claro / escuro persistente
+    // Tema Claro / Escuro com persistência
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("english-studio-theme");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
 
     function applyTheme(theme) {
-      if (theme === "light") {
-        root.setAttribute("data-theme", "light");
-        themeToggle.textContent = "🌙";
+      if (theme === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Claro";
       } else {
         root.removeAttribute("data-theme");
-        themeToggle.textContent = "☀️";
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Escuro";
       }
+      localStorage.setItem("english-studio-theme", theme);
     }
 
-    applyTheme(savedTheme || "dark");
+    const savedTheme = localStorage.getItem("english-studio-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    }
 
     themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      localStorage.setItem("english-studio-theme", next);
-      applyTheme(next);
+      const isDark = root.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
     });
 
-    // Animação suave da prévia do Karaokê no cartão
-    const previewWords = Array.from(document.querySelectorAll("#karaokePreview .pk-word"));
-    const previewBar = document.getElementById("karaokePreviewBar");
-    let previewIndex = 0;
+    // Animação sutil na prévia do Karaokê
+    const previewWords = Array.from(document.querySelectorAll("#karaokePreview .kp-word"));
+    let previewIdx = 0;
 
     function tickKaraokePreview() {
       previewWords.forEach((el, i) => {
         el.classList.remove("now", "done");
-        if (i < previewIndex) el.classList.add("done");
-        if (i === previewIndex) el.classList.add("now");
+        if (i < previewIdx) el.classList.add("done");
+        if (i === previewIdx) el.classList.add("now");
       });
-      const pct = ((previewIndex + 1) / previewWords.length) * 100;
-      previewBar.style.width = `${pct}%`;
-      previewIndex = (previewIndex + 1) % previewWords.length;
+      previewIdx = (previewIdx + 1) % (previewWords.length + 1);
     }
 
     tickKaraokePreview();
     setInterval(tickKaraokePreview, 650);
 
-    // Teste rápido de áudio no botão do Hero
-    const testAudioBtn = document.getElementById("testAudioBtn");
-    const audioFeedback = document.getElementById("audioFeedback");
+    // Botões de amostra rápida de áudio nos cards
+    document.querySelectorAll(".mini-audio-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        const text = btn.dataset.sample;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.95;
 
-    testAudioBtn.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        audioFeedback.textContent = "Seu navegador não suporta síntese de voz (Web Speech API).";
-        return;
-      }
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase() === "en-us")
+          || voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        if (enVoice) utterance.voice = enVoice;
 
-      window.speechSynthesis.cancel();
-      const sample = new SpeechSynthesisUtterance("Welcome to English Studio! Your audio is ready for listening practice.");
-      sample.lang = "en-US";
-      sample.rate = 0.96;
-
-      const voices = window.speechSynthesis.getVoices();
-      const preferred =
-        voices.find((v) => v.localService && v.lang.toLowerCase() === "en-us") ||
-        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
-      if (preferred) {
-        sample.voice = preferred;
-        sample.lang = preferred.lang;
-      }
-
-      sample.onstart = () => {
-        audioFeedback.textContent = "🔊 Reproduzindo teste de áudio em inglês...";
-      };
-      sample.onend = () => {
-        audioFeedback.textContent = "✓ Áudio funcionando! Escolha um painel abaixo para começar.";
-      };
-      sample.onerror = () => {
-        audioFeedback.textContent = "Não foi possível reproduzir o áudio neste navegador.";
-      };
-
-      window.speechSynthesis.speak(sample);
+        window.speechSynthesis.speak(utterance);
+      });
     });
   </script>
 </body>
