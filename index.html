@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Studio — Livro B1 e Notícias Comportamentais com Áudio</title>
+  <title>English Studio — Livro B1 e Notícias Comportamentais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -26,8 +26,6 @@
       --primary-soft: rgba(37, 99, 235, 0.1);
       --teal: #0d9488;
       --teal-soft: rgba(13, 148, 136, 0.11);
-      --violet: #7c3aed;
-      --violet-soft: rgba(124, 58, 237, 0.1);
       --amber-bg: #fef08a;
       --amber-text: #713f12;
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
@@ -53,8 +51,6 @@
       --primary-soft: rgba(56, 189, 248, 0.14);
       --teal: #2dd4bf;
       --teal-soft: rgba(45, 212, 191, 0.13);
-      --violet: #a78bfa;
-      --violet-soft: rgba(167, 139, 250, 0.15);
       --amber-bg: #facc15;
       --amber-text: #0f172a;
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
@@ -87,7 +83,7 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 1.25rem;
     }
@@ -138,15 +134,15 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .nav-pill {
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.86rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      padding: 0.45rem 0.8rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 999px;
       transition: background 0.15s ease, color 0.15s ease;
     }
@@ -196,7 +192,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.2rem;
     }
 
     .hero h1 {
@@ -226,7 +222,7 @@
       font-size: clamp(1rem, 1.8vw, 1.1rem);
       color: var(--text-secondary);
       max-width: 630px;
-      margin: 0 auto 1.6rem;
+      margin: 0 auto 1.65rem;
     }
 
     .highlights {
@@ -242,7 +238,7 @@
       gap: 0.4rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.42rem 0.85rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 500;
@@ -272,12 +268,12 @@
       color: var(--muted);
     }
 
-    /* Main Grid */
+    /* Main Panels Grid */
     .panels-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 1.5rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
     }
 
     .panel-card {
@@ -313,11 +309,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.3rem 0.7rem;
+      padding: 0.3rem 0.72rem;
       border-radius: 999px;
     }
 
@@ -331,23 +327,19 @@
       color: var(--teal);
     }
 
-    .badge-violet {
-      background: var(--violet-soft);
-      color: var(--violet);
-    }
-
     .card-status {
       font-size: 0.78rem;
       color: var(--muted);
       font-weight: 600;
     }
 
-    /* Mini Interactive Previews */
+    /* Interactive Preview Boxes */
     .preview-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.05rem 1.15rem;
+      padding: 1.1rem 1.15rem;
+      min-height: 126px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -355,7 +347,7 @@
     }
 
     .karaoke-preview-line {
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       font-weight: 600;
       line-height: 1.75;
       color: var(--muted);
@@ -379,11 +371,32 @@
       transform: scale(1.04);
     }
 
+    .news-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+      margin-bottom: 0.2rem;
+    }
+
+    .news-preview-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    .news-preview-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
     .preview-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 0.5rem;
       font-size: 0.78rem;
       color: var(--muted);
@@ -409,52 +422,56 @@
       color: var(--primary);
     }
 
-    .chapter-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-
-    .quick-item-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-secondary);
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      padding: 0.52rem 0.8rem;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .quick-item-link:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateX(3px);
-    }
-
-    .quick-item-tag {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
     .card-body h3 {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
     .card-body p {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--text-secondary);
+    }
+
+    .chapter-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .chapter-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .chapter-list a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .chapter-list a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .dot-index {
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border: 1px solid var(--border);
     }
 
     .feature-tags {
@@ -464,12 +481,12 @@
     }
 
     .feature-tag {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 500;
       color: var(--text-secondary);
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      padding: 0.25rem 0.65rem;
+      padding: 0.24rem 0.62rem;
       border-radius: 8px;
     }
 
@@ -481,11 +498,11 @@
       gap: 0.5rem;
       width: 100%;
       text-decoration: none;
-      padding: 0.82rem 1.2rem;
+      padding: 0.84rem 1.2rem;
       border-radius: 12px;
       font-size: 0.94rem;
       font-weight: 700;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .cta-primary {
@@ -514,65 +531,7 @@
     }
 
     .cta-teal:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    /* Tools Strip */
-    .tools-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1.5rem 1.65rem;
-      margin-bottom: 2.25rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .tools-banner-text {
-      max-width: 560px;
-    }
-
-    .tools-banner-text h3 {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-
-    .tools-banner-text p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .tools-banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .tool-link-btn {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1rem;
-      border-radius: 11px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      color: var(--text);
-      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-
-    .tool-link-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      filter: brightness(1.08);
       transform: translateY(-1px);
     }
 
@@ -589,8 +548,8 @@
     .routine-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.25rem;
+      gap: 1.15rem;
+      margin-top: 1.2rem;
     }
 
     .step-card {
@@ -648,12 +607,12 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 640px) {
       .nav-pill {
         display: none;
       }
       .hero {
-        padding: 2.5rem 0 1.75rem;
+        padding: 2.5rem 0 1.85rem;
       }
       .panels-grid {
         grid-template-columns: 1fr;
@@ -669,9 +628,9 @@
         <span>English Studio</span>
       </a>
       <nav class="nav-actions" aria-label="Navegação principal">
-        <a class="nav-pill" href="./karaoke.html?cat=book">Livro B1</a>
-        <a class="nav-pill" href="./karaoke.html?cat=news">Notícias</a>
-        <a class="nav-pill" href="./karaoke.html?mode=dictation">Ditado</a>
+        <a class="nav-pill" href="./karaoke.html?collection=book">Livro B1</a>
+        <a class="nav-pill" href="./karaoke.html?collection=news">Notícias</a>
+        <a class="nav-pill" href="./karaoke.html?collection=book&mode=dictation">Ditado</a>
         <a class="nav-pill" href="./karaoke.html?mode=glossary">Glossário</a>
         <button id="themeToggle" class="theme-btn" type="button" aria-label="Alternar tema claro e escuro">
           <span id="themeIcon">🌙</span>
@@ -683,197 +642,163 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">✨ Leitura, Listening e Ditado Interativo</div>
-      <h1>Evolua seu inglês com <span class="gradient-text">livro B1 e notícias comportamentais</span></h1>
+      <div class="eyebrow">✨ Leitura Guiada · Listening · Ditado · Glossário</div>
+      <h1>Evolua seu <span class="gradient-text">inglês B1</span> com leitura viva e áudio sincronizado</h1>
       <p>
-        Acompanhe uma história completa em 5 capítulos e 5 matérias sobre hábitos, atenção e psicologia cotidiana — tudo com áudio karaokê palavra por palavra, Modo Ditado e Glossário Pessoal salvo no navegador.
+        Mergulhe em um livro completo de nível B1 dividido em 5 capítulos e explore 5 notícias comportamentais atuais — tudo integrado ao Karaokê palavra por palavra, Modo Ditado e Glossário Pessoal.
       </p>
       <div class="highlights">
         <span class="highlight-chip">📖 Livro B1 (5 capítulos)</span>
         <span class="highlight-chip">📰 5 Notícias Comportamentais</span>
         <span class="highlight-chip">✍️ Modo Ditado</span>
-        <span class="highlight-chip">📚 Glossário salvo localmente</span>
+        <span class="highlight-chip">📚 Glossário salvo no navegador</span>
       </div>
     </section>
 
-    <section aria-labelledby="library-heading">
+    <section aria-labelledby="collections-heading">
       <div class="section-header">
-        <h2 id="library-heading">Biblioteca interativa</h2>
-        <span>Todos os textos funcionam no Karaokê, Modo Cego e Ditado</span>
+        <h2 id="collections-heading">Biblioteca de Prática</h2>
+        <span>10 textos completos com áudio nativo e tradução ocultável</span>
       </div>
 
       <div class="panels-grid">
         <!-- Card 1: Livro B1 -->
         <article class="panel-card">
           <div class="card-top">
-            <span class="card-badge badge-blue">📖 Livro Graduado · Nível B1</span>
-            <span class="card-status">5 Capítulos · ~850 palavras</span>
+            <span class="card-badge badge-blue">📖 Livro Interativo · Nível B1</span>
+            <span class="card-status">5 Capítulos Contínuos</span>
           </div>
 
           <div class="preview-box" aria-label="Prévia animada do Livro B1">
             <div id="karaokePreview" class="karaoke-preview-line">
-              <span class="kp-word">Rain</span>
-              <span class="kp-word">tapped</span>
-              <span class="kp-word">against</span>
+              <span class="kp-word">Clara</span>
+              <span class="kp-word">picked</span>
+              <span class="kp-word">up</span>
               <span class="kp-word">the</span>
-              <span class="kp-word">window</span>
-              <span class="kp-word">as</span>
+              <span class="kp-word">yellow</span>
+              <span class="kp-word">notebook</span>
+              <span class="kp-word">beside</span>
               <span class="kp-word">the</span>
-              <span class="kp-word">train</span>
-              <span class="kp-word">pulled</span>
-              <span class="kp-word">into</span>
-              <span class="kp-word">Platform</span>
-              <span class="kp-word">Four.</span>
+              <span class="kp-word">window.</span>
             </div>
             <div class="preview-footer">
-              <span>● Karaokê sincronizado</span>
-              <button type="button" class="mini-audio-btn" data-sample="Rain tapped against the window as the train pulled into Platform Four.">
-                ▶ Ouvir abertura
+              <span>● Karaokê palavra por palavra</span>
+              <button type="button" class="mini-audio-btn" data-sample="Clara picked up the yellow notebook beside the window.">
+                ▶ Ouvir amostra
               </button>
             </div>
           </div>
 
           <div class="card-body">
-            <h3>The Signal at Platform Four</h3>
+            <h3>The Yellow Notebook</h3>
             <p>
-              Uma história envolvente em inglês B1 sobre um caderno esquecido no trem das sete que leva Clara por livrarias antigas, pistas escondidas e um reencontro inesperado.
+              Uma história contemporânea pensada para o nível B1 sobre um caderno encontrado no trem, cheio de observações sobre hábitos humanos e pequenos gestos do cotidiano.
             </p>
           </div>
 
-          <div class="chapter-list">
-            <a class="quick-item-link" href="./karaoke.html?cat=book&item=book-1">
-              <span>Cap. 1 · The Forgotten Notebook</span>
-              <span class="quick-item-tag">Abrir →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=book&item=book-2">
-              <span>Cap. 2 · The Quiet Bookstore</span>
-              <span class="quick-item-tag">Abrir →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=book&item=book-3">
-              <span>Cap. 3 · A Message Between the Pages</span>
-              <span class="quick-item-tag">Abrir →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=book&item=book-4">
-              <span>Cap. 4 · The Man in the Blue Coat</span>
-              <span class="quick-item-tag">Abrir →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=book&item=book-5">
-              <span>Cap. 5 · New Beginnings</span>
-              <span class="quick-item-tag">Abrir →</span>
-            </a>
+          <ul class="chapter-list">
+            <li><span class="dot-index">1</span> <a href="./karaoke.html?collection=book&item=book-1">The Seat by the Window</a></li>
+            <li><span class="dot-index">2</span> <a href="./karaoke.html?collection=book&item=book-2">The Bookshop on Elm Street</a></li>
+            <li><span class="dot-index">3</span> <a href="./karaoke.html?collection=book&item=book-3">Patterns in Plain Sight</a></li>
+            <li><span class="dot-index">4</span> <a href="./karaoke.html?collection=book&item=book-4">Coffee at Four</a></li>
+            <li><span class="dot-index">5</span> <a href="./karaoke.html?collection=book&item=book-5">A New Page</a></li>
+          </ul>
+
+          <div class="feature-tags">
+            <span class="feature-tag">Karaokê + Modo Cego</span>
+            <span class="feature-tag">Modo Ditado</span>
+            <span class="feature-tag">Tradução PT-BR</span>
           </div>
 
-          <a class="card-cta cta-primary" href="./karaoke.html?cat=book">
-            Começar a ler e ouvir o Livro B1 →
+          <a class="card-cta cta-primary" href="./karaoke.html?collection=book">
+            Abrir Livro B1 →
           </a>
         </article>
 
         <!-- Card 2: 5 Notícias Comportamentais -->
         <article class="panel-card">
           <div class="card-top">
-            <span class="card-badge badge-teal">📰 Comportamento · B1/B2</span>
-            <span class="card-status">5 Matérias com Tradução</span>
+            <span class="card-badge badge-teal">📰 Notícias Comportamentais</span>
+            <span class="card-status">5 Matérias · B1–B2</span>
           </div>
 
           <div class="preview-box" aria-label="Prévia das notícias comportamentais">
-            <div style="font-size: 0.96rem; font-weight: 700; color: var(--text);">
-              “Even a silent smartphone on your desk quietly consumes part of your working memory.”
+            <div>
+              <div class="news-kicker">Comportamento & Rotina</div>
+              <div class="news-preview-title">Why Silent Walking Is Replacing Podcasts on Morning Commutes</div>
+              <div class="news-preview-sub">Por que a caminhada sem fones virou tendência para reduzir a sobrecarga mental.</div>
             </div>
             <div class="preview-footer">
-              <span>● Vocabulário atual de jornalismo</span>
-              <button type="button" class="mini-audio-btn" data-sample="Even a silent smartphone on your desk quietly consumes part of your working memory.">
-                ▶ Ouvir trecho
+              <span>● 5 artigos atuais com áudio</span>
+              <button type="button" class="mini-audio-btn" data-sample="Why silent walking is replacing podcasts on morning commutes.">
+                ▶ Ouvir amostra
               </button>
             </div>
           </div>
 
           <div class="card-body">
-            <h3>5 Notícias Comportamentais</h3>
+            <h3>Tendências de Comportamento Humano</h3>
             <p>
-              Textos jornalísticos curtos sobre foco digital, formação de hábitos, conexões sociais, decisões financeiras e pausas mentais — perfeitos para expandir vocabulário real.
+              Cinco textos em estilo jornalístico sobre foco, hábitos digitais, micropausas, conexões presenciais e sono — ideais para expandir vocabulário moderno e treinar listening real.
             </p>
           </div>
 
-          <div class="chapter-list">
-            <a class="quick-item-link" href="./karaoke.html?cat=news&item=news-1">
-              <span>1. Celular em outro cômodo e foco profundo</span>
-              <span class="quick-item-tag">Atenção →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=news&item=news-2">
-              <span>2. A regra dos 2 minutos para criar hábitos</span>
-              <span class="quick-item-tag">Hábitos →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=news&item=news-3">
-              <span>3. A volta dos "terceiros lugares" no remoto</span>
-              <span class="quick-item-tag">Sociedade →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=news&item=news-4">
-              <span>4. Como pagar sem atrito aumenta gastos</span>
-              <span class="quick-item-tag">Finanças →</span>
-            </a>
-            <a class="quick-item-link" href="./karaoke.html?cat=news&item=news-5">
-              <span>5. Micropausas de 5 minutos sem telas</span>
-              <span class="quick-item-tag">Energia →</span>
-            </a>
+          <ul class="chapter-list">
+            <li><span class="dot-index">1</span> <a href="./karaoke.html?collection=news&item=news-1">Silent Walking on Morning Commutes</a></li>
+            <li><span class="dot-index">2</span> <a href="./karaoke.html?collection=news&item=news-2">The Rise of Micro-Breaks in Remote Work</a></li>
+            <li><span class="dot-index">3</span> <a href="./karaoke.html?collection=news&item=news-3">Friction Design to Break Phone Habits</a></li>
+            <li><span class="dot-index">4</span> <a href="./karaoke.html?collection=news&item=news-4">Why Young Adults Join Offline Hobby Clubs</a></li>
+            <li><span class="dot-index">5</span> <a href="./karaoke.html?collection=news&item=news-5">Revenge Bedtime Procrastination</a></li>
+          </ul>
+
+          <div class="feature-tags">
+            <span class="feature-tag">0.65x até 1.3x</span>
+            <span class="feature-tag">Vocabulário real</span>
+            <span class="feature-tag">Clique duplo salva</span>
           </div>
 
-          <a class="card-cta cta-teal" href="./karaoke.html?cat=news">
-            Explorar as 5 Notícias Comportamentais →
+          <a class="card-cta cta-teal" href="./karaoke.html?collection=news">
+            Abrir Notícias Comportamentais →
           </a>
         </article>
       </div>
     </section>
 
-    <!-- Active Tools Banner -->
-    <section class="tools-banner" aria-label="Ferramentas ativas de estudo">
-      <div class="tools-banner-text">
-        <span class="card-badge badge-violet" style="margin-bottom: 0.5rem;">⚡ Treino Ativo Integrado</span>
-        <h3>Ditado, Glossário Pessoal e Texto Próprio</h3>
-        <p>
-          Qualquer capítulo do livro ou notícia pode ser praticado no Modo Ditado (com correção palavra por palavra). Dê clique duplo em palavras novas para salvá-las no seu Glossário no navegador.
-        </p>
-      </div>
-      <div class="tools-banner-actions">
-        <a class="tool-link-btn" href="./karaoke.html?mode=dictation">✍️ Abrir Ditado</a>
-        <a class="tool-link-btn" href="./karaoke.html?mode=glossary">📚 Ver Glossário</a>
-        <a class="tool-link-btn" href="./karaoke.html?cat=custom">✎ Colar Texto Próprio</a>
-      </div>
-    </section>
-
     <section class="routine-section" aria-labelledby="routine-heading">
       <div class="section-header" style="margin-bottom: 0;">
-        <h2 id="routine-heading">Roteiro de 15 minutos para destravar o listening</h2>
-        <span>Combine leitura guiada, ditado e revisão de vocabulário</span>
+        <h2 id="routine-heading">Roteiro diário de 15 minutos</h2>
+        <span>Combine Karaokê, Ditado e Glossário para fixar de verdade</span>
       </div>
 
       <div class="routine-grid">
         <div class="step-card">
           <div class="step-num">1</div>
           <h4>Leia 1 capítulo no Karaokê</h4>
-          <p>Ouça em 0.8x ou 1.0x acompanhando cada palavra iluminada e dê clique duplo no vocabulário novo.</p>
+          <p>Ouça primeiro em 0.8x acompanhando cada palavra acesa, depois repita em 1.0x com o Modo Cego ativado.</p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <h4>Pratique 1 notícia no Modo Cego</h4>
-          <p>Desafie seu ouvido com as palavras futuras borradas antes de conferir a tradução em português.</p>
+          <h4>Teste 1 notícia no Modo Ditado</h4>
+          <p>Escute frase por frase sem ler o texto, digite o que entendeu e corrija seus pontos cegos em verde, amarelo e vermelho.</p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <h4>Feche com Ditado + Glossário</h4>
-          <p>Faça o ditado de 2 frases, salve as palavras que faltaram e revise sua lista ouvindo a pronúncia.</p>
+          <h4>Revise seu Glossário Pessoal</h4>
+          <p>Dê clique duplo nas palavras novas durante a leitura e use o botão "Ouvir lista" para consolidar a pronúncia.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="container">
-    <span>English Studio · Livro B1 + 5 Notícias Comportamentais · Web Speech API</span>
+    <span>English Studio · Livro B1 & Notícias Comportamentais · Web Speech API</span>
     <a href="https://github.com/feijao3232-art/feijao3232-art.github.io" target="_blank" rel="noopener noreferrer">
       Ver repositório no GitHub ↗
     </a>
   </footer>
 
   <script>
+    // Tema Claro / Escuro com persistência
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
@@ -918,9 +843,9 @@
     }
 
     tickKaraokePreview();
-    setInterval(tickKaraokePreview, 580);
+    setInterval(tickKaraokePreview, 620);
 
-    // Amostras rápidas de áudio
+    // Amostra rápida de áudio
     document.querySelectorAll(".mini-audio-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!("speechSynthesis" in window)) return;

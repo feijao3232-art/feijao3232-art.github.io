@@ -3,32 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Livro B1, Notícias Comportamentais, Ditado e Glossário — English Studio</title>
+  <title>Karaokê, Ditado e Glossário — Livro B1 & Notícias Comportamentais</title>
   <style>
     :root {
-      --bg: #f6f8fc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --border: rgba(15, 23, 42, 0.11);
-      --text: #0f172a;
-      --text-dim: #64748b;
-      --text-spoken: #334155;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-strong: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.11);
-      --karaoke-bg: #fde047;
-      --karaoke-text: #0f172a;
-      --success: #059669;
-      --success-bg: rgba(5, 150, 105, 0.12);
-      --danger: #dc2626;
-      --danger-bg: rgba(220, 38, 38, 0.11);
-      --warning: #b45309;
-      --warning-bg: rgba(217, 119, 6, 0.13);
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    [data-theme="dark"] {
       --bg: #0b1120;
       --surface: #111827;
       --surface-2: #1e293b;
@@ -39,7 +16,8 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-strong: #0284c7;
-      --accent-soft: rgba(56, 189, 248, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
       --karaoke-bg: #facc15;
       --karaoke-text: #0f172a;
       --success: #34d399;
@@ -48,7 +26,6 @@
       --danger-bg: rgba(248, 113, 113, 0.14);
       --warning: #fbbf24;
       --warning-bg: rgba(251, 191, 36, 0.14);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
     * {
@@ -64,7 +41,6 @@
       min-height: 100vh;
       padding: 1.5rem 1rem 3.5rem;
       line-height: 1.6;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -97,7 +73,6 @@
       display: flex;
       gap: 0.5rem;
       flex-wrap: wrap;
-      align-items: center;
     }
 
     .nav-link {
@@ -106,8 +81,8 @@
       font-size: 0.85rem;
       font-weight: 600;
       border: 1px solid var(--border);
-      padding: 0.42rem 0.8rem;
-      border-radius: 9px;
+      padding: 0.42rem 0.82rem;
+      border-radius: 8px;
       background: var(--surface);
       transition: border-color 0.15s ease;
     }
@@ -120,7 +95,7 @@
       display: none;
       background: var(--danger-bg);
       border: 1px solid var(--danger);
-      color: var(--danger);
+      color: #fecaca;
       padding: 0.85rem 1rem;
       border-radius: 10px;
       margin-bottom: 1.25rem;
@@ -131,13 +106,12 @@
     .mode-switcher {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.42rem;
+      padding: 0.45rem;
       border-radius: 14px;
       margin-bottom: 1rem;
-      box-shadow: var(--shadow);
     }
 
     .mode-btn {
@@ -159,14 +133,14 @@
 
     .mode-btn:hover {
       color: var(--text);
-      background: var(--accent-soft);
+      background: rgba(56, 189, 248, 0.08);
     }
 
     .mode-btn.active {
       background: var(--accent-strong);
       border-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
     }
 
     .pill-count {
@@ -179,7 +153,7 @@
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
       color: inherit;
     }
 
@@ -188,82 +162,59 @@
       color: var(--accent);
     }
 
-    /* Category Switcher */
-    .library-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.95rem 1.05rem;
-      margin-bottom: 1.15rem;
-      box-shadow: var(--shadow);
-    }
-
-    .category-bar {
+    /* Collection Switcher */
+    .collection-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 0.85rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--border);
     }
 
-    .cat-btn {
-      background: var(--surface-2);
+    .collection-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.48rem 0.9rem;
+      border-radius: 11px;
+      padding: 0.52rem 0.95rem;
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .cat-btn:hover {
+    .collection-btn:hover {
       color: var(--text);
       border-color: var(--accent);
     }
 
-    .cat-btn.active {
-      background: var(--accent-soft);
+    .collection-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
       color: var(--accent);
-      border-color: var(--accent);
     }
 
-    .book-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      background: var(--accent-soft);
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-      border-radius: 10px;
-      padding: 0.6rem 0.9rem;
-      margin-bottom: 0.8rem;
-      font-size: 0.84rem;
-    }
-
-    .book-banner.visible {
-      display: flex;
-    }
-
-    .book-banner strong {
-      color: var(--text);
+    .collection-btn.active[data-collection="news"] {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
     .tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
+      margin-bottom: 1rem;
     }
 
     .tab-btn {
-      background: var(--bg);
+      background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.42rem 0.88rem;
+      padding: 0.42rem 0.9rem;
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
@@ -276,16 +227,24 @@
     }
 
     .tab-btn.active {
-      background: var(--accent-strong);
-      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
       border-color: var(--accent);
+    }
+
+    .tab-btn.news-tab.active {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal);
     }
 
     .custom-box {
       display: none;
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
     }
 
     .custom-box.open {
@@ -332,18 +291,17 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1rem 1.15rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      box-shadow: var(--shadow);
+      gap: 0.9rem;
     }
 
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .spacer {
@@ -359,8 +317,8 @@
       background: var(--surface-2);
       color: var(--text);
       border-radius: 9px;
-      padding: 0.5rem 0.9rem;
-      font-size: 0.86rem;
+      padding: 0.52rem 0.95rem;
+      font-size: 0.875rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
@@ -368,6 +326,7 @@
 
     button:hover {
       border-color: var(--accent);
+      background: #273549;
     }
 
     button:active {
@@ -387,33 +346,34 @@
     }
 
     button.primary:hover {
-      opacity: 0.92;
+      background: var(--accent);
+      color: #0f172a;
     }
 
     button.success-btn {
-      background: var(--success-bg);
+      background: rgba(52, 211, 153, 0.16);
       border-color: var(--success);
       color: var(--success);
     }
 
     button.success-btn:hover {
       background: var(--success);
-      color: #ffffff;
+      color: #06281c;
     }
 
     button.active-toggle {
-      background: var(--success-bg);
+      background: rgba(52, 211, 153, 0.16);
       border-color: var(--success);
       color: var(--success);
     }
 
     button.danger {
       color: var(--danger);
-      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+      border-color: rgba(248, 113, 113, 0.4);
     }
 
     button.danger:hover {
-      background: var(--danger-bg);
+      background: rgba(248, 113, 113, 0.14);
       border-color: var(--danger);
     }
 
@@ -426,7 +386,7 @@
     .speed-group {
       display: inline-flex;
       align-items: center;
-      gap: 0.2rem;
+      gap: 0.25rem;
       background: var(--bg);
       padding: 0.2rem;
       border-radius: 9px;
@@ -434,7 +394,7 @@
     }
 
     .speed-btn {
-      padding: 0.3rem 0.52rem;
+      padding: 0.32rem 0.55rem;
       font-size: 0.78rem;
       border: none;
       background: transparent;
@@ -457,7 +417,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.46rem 0.7rem;
+      padding: 0.48rem 0.7rem;
       font-size: 0.85rem;
       max-width: 260px;
       cursor: pointer;
@@ -483,7 +443,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), #facc15);
+      background: linear-gradient(90deg, var(--accent), var(--karaoke-bg));
       transition: width 0.18s ease;
     }
 
@@ -499,21 +459,21 @@
 
     .sync-badge.native {
       color: var(--success);
-      border-color: color-mix(in srgb, var(--success) 45%, transparent);
+      border-color: rgba(52, 211, 153, 0.45);
     }
 
     .sync-badge.estimated {
-      color: var(--warning);
-      border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+      color: var(--karaoke-bg);
+      border-color: rgba(250, 204, 21, 0.45);
     }
 
     .stage {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.7rem 1.5rem;
+      padding: 1.75rem 1.5rem;
       margin-bottom: 1.25rem;
-      box-shadow: var(--shadow);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
     .stage-header {
@@ -522,47 +482,50 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 0.65rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
       padding-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
 
     .stage-kicker {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .stage-kicker.news-kicker {
+      color: var(--teal);
     }
 
     .stage-title {
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.015em;
-    }
-
-    .stage-subtitle {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.22rem;
+      letter-spacing: -0.01em;
     }
 
     .stage-meta {
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.24rem 0.68rem;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.22rem 0.7rem;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
     }
 
+    .stage-meta.news-meta {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
     .karaoke-text {
-      font-size: clamp(1.16rem, 2.3vw, 1.46rem);
+      font-size: clamp(1.18rem, 2.3vw, 1.48rem);
       line-height: 2.02;
-      letter-spacing: 0.008em;
+      letter-spacing: 0.01em;
     }
 
     .paragraph {
@@ -575,17 +538,18 @@
 
     .word {
       display: inline-block;
-      padding: 0.05rem 0.23rem;
-      margin: 0 0.03rem;
+      padding: 0.06rem 0.23rem;
+      margin: 0 0.04rem;
       border-radius: 6px;
       cursor: pointer;
       color: var(--text-dim);
+      position: relative;
       transition: background 0.1s ease, color 0.1s ease, transform 0.1s ease, filter 0.18s ease;
     }
 
     .word:hover {
       color: var(--text);
-      background: var(--accent-soft);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .word.spoken {
@@ -594,7 +558,7 @@
 
     .word.in-glossary {
       text-decoration: underline;
-      text-decoration-color: rgba(234, 179, 8, 0.8);
+      text-decoration-color: rgba(250, 204, 21, 0.72);
       text-decoration-thickness: 2px;
       text-underline-offset: 4px;
     }
@@ -603,8 +567,8 @@
       background: var(--karaoke-bg);
       color: var(--karaoke-text);
       font-weight: 700;
-      transform: scale(1.05);
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
       filter: none !important;
       opacity: 1 !important;
       text-decoration: none;
@@ -612,7 +576,7 @@
 
     .karaoke-text.blind-mode .word:not(.spoken):not(.active) {
       filter: blur(7px);
-      opacity: 0.42;
+      opacity: 0.45;
       user-select: none;
     }
 
@@ -621,21 +585,19 @@
       opacity: 1;
     }
 
-    .stage-footer-nav {
+    .stage-nav-footer {
+      margin-top: 1.35rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(39, 53, 73, 0.75);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
-      margin-top: 1.35rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
+      gap: 0.75rem;
     }
 
     .hint-bar {
-      margin-top: 1rem;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--border);
+      margin-top: 0.85rem;
       font-size: 0.82rem;
       color: var(--muted);
       display: flex;
@@ -650,9 +612,8 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1.2rem 1.4rem;
-      color: var(--text-spoken);
+      color: var(--muted);
       font-size: 0.96rem;
-      box-shadow: var(--shadow);
     }
 
     .translation-box.visible {
@@ -660,7 +621,7 @@
     }
 
     .translation-box h3 {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
@@ -684,6 +645,12 @@
       align-items: center;
       gap: 0.75rem;
       margin-bottom: 1rem;
+    }
+
+    .dictation-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .stat-chip {
@@ -722,13 +689,13 @@
 
     .dictation-hint-preview {
       display: none;
-      background: var(--accent-soft);
-      border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
       border-radius: 10px;
       padding: 0.75rem 0.95rem;
       margin-bottom: 0.85rem;
       font-size: 0.95rem;
-      color: var(--text);
+      color: var(--text-spoken);
     }
 
     .dictation-hint-preview.visible {
@@ -767,23 +734,23 @@
     .score-high {
       background: var(--success-bg);
       color: var(--success);
-      border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
+      border: 1px solid rgba(52, 211, 153, 0.4);
     }
 
     .score-mid {
       background: var(--warning-bg);
       color: var(--warning);
-      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+      border: 1px solid rgba(251, 191, 36, 0.4);
     }
 
     .score-low {
       background: var(--danger-bg);
       color: var(--danger);
-      border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+      border: 1px solid rgba(248, 113, 113, 0.4);
     }
 
     .diff-line {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       line-height: 2;
       margin-bottom: 0.85rem;
     }
@@ -802,12 +769,16 @@
       display: inline-block;
       color: var(--warning);
       background: var(--warning-bg);
-      border: 1px dashed color-mix(in srgb, var(--warning) 65%, transparent);
+      border: 1px dashed rgba(251, 191, 36, 0.6);
       padding: 0.04rem 0.34rem;
       margin: 0.1rem 0.12rem;
       border-radius: 6px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .diff-miss:hover {
+      background: rgba(251, 191, 36, 0.28);
     }
 
     .diff-extra {
@@ -913,10 +884,12 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
+      transition: border-color 0.15s ease;
     }
 
     .glossary-card.mastered {
-      border-color: color-mix(in srgb, var(--success) 48%, transparent);
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), var(--bg));
     }
 
     .glossary-card-top {
@@ -953,7 +926,7 @@
     .glossary-note-input {
       width: 100%;
       background: var(--surface);
-      color: var(--text);
+      color: var(--text-spoken);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.42rem 0.65rem;
@@ -970,7 +943,7 @@
       font-size: 0.82rem;
       color: var(--muted);
       font-style: italic;
-      background: var(--surface-2);
+      background: rgba(30, 41, 59, 0.55);
       padding: 0.45rem 0.65rem;
       border-radius: 8px;
       border-left: 2px solid var(--accent);
@@ -999,19 +972,20 @@
       font-size: 1.05rem;
     }
 
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 1.25rem;
       right: 1.25rem;
       z-index: 100;
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--accent);
       padding: 0.72rem 1rem;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
@@ -1042,12 +1016,11 @@
   <div class="container">
     <header>
       <div>
-        <h1>Estúdio de Leitura e Listening</h1>
-        <p>Livro graduado B1, 5 notícias comportamentais, Modo Ditado e Glossário Pessoal.</p>
+        <h1>English Studio · Listening & Leitura</h1>
+        <p>Livro B1 em 5 capítulos e 5 Notícias Comportamentais com Karaokê, Modo Ditado e Glossário Pessoal.</p>
       </div>
       <div class="nav-links">
-        <a class="nav-link" href="./index.html">← Início</a>
-        <button id="themeToggle" type="button" class="small" aria-label="Alternar tema claro e escuro">🌙 Escuro</button>
+        <a class="nav-link" href="./index.html">← Página Inicial</a>
       </div>
     </header>
 
@@ -1068,29 +1041,30 @@
       </button>
     </nav>
 
-    <!-- Library Selector (Visible in Karaoke & Dictation) -->
-    <section id="lessonSelectorWrap" class="library-box" aria-label="Biblioteca de textos">
-      <div class="category-bar" role="tablist" aria-label="Coleções">
-        <button type="button" class="cat-btn active" data-cat="book">📖 Livro B1 (5 Capítulos)</button>
-        <button type="button" class="cat-btn" data-cat="news">📰 Notícias Comportamentais (5)</button>
-        <button type="button" class="cat-btn" data-cat="custom">✎ Texto Próprio</button>
-      </div>
-
-      <div id="bookBanner" class="book-banner visible">
-        <span><strong>Livro B1:</strong> <em>The Signal at Platform Four</em> — Mistério leve em 5 capítulos contínuos</span>
-        <span id="bookChapterIndicator" style="color: var(--accent); font-weight: 700;">Capítulo 1 de 5</span>
+    <!-- Collection & Item Selector (visible in Karaoke & Dictation) -->
+    <div id="lessonSelectorWrap">
+      <div class="collection-bar" role="tablist" aria-label="Coleções de leitura">
+        <button type="button" class="collection-btn active" data-collection="book">
+          📖 Livro B1 · The Yellow Notebook (5 cap.)
+        </button>
+        <button type="button" class="collection-btn" data-collection="news">
+          📰 Notícias Comportamentais (5 textos)
+        </button>
+        <button type="button" class="collection-btn" data-collection="custom">
+          ✎ Texto Próprio
+        </button>
       </div>
 
       <div class="tabs" id="lessonTabs"></div>
 
       <div id="customBox" class="custom-box">
-        <label for="customTextarea">Cole ou digite qualquer texto em inglês (funciona no Karaokê e no Ditado):</label>
-        <textarea id="customTextarea" placeholder="Paste any English article, dialogue, or book chapter here..."></textarea>
+        <label for="customTextarea">Cole ou digite seu texto em inglês (funciona no Karaokê e no Ditado):</label>
+        <textarea id="customTextarea" placeholder="Paste any English article, book excerpt, or notes here to practice with karaoke and dictation..."></textarea>
         <button id="loadCustomBtn" class="primary" type="button">Carregar texto</button>
       </div>
-    </section>
+    </div>
 
-    <!-- Shared Voice & Speed Controls -->
+    <!-- Shared Voice & Speed Bar -->
     <section class="controls-panel" aria-label="Controles de áudio e voz">
       <div id="karaokeTransportRow" class="controls-row">
         <button id="playPauseBtn" class="primary" type="button">▶ Reproduzir</button>
@@ -1139,16 +1113,15 @@
           <div>
             <div id="stageKicker" class="stage-kicker"></div>
             <h2 id="stageTitle" class="stage-title"></h2>
-            <p id="stageSubtitle" class="stage-subtitle"></p>
           </div>
           <span id="stageLevel" class="stage-meta"></span>
         </div>
 
         <div id="karaokeText" class="karaoke-text"></div>
 
-        <div id="itemNavFooter" class="stage-footer-nav">
+        <div id="stageNavFooter" class="stage-nav-footer">
           <button id="prevItemBtn" type="button">← Anterior</button>
-          <button id="practiceDictationHereBtn" class="small" type="button">✍️ Treinar este texto no Ditado</button>
+          <span id="stageNavLabel" style="font-size: 0.84rem; color: var(--muted); font-weight: 600;"></span>
           <button id="nextItemBtn" class="primary" type="button">Próximo →</button>
         </div>
 
@@ -1169,9 +1142,11 @@
       <div class="stage">
         <div class="stage-header">
           <div>
-            <div class="stage-kicker">Modo Ditado · Treino Ativo</div>
+            <div id="dictationKicker" class="stage-kicker">Modo Ditado</div>
             <h2 id="dictationTitle" class="stage-title">Modo Ditado</h2>
-            <p class="stage-subtitle">Ouça a frase sem ver o texto, digite o que entendeu e confira palavra por palavra.</p>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem;">
+              Ouça a frase sem ver o texto, digite o que entendeu e confira palavra por palavra.
+            </p>
           </div>
           <span id="dictationCounter" class="stage-meta">Frase 1 de 1</span>
         </div>
@@ -1183,7 +1158,7 @@
               <div id="dictationProgressFill" class="progress-fill"></div>
             </div>
           </div>
-          <div>
+          <div class="dictation-stats">
             <span class="stat-chip">Média do texto: <strong id="dictationAvgScore">—</strong></span>
           </div>
         </div>
@@ -1205,7 +1180,7 @@
         <textarea
           id="dictationInput"
           class="dictation-input"
-          placeholder="Digite aqui a frase que você ouviu..."
+          placeholder="Digite exatamente o que você ouvir..."
           autocomplete="off"
           autocorrect="off"
           spellcheck="false"
@@ -1231,7 +1206,7 @@
           </div>
           <div id="dictDiffLine" class="diff-line"></div>
           <div style="font-size: 0.85rem; color: var(--muted);">
-            <strong>Frase original:</strong> <span id="dictOriginalText" style="color: var(--text);"></span>
+            <strong>Frase original:</strong> <span id="dictOriginalText" style="color: var(--text-spoken);"></span>
           </div>
         </div>
 
@@ -1247,9 +1222,11 @@
       <div class="stage">
         <div class="stage-header">
           <div>
-            <div class="stage-kicker">Vocabulário Salvo no Navegador</div>
+            <div class="stage-kicker">Vocabulário Salvo</div>
             <h2 class="stage-title">Glossário Pessoal</h2>
-            <p class="stage-subtitle">Dê clique duplo em qualquer palavra do livro ou das notícias para salvar aqui automaticamente.</p>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem;">
+              Suas palavras ficam salvas automaticamente neste navegador. Clique duplo no Karaokê ou clique em erros no Ditado para adicionar.
+            </p>
           </div>
           <span id="glossarySummaryMeta" class="stage-meta">0 salvas · 0 dominadas</span>
         </div>
@@ -1259,7 +1236,7 @@
             id="glossaryWordInput"
             class="glossary-input"
             type="text"
-            placeholder="Palavra ou expressão em inglês (ex: working memory)"
+            placeholder="Palavra ou expressão em inglês (ex: commuter)"
             required
           />
           <input
@@ -1299,204 +1276,204 @@
   <script>
     const GLOSSARY_STORAGE_KEY = "english_studio_glossary_v1";
 
-    const library = {
+    const collections = {
       book: [
         {
           id: "book-1",
-          tab: "Cap. 1 · O Caderno",
-          kicker: "Livro B1 · The Signal at Platform Four · Capítulo 1 de 5",
-          title: "Chapter 1: The Forgotten Notebook",
-          subtitle: "Um caderno de capa escura esquecido no trem muda a rotina de sexta-feira de Clara.",
-          level: "Nível B1",
+          collection: "book",
+          tab: "Cap. 1 · The Seat",
+          kicker: "Livro B1 · The Yellow Notebook · Capítulo 1 de 5",
+          title: "Chapter 1: The Seat by the Window",
+          level: "Nível B1 · Livro Interativo",
           paragraphs: [
-            "Rain tapped against the window as the seven o'clock train pulled into Platform Four. Clara was tired after a long week at the design office and only wanted to go home, make some tea, and read for half an hour. As she stood up to leave, she noticed a small dark leather notebook resting on the empty seat beside her.",
-            "She looked quickly along the platform, hoping to see the passenger who had been sitting there a few minutes earlier. The crowd was already moving toward the exit gates under bright yellow lights. Clara picked up the notebook and slipped it into her coat pocket so nobody would accidentally step on it.",
-            "When she arrived at her apartment, she opened the first page to look for a name or a phone number. There was no address inside, only a carefully drawn street map of the old harbor district and a short line written in neat blue ink: Ask Arthur at the green door before Saturday noon."
+            "On a rainy Tuesday morning, Clara caught the seven forty-five commuter train into Manchester. She usually spent the forty-minute ride checking emails, answering messages, and worrying about her schedule. However, when she sat down in her favorite seat by the window, she noticed a small yellow notebook tucked between the cushion and the glass.",
+            "She looked around the carriage to see if anyone had just stood up, but the passengers nearby were either reading or staring quietly at their phones. Hoping to find a phone number or an email address, Clara opened the first page. Instead of contact details, she found neat blue handwriting filled with short observations about ordinary people.",
+            "Every entry had a date and a location, such as 'Station platform, 8:10 AM' or 'Corner bakery, Friday afternoon.' Curious, Clara flipped to the very last page. There was no name, only a single handwritten line: 'If found, please leave at the bookshop on Elm Street.'"
           ],
           translation: [
-            "A chuva batia contra a janela enquanto o trem das sete chegava à Plataforma Quatro. Clara estava cansada depois de uma longa semana no escritório de design e só queria ir para casa, fazer um chá e ler por meia hora. Quando se levantou para sair, notou um pequeno caderno de couro escuro apoiado no assento vazio ao lado dela.",
-            "Ela olhou rapidamente pela plataforma, esperando ver o passageiro que estava sentado ali alguns minutos antes. A multidão já seguia em direção aos portões de saída sob luzes amarelas fortes. Clara pegou o caderno e o colocou no bolso do casaco para que ninguém pisasse nele por acidente.",
-            "Quando chegou ao apartamento, abriu a primeira página para procurar um nome ou número de telefone. Não havia endereço ali dentro, apenas um mapa desenhado com cuidado do antigo bairro do porto e uma frase curta escrita com tinta azul caprichada: Pergunte ao Arthur na porta verde antes do meio-dia de sábado."
+            "Em uma terça-feira chuvosa de manhã, Clara pegou o trem das sete e quarenta e cinco para Manchester. Ela costumava passar a viagem de quarenta minutos checando e-mails, respondendo mensagens e se preocupando com sua agenda. Porém, quando se sentou em seu lugar favorito junto à janela, percebeu um pequeno caderno amarelo preso entre o assento e o vidro.",
+            "Ela olhou ao redor do vagão para ver se alguém tinha acabado de se levantar, mas os passageiros por perto estavam lendo ou olhando em silêncio para seus celulares. Esperando encontrar um número de telefone ou um endereço de e-mail, Clara abriu a primeira página. Em vez de dados de contato, encontrou uma caligrafia azul caprichada cheia de pequenas observações sobre pessoas comuns.",
+            "Cada anotação tinha uma data e um lugar, como 'Plataforma da estação, 8h10' ou 'Padaria da esquina, sexta à tarde'. Curiosa, Clara folheou até a última página. Não havia nenhum nome, apenas uma única linha escrita à mão: 'Se encontrado, por favor deixe na livraria da Elm Street.'"
           ]
         },
         {
           id: "book-2",
-          tab: "Cap. 2 · A Livraria",
-          kicker: "Livro B1 · The Signal at Platform Four · Capítulo 2 de 5",
-          title: "Chapter 2: The Quiet Bookstore",
-          subtitle: "Clara segue o mapa desenhado à mão até uma pequena livraria perto do rio.",
-          level: "Nível B1",
+          collection: "book",
+          tab: "Cap. 2 · Elm Street",
+          kicker: "Livro B1 · The Yellow Notebook · Capítulo 2 de 5",
+          title: "Chapter 2: The Bookshop on Elm Street",
+          level: "Nível B1 · Livro Interativo",
           paragraphs: [
-            "On Saturday morning, the sky was clear and the streets smelled fresh after the storm. Clara followed the hand-drawn map down two narrow lanes near the river until she spotted a narrow shop with a faded green door. A painted wooden sign hung above the entrance: Harbor Used Books.",
-            "A brass bell rang softly as she stepped inside. Tall wooden shelves reached all the way to the ceiling, and classical radio music played quietly behind the counter. An older man wearing round glasses looked up from a stack of paperbacks and smiled. Good morning, he said. Are you looking for anything special today?",
-            "Clara placed the leather notebook gently on the wooden counter. I found this on the train last night, she explained. The first page mentioned your name and this green door. Arthur's eyes widened in surprise as he recognized the handwriting. Oh, thank goodness, he said softly. That belongs to Liam. He has been worried sick since yesterday evening."
+            "By Saturday morning, the rain had finally cleared, and Clara decided to walk to Elm Street before lunch. Although she had lived in the city for nearly four years, she had never visited that narrow street behind the old market. Halfway down the block, she spotted a dark green wooden sign that simply read 'Arthur's Secondhand Books.'",
+            "A soft brass bell rang when she pushed open the door. Inside, tall shelves leaned slightly under the weight of paperback novels, travel guides, and vintage magazines. An older man wearing round glasses looked up from behind the counter and greeted her warmly. When Clara placed the yellow notebook on the desk, his eyebrows rose immediately.",
+            "'I recognize that cover anywhere,' Arthur said with a gentle smile. 'It belongs to Daniel, a graphic designer who used to live upstairs before moving across town last month. He stops by every weekend for coffee. If you do not mind leaving your number, I can send him a quick message right now.'"
           ],
           translation: [
-            "Na manhã de sábado, o céu estava limpo e as ruas tinham cheiro fresco depois da tempestade. Clara seguiu o mapa desenhado à mão por duas vielas estreitas perto do rio até avistar uma pequena loja com uma porta verde desbotada. Uma placa de madeira pintada pendia sobre a entrada: Livros Usados do Porto.",
-            "Um sino de latão tocou suavemente quando ela entrou. Estantes altas de madeira iam até o teto, e uma rádio de música clássica tocava baixinho atrás do balcão. Um homem mais velho de óculos redondos ergueu o olhar de uma pilha de livros de bolso e sorriu. Bom dia, disse ele. Está procurando algo especial hoje?",
-            "Clara colocou o caderno de couro delicadamente sobre o balcão de madeira. Encontrei isto no trem ontem à noite, explicou ela. A primeira página mencionava o seu nome e esta porta verde. Os olhos de Arthur se arregalaram de surpresa ao reconhecer a caligrafia. Oh, graças a Deus, disse ele baixo. Isso pertence ao Liam. Ele está super preocupado desde ontem à noite."
+            "Na manhã de sábado, a chuva finalmente tinha dado trégua, e Clara decidiu caminhar até a Elm Street antes do almoço. Embora morasse na cidade havia quase quatro anos, ela nunca tinha visitado aquela rua estreita atrás do antigo mercado. Na metade do quarteirão, avistou uma placa de madeira verde-escura onde estava escrito apenas 'Sebo do Arthur'.",
+            "Um sino suave de latão tocou quando ela empurrou a porta. Lá dentro, estantes altas se inclinavam levemente sob o peso de romances de bolso, guias de viagem e revistas antigas. Um senhor usando óculos redondos levantou o olhar detrás do balcão e a cumprimentou com simpatia. Quando Clara colocou o caderno amarelo sobre a mesa, as sobrancelhas dele se ergueram na hora.",
+            "'Eu reconheço essa capa em qualquer lugar', disse Arthur com um sorriso gentil. 'Pertence ao Daniel, um designer gráfico que morava no andar de cima antes de se mudar para o outro lado da cidade no mês passado. Ele passa aqui todo fim de semana para tomar café. Se não se importar em deixar seu número, posso mandar uma mensagem rápida para ele agora mesmo.'"
           ]
         },
         {
           id: "book-3",
-          tab: "Cap. 3 · A Mensagem",
-          kicker: "Livro B1 · The Signal at Platform Four · Capítulo 3 de 5",
-          title: "Chapter 3: A Message Between the Pages",
-          subtitle: "Arthur explica o valor do caderno e encontra uma pista de onde encontrar Liam.",
-          level: "Nível B1",
+          collection: "book",
+          tab: "Cap. 3 · Patterns",
+          kicker: "Livro B1 · The Yellow Notebook · Capítulo 3 de 5",
+          title: "Chapter 3: Patterns in Plain Sight",
+          level: "Nível B1 · Livro Interativo",
           paragraphs: [
-            "Arthur explained that Liam was a young documentary photographer working on an independent book about disappearing local crafts. For almost a year, he had interviewed bakers, clockmakers, and boat builders across the city. Nearly all of his interview notes and sketches lived inside that single notebook.",
-            "Unfortunately, Arthur did not have Liam's new phone number because Liam had lost his phone earlier that month. Wait a second, Arthur said, walking toward a shelf labeled Local History. He came here on Wednesday to reserve an old travel guide and promised to collect it at the weekend.",
-            "Arthur pulled down a thick blue book and shook it gently. A yellow postcard slipped out onto the counter. On the back, Liam had written a reminder for himself: Meet Elena at the Bridge Street Market at eleven to photograph the ceramic stalls. Clara glanced at her watch. It was already ten forty-five."
+            "While Arthur waited for a reply, he offered Clara a cup of tea and invited her to sit in the corner armchair. She asked if it would be rude to read one or two pages, and Arthur laughed softly. 'Daniel actually enjoys sharing his notes,' he replied. 'He says most of us rush through our routines without noticing how people really behave.'",
+            "Clara opened the notebook carefully to a page from early October. One entry described how commuters always walk faster when they hear train doors beeping, even if another train arrives in three minutes. Another note mentioned a young father who knelt down on a crowded sidewalk just to listen patiently while his daughter explained a drawing.",
+            "As she read, Clara realized how rarely she paid attention to the world around her. Every weekday, she sat inches away from dozens of interesting stories, yet her eyes stayed glued to a small bright screen. Suddenly, the quiet bookshop felt much calmer than her usual Saturday errands."
           ],
           translation: [
-            "Arthur explicou que Liam era um jovem fotógrafo documental trabalhando em um livro independente sobre ofícios locais que estavam desaparecendo. Durante quase um ano, ele havia entrevistado padeiros, relojoeiros e construtores de barcos pela cidade. Quase todas as suas anotações de entrevista e rascunhos ficavam naquele único caderno.",
-            "Infelizmente, Arthur não tinha o novo número de telefone de Liam porque ele havia perdido o celular no início daquele mês. Espere um segundo, disse Arthur, caminhando até uma prateleira chamada História Local. Ele esteve aqui na quarta-feira para reservar um guia de viagem antigo e prometeu buscá-lo no fim de semana.",
-            "Arthur puxou um livro azul grosso e o sacudiu de leve. Um cartão-postal amarelo escorregou para cima do balcão. No verso, Liam havia escrito um lembrete para si mesmo: Encontrar Elena no Mercado da Bridge Street às onze para fotografar as barracas de cerâmica. Clara olhou para o relógio. Já eram dez e quarenta e cinco."
+            "Enquanto Arthur esperava uma resposta, ele ofereceu uma xícara de chá a Clara e a convidou para se sentar na poltrona do canto. Ela perguntou se seria falta de educação ler uma ou duas páginas, e Arthur riu baixinho. 'Na verdade, o Daniel gosta de compartilhar as anotações dele', respondeu. 'Ele diz que a maioria de nós corre pela rotina sem perceber como as pessoas realmente se comportam.'",
+            "Clara abriu o caderno com cuidado em uma página do início de outubro. Uma anotação descrevia como os passageiros sempre andam mais rápido quando ouvem o apito das portas do trem, mesmo sabendo que outro trem chega em três minutos. Outra nota mencionava um jovem pai que se ajoelhou em uma calçada lotada apenas para ouvir com paciência enquanto a filha explicava um desenho.",
+            "Enquanto lia, Clara percebeu o quão raramente prestava atenção ao mundo ao seu redor. Todos os dias da semana, ela se sentava a poucos centímetros de dezenas de histórias interessantes, mas seus olhos permaneciam grudados em uma pequena tela brilhante. De repente, a livraria silenciosa pareceu muito mais tranquila do que seus compromissos habituais de sábado."
           ]
         },
         {
           id: "book-4",
-          tab: "Cap. 4 · O Casaco Azul",
-          kicker: "Livro B1 · The Signal at Platform Four · Capítulo 4 de 5",
-          title: "Chapter 4: The Man in the Blue Coat",
-          subtitle: "Entre as barracas movimentadas do mercado, Clara tenta localizar o fotógrafo antes que ele vá embora.",
-          level: "Nível B1",
+          collection: "book",
+          tab: "Cap. 4 · Coffee",
+          kicker: "Livro B1 · The Yellow Notebook · Capítulo 4 de 5",
+          title: "Chapter 4: Coffee at Four",
+          level: "Nível B1 · Livro Interativo",
           paragraphs: [
-            "Clara walked briskly along the river path toward Bridge Street Market. By eleven o'clock, the square was full of voices, warm bread aromas, and colorful canvas tents. She searched carefully through the crowd for someone carrying a camera, while holding the leather notebook tightly in her hand.",
-            "Near the fountain, she finally saw a row of tables covered with handmade bowls and painted mugs. Standing beside a woman in a green apron was a tall man in a dark blue coat, adjusting a vintage film camera around his neck. Even from a distance, he looked distracted, checking his backpack pockets over and over again.",
-            "Excuse me, are you Liam? Clara asked as she approached. The man turned around with a puzzled expression. When Clara held up the notebook, his face lit up with immediate relief. I can't believe it, he said, taking it carefully with both hands. I searched every station office this morning. How on earth did you track me down?"
+            "The following afternoon, Daniel met Clara at the small bakery next door to the bookshop. He arrived five minutes early, carrying a canvas tote bag and looking visibly relieved when he saw the yellow notebook resting on the table between them. 'I searched my entire apartment twice,' he admitted as he sat down. 'I thought I had lost six months of work.'",
+            "Over two cups of espresso, Daniel explained that he was working on an independent illustrated book about everyday human habits. Instead of inventing dramatic plots, he collected small moments that revealed patience, curiosity, or quiet kindness in busy public places. 'Once you start looking for small habits,' he told her, 'even a boring commute becomes fascinating.'",
+            "Clara smiled and admitted that she had read two pages at Arthur's shop. She mentioned the note about the father listening to his daughter on the sidewalk, and Daniel nodded enthusiastically. 'That is my favorite entry,' he said. 'People talk a lot about big life decisions, but our real character usually shows up in tiny, unguarded moments.'"
           ],
           translation: [
-            "Clara caminhou em passo rápido pelo caminho à beira do rio em direção ao Mercado da Bridge Street. Às onze horas, a praça estava cheia de vozes, aromas de pão quente e barracas coloridas de lona. Ela procurou atentamente na multidão por alguém carregando uma câmera, segurando firme o caderno de couro na mão.",
-            "Perto da fonte, ela finalmente viu uma fileira de mesas cobertas com tigelas artesanais e canecas pintadas. De pé ao lado de uma mulher de avental verde estava um homem alto de casaco azul-escuro, ajustando uma câmera analógica antiga ao redor do pescoço. Mesmo de longe, ele parecia distraído, revistando os bolsos da mochila repetidamente.",
-            "Com licença, você é o Liam? perguntou Clara ao se aproximar. O homem se virou com uma expressão confusa. Quando Clara ergueu o caderno, o rosto dele se iluminou com um alívio imediato. Não consigo acreditar, disse ele, pegando-o com cuidado com as duas mãos. Procurei em todos os achados e perdidos das estações hoje de manhã. Como você conseguiu me encontrar?"
+            "Na tarde seguinte, Daniel encontrou Clara na pequena padaria ao lado da livraria. Ele chegou cinco minutos mais cedo, carregando uma ecobag de lona e parecendo visivelmente aliviado quando viu o caderno amarelo apoiado na mesa entre eles. 'Procurei no meu apartamento inteiro duas vezes', admitiu ao se sentar. 'Achei que tinha perdido seis meses de trabalho.'",
+            "Entre duas xícaras de café expresso, Daniel explicou que estava trabalhando em um livro ilustrado independente sobre hábitos humanos do dia a dia. Em vez de inventar tramas dramáticas, ele colecionava pequenos momentos que revelavam paciência, curiosidade ou gentileza silenciosa em lugares públicos movimentados. 'Depois que você começa a procurar pequenos hábitos', ele disse a ela, 'até um trajeto entediante se torna fascinante.'",
+            "Clara sorriu e admitiu que tinha lido duas páginas na loja de Arthur. Ela mencionou a anotação sobre o pai ouvindo a filha na calçada, e Daniel concordou com entusiasmo. 'Essa é a minha anotação favorita', disse ele. 'As pessoas falam muito sobre grandes decisões da vida, mas nosso verdadeiro caráter costuma aparecer em momentos minúsculos e espontâneos.'"
           ]
         },
         {
           id: "book-5",
-          tab: "Cap. 5 · Novos Começos",
-          kicker: "Livro B1 · The Signal at Platform Four · Capítulo 5 de 5",
-          title: "Chapter 5: New Beginnings",
-          subtitle: "Um café de agradecimento abre uma oportunidade inesperada para a carreira de Clara.",
-          level: "Nível B1",
+          collection: "book",
+          tab: "Cap. 5 · A New Page",
+          kicker: "Livro B1 · The Yellow Notebook · Capítulo 5 de 5",
+          title: "Chapter 5: A New Page",
+          level: "Nível B1 · Livro Interativo",
           paragraphs: [
-            "Liam insisted on buying Clara a coffee at a small stand overlooking the river. Over two warm cups, she told him about the train, the map, and Arthur's clever discovery inside the travel guide. Liam laughed and admitted that his habit of hiding reminders inside library books had finally saved him.",
-            "As they talked, Liam flipped through his notebook to show her several photographs printed on small cards. He mentioned that the hardest part of publishing his book was designing the cover and organizing the page layout. Clara smiled and told him that she actually worked as a graphic designer and loved editorial projects.",
-            "Before they parted ways, they exchanged phone numbers and agreed to meet again on Monday evening to look through the full collection. Walking home in the afternoon sunshine, Clara realized how a simple decision to help a stranger had turned an ordinary weekend into the start of something exciting."
+            "Before they left the bakery, Daniel insisted on paying for the coffee and reached into his canvas bag. He pulled out a brand-new blue notebook and slid it across the table toward Clara. 'Consider it a thank-you gift,' he said. 'Try writing down just one thing you notice each day for a week. You might be surprised by how differently your mind feels.'",
+            "On Monday morning, Clara stepped onto the seven forty-five train again and took her usual seat by the window. Instead of unlocking her phone immediately, she left it zipped inside her coat pocket and looked out across the carriage. Almost right away, she noticed an elderly woman offering her extra umbrella to a soaked teenager near the door.",
+            "Clara opened the blue notebook, uncapped her pen, and wrote the date at the top of the first page. The train began to roll smoothly out of the station, and for the first time in months, she did not feel behind schedule at all. The morning felt wide open, quiet, and full of stories waiting to be noticed."
           ],
           translation: [
-            "Liam insistiu em pagar um café para Clara em um pequeno quiosque com vista para o rio. Com duas xícaras quentes nas mãos, ela contou sobre o trem, o mapa e a descoberta esperta de Arthur dentro do guia de viagem. Liam riu e admitiu que o hábito de esconder lembretes dentro de livros finalmente o havia salvado.",
-            "Enquanto conversavam, Liam folheou o caderno para mostrar a ela várias fotografias impressas em cartões pequenos. Ele comentou que a parte mais difícil de publicar o livro era criar a capa e organizar a diagramação das páginas. Clara sorriu e contou que trabalhava justamente como designer gráfica e adorava projetos editoriais.",
-            "Antes de se despedirem, eles trocaram números de telefone e combinaram de se encontrar na segunda-feira à noite para ver toda a coleção. Voltando para casa sob o sol da tarde, Clara percebeu como a simples decisão de ajudar um desconhecido havia transformado um fim de semana comum no começo de algo empolgante."
+            "Antes de saírem da padaria, Daniel insistiu em pagar o café e colocou a mão dentro da bolsa de lona. Ele tirou um caderno azul novinho em folha e o deslizou pela mesa até Clara. 'Considere um presente de agradecimento', disse ele. 'Tente anotar apenas uma coisa que você observar por dia durante uma semana. Você pode se surpreender com o quanto sua mente vai se sentir diferente.'",
+            "Na segunda-feira de manhã, Clara entrou novamente no trem das sete e quarenta e cinco e ocupou seu lugar de sempre junto à janela. Em vez de desbloquear o celular imediatamente, deixou-o guardado no bolso fechado do casaco e observou o vagão. Quase na mesma hora, percebeu uma senhora oferecendo seu guarda-chuva extra a um adolescente encharcado perto da porta.",
+            "Clara abriu o caderno azul, tirou a tampa da caneta e escreveu a data no topo da primeira página. O trem começou a sair suavemente da estação e, pela primeira vez em meses, ela não se sentiu atrasada de jeito nenhum. A manhã parecia aberta, serena e cheia de histórias esperando para serem notadas."
           ]
         }
       ],
       news: [
         {
           id: "news-1",
-          tab: "1. Celular e Foco",
-          kicker: "Notícia Comportamental 1/5 · Psicologia Digital",
-          title: "Why Leaving Your Phone in Another Room Boosts Deep Focus",
-          subtitle: "Mesmo desligado sobre a mesa, o smartphone consome parte da sua atenção disponível.",
-          level: "B1 / B2",
+          collection: "news",
+          tab: "1 · Silent Walking",
+          kicker: "Notícia Comportamental 1 de 5 · Atenção & Rotina",
+          title: "Why Silent Walking Is Replacing Podcasts on Morning Commutes",
+          level: "Nível B1–B2 · Comportamento",
           paragraphs: [
-            "Many professionals believe that putting their smartphone face down on silent mode is enough to protect their concentration. However, behavioral researchers have repeatedly observed a surprising pattern called brain drain: simply seeing your device within arm's reach quietly reduces available working memory.",
-            "The reason is simple. Your brain constantly spends a tiny amount of mental energy resisting the urge to check for messages, updates, or notifications. Even when you never touch the screen, that background effort makes complex reading and problem solving feel noticeably heavier.",
-            "As a result, a growing number of students and remote workers are adopting physical phone-free zones during their first ninety minutes of work. Placing the device in a different room removes the visual cue altogether, helping people finish demanding tasks faster and with far less mental fatigue."
+            "Across major cities, a surprisingly simple wellness habit is gaining attention among busy professionals: walking without headphones. Known online as 'silent walking,' the practice asks people to leave behind podcasts, playlists, and voice notes for twenty or thirty minutes and simply listen to the everyday sounds around them.",
+            "Behavioral researchers point out that modern workers rarely experience genuine mental quiet. Even during leisure time, people fill small gaps with news clips, productivity advice, or background audio. Without a pause from constant input, the brain has little space to process emotions, sort through complex problems, or generate original ideas.",
+            "Many people who try silent walking admit that the first ten minutes feel uncomfortable, almost boring. Yet once that initial restlessness fades, walkers frequently report lower stress levels and sharper focus for the rest of the workday. In an era of endless streaming, choosing silence has become a deliberate act of mental recovery."
           ],
           translation: [
-            "Muitos profissionais acreditam que deixar o smartphone virado para baixo no modo silencioso é suficiente para proteger a concentração. No entanto, pesquisadores do comportamento observaram repetidamente um padrão surpreendente chamado drenagem cerebral: apenas ver o aparelho ao alcance das mãos já reduz silenciosamente a memória de trabalho disponível.",
-            "O motivo é simples. O cérebro gasta constantemente uma pequena parcela de energia mental resistindo ao impulso de checar mensagens, atualizações ou notificações. Mesmo quando você não toca na tela, esse esforço em segundo plano faz com que leituras complexas e resolução de problemas pareçam bem mais pesadas.",
-            "Como resultado, um número crescente de estudantes e trabalhadores remotos está adotando zonas físicas sem celular durante os primeiros noventa minutos de trabalho. Deixar o aparelho em outro cômodo elimina o gatilho visual por completo, ajudando as pessoas a concluir tarefas exigentes mais rápido e com muito menos cansaço mental."
+            "Em grandes cidades, um hábito de bem-estar surpreendentemente simples está ganhando destaque entre profissionais ocupados: caminhar sem fones de ouvido. Conhecida na internet como 'caminhada silenciosa', a prática convida as pessoas a deixarem de lado podcasts, playlists e áudios por vinte ou trinta minutos para simplesmente ouvir os sons cotidianos ao seu redor.",
+            "Pesquisadores do comportamento apontam que trabalhadores modernos raramente experimentam silêncio mental verdadeiro. Mesmo nos momentos de lazer, as pessoas preenchem pequenos intervalos com notícias, dicas de produtividade ou áudio de fundo. Sem uma pausa da entrada constante de informações, o cérebro tem pouco espaço para processar emoções, organizar problemas complexos ou gerar ideias originais.",
+            "Muitas pessoas que experimentam a caminhada silenciosa admitem que os primeiros dez minutos parecem desconfortáveis, quase entediantes. Contudo, assim que essa inquietação inicial passa, quem caminha frequentemente relata níveis menores de estresse e foco mais afiado pelo restante do dia de trabalho. Em uma era de streaming sem fim, escolher o silêncio tornou-se um ato deliberado de recuperação mental."
           ]
         },
         {
           id: "news-2",
-          tab: "2. Regra dos 2 Minutos",
-          kicker: "Notícia Comportamental 2/5 · Formação de Hábitos",
-          title: "The Two-Minute Rule: Why Tiny Habits Outlast Big Resolutions",
-          subtitle: "Por que começar pequeno supera metas ambiciosas quando a motivação inicial desaparece.",
-          level: "B1 / B2",
+          collection: "news",
+          tab: "2 · Micro-Breaks",
+          kicker: "Notícia Comportamental 2 de 5 · Trabalho & Foco",
+          title: "The Rise of 'Micro-Breaks' in Remote Work Culture",
+          level: "Nível B1–B2 · Comportamento",
           paragraphs: [
-            "Every year, millions of people promise to exercise for an hour a day, read fifty books, or study a new language every single evening. Yet behavioral scientists note that ambitious goals frequently collapse within three weeks because they rely too heavily on daily motivation.",
-            "Instead of chasing dramatic bursts of willpower, habit coaches recommend shrinking a new routine until it takes less than two minutes to start. Reading one page, putting on running shoes, or listening to a single English paragraph lowers the emotional resistance that usually causes procrastination.",
-            "Once the starting barrier disappears, consistency becomes much easier to protect even on exhausting days. Over time, these modest daily rituals reshape identity: people stop seeing themselves as someone trying to study and begin acting like someone who simply shows up every day."
+            "For years, workplace productivity culture praised marathon sessions of uninterrupted concentration. Now, however, organizational psychologists and remote teams are embracing the opposite strategy: intentional micro-breaks lasting just two to five minutes between focused tasks.",
+            "Unlike scrolling through social media at a desk, an effective micro-break involves stepping physically away from screens. Standing up to stretch, looking out a window at distant objects, or preparing a glass of water gives the brain's attention network a brief chance to reset before mental fatigue quietly builds up.",
+            "Companies experimenting with short scheduled pauses notice that employees make fewer late-afternoon mistakes and feel less drained by the end of the day. The behavioral lesson is clear: energy management matters just as much as time management, and resting before exhaustion hits is far more effective than trying to recover afterward."
           ],
           translation: [
-            "Todos os anos, milhões de pessoas prometem se exercitar por uma hora por dia, ler cinquenta livros ou estudar um novo idioma todas as noites. Ainda assim, cientistas comportamentais observam que metas ambiciosas frequentemente desmoronam em três semanas porque dependem demais da motivação diária.",
-            "Em vez de perseguir picos dramáticos de força de vontade, especialistas em hábitos recomendam reduzir uma nova rotina até que ela leve menos de dois minutos para começar. Ler uma página, calçar o tênis de corrida ou ouvir um único parágrafo em inglês reduz a resistência emocional que normalmente causa procrastinação.",
-            "Quando a barreira inicial desaparece, a consistência fica muito mais fácil de manter até nos dias exaustivos. Com o tempo, esses pequenos rituais diários moldam a identidade: as pessoas deixam de se ver como alguém tentando estudar e passam a agir como alguém que simplesmente aparece todos os dias."
+            "Durante anos, a cultura de produtividade no trabalho elogiou maratonas de concentração ininterrupta. Agora, porém, psicólogos organizacionais e equipes remotas estão adotando a estratégia oposta: micropausas intencionais de apenas dois a cinco minutos entre tarefas focadas.",
+            "Diferentemente de rolar as redes sociais na própria mesa, uma micropausa eficaz envolve se afastar fisicamente das telas. Levantar-se para se alongar, olhar pela janela para objetos distantes ou preparar um copo de água dá à rede de atenção do cérebro uma breve chance de se reorganizar antes que a fadiga mental se acumule silenciosamente.",
+            "Empresas que testam pausas curtas programadas percebem que os colaboradores cometem menos erros no fim da tarde e se sentem menos esgotados ao final do expediente. A lição comportamental é clara: gerenciar energia importa tanto quanto gerenciar o tempo, e descansar antes que a exaustão chegue é muito mais eficaz do que tentar se recuperar depois."
           ]
         },
         {
           id: "news-3",
-          tab: "3. Terceiros Lugares",
-          kicker: "Notícia Comportamental 3/5 · Vida Social e Trabalho",
-          title: "The Rise of Third Places Among Remote Workers",
-          subtitle: "Profissionais em home office estão redescobrindo espaços informais para combater o isolamento.",
-          level: "B1 / B2",
+          collection: "news",
+          tab: "3 · Friction Design",
+          kicker: "Notícia Comportamental 3 de 5 · Hábitos Digitais",
+          title: "How 'Friction Design' Helps People Break Phone Habits",
+          level: "Nível B1–B2 · Comportamento",
           paragraphs: [
-            "Remote work has given millions of employees greater flexibility and fewer hours stuck in traffic, but it has also created an unexpected side effect: quiet weekday loneliness. Without casual hallway chats or shared lunches, many adults spend entire days speaking only through scheduled video calls.",
-            "In response, urban sociologists are noticing renewed interest in what they call third places. Home is the first place and work is the second; third places are welcoming public spaces like neighborhood libraries, local cafes, community gardens, and casual running clubs where people gather without pressure.",
-            "Psychologists emphasize that even brief, friendly exchanges with familiar strangers—like greeting a barista or nodding to a regular walker—improve daily mood and sense of belonging. For remote workers, building one regular weekly visit to a third place is becoming an essential mental health habit."
+            "When people try to spend less time on their smartphones, most rely on willpower alone—and most return to old scrolling habits within a few days. Behavioral scientists are now highlighting a more practical approach called 'friction design,' which focuses on changing the environment rather than fighting constant temptation.",
+            "The idea is straightforward: make distracting behaviors slightly harder to start, and make helpful habits effortless. People are switching their phone displays to grayscale, moving social apps into hidden folders, and charging their devices outside the bedroom overnight. Adding even five seconds of extra effort is often enough to break an automatic reflex.",
+            "At the same time, positive friction works in reverse when applied to good routines. Keeping a book on a pillow, leaving running shoes by the front door, or placing a notebook next to the coffee maker removes hesitation. Instead of waiting for sudden motivation, small environmental cues quietly guide daily choices."
           ],
           translation: [
-            "O trabalho remoto deu a milhões de profissionais mais flexibilidade e menos horas presos no trânsito, mas também criou um efeito colateral inesperado: a solidão silenciosa nos dias úteis. Sem conversas informais de corredor ou almoços compartilhados, muitos adultos passam dias inteiros falando apenas em chamadas de vídeo agendadas.",
-            "Em resposta, sociólogos urbanos notam um interesse renovado no que chamam de terceiros lugares. A casa é o primeiro lugar e o trabalho é o segundo; terceiros lugares são espaços públicos acolhedores como bibliotecas de bairro, cafés locais, hortas comunitárias e grupos informais de corrida onde as pessoas se reúnem sem pressão.",
-            "Psicólogos destacam que até trocas breves e amigáveis com desconhecidos familiares — como cumprimentar um barista ou acenar para alguém que sempre caminha no mesmo horário — melhoram o humor diário e o senso de pertencimento. Para quem trabalha remotamente, criar o hábito de visitar um terceiro lugar toda semana está se tornando essencial para a saúde mental."
+            "Quando as pessoas tentam passar menos tempo no smartphone, a maioria confia apenas na força de vontade — e quase todas voltam aos antigos hábitos de rolagem em poucos dias. Cientistas comportamentais agora destacam uma abordagem mais prática chamada 'design de atrito', que foca em mudar o ambiente em vez de lutar contra tentações constantes.",
+            "A ideia é direta: tornar comportamentos distrativos um pouco mais difíceis de começar e deixar hábitos úteis sem esforço. As pessoas estão mudando a tela do celular para escala de cinza, movendo aplicativos sociais para pastas ocultas e carregando os aparelhos fora do quarto à noite. Adicionar apenas cinco segundos de esforço extra muitas vezes basta para quebrar um reflexo automático.",
+            "Ao mesmo tempo, o atrito positivo funciona ao contrário quando aplicado a boas rotinas. Deixar um livro sobre o travesseiro, colocar o tênis de corrida perto da porta ou deixar um caderno ao lado da cafeteira elimina a hesitação. Em vez de esperar por motivação repentina, pequenos gatilhos no ambiente conduzem silenciosamente as escolhas diárias."
           ]
         },
         {
           id: "news-4",
-          tab: "4. Gasto Invisível",
-          kicker: "Notícia Comportamental 4/5 · Finanças Comportamentais",
-          title: "Why Frictionless Spending Makes People Buy More Without Noticing",
-          subtitle: "Pagamentos por aproximação e compras em um clique reduzem a percepção psicológica do dinheiro gasto.",
-          level: "B1 / B2",
+          collection: "news",
+          tab: "4 · Offline Clubs",
+          kicker: "Notícia Comportamental 4 de 5 · Vida Social",
+          title: "Why More Young Adults Are Joining Offline Hobby Clubs",
+          level: "Nível B1–B2 · Comportamento",
           paragraphs: [
-            "When people paid mostly with paper bills, handing over cash triggered a brief moment of hesitation that behavioral economists call the pain of paying. That small pause naturally encouraged shoppers to ask themselves whether an item was truly worth the price.",
-            "Today, contactless cards, digital wallets, and one-click online checkouts have removed almost every trace of friction. Because a purchase takes less than two seconds and nothing physically leaves your hand, the brain barely registers the transaction as a loss in the moment.",
-            "To regain awareness without giving up modern convenience, financial behavior experts suggest adding deliberate micro-friction back into shopping habits. Simple rules—such as removing saved card details from retail websites or waiting twenty-four hours before buying non-essential items—help turn impulse clicks back into conscious choices."
+            "From neighborhood running crews to Sunday board-game nights and silent reading clubs, in-person hobby groups are experiencing a noticeable revival in cities worldwide. Sociologists say the trend reflects growing fatigue with digital messaging and a renewed desire for relaxed, real-world belonging.",
+            "What makes these clubs especially appealing is their low-pressure structure. Unlike traditional networking events or awkward parties where everyone feels forced to make small talk, shared activities give newcomers an immediate focus. Conversation happens naturally while jogging at an easy pace, discussing a chapter, or solving a puzzle together.",
+            "Psychologists also note that regular weekly gatherings create what they call 'weak-tie friendships'—friendly, predictable connections that strongly boost everyday happiness. Showing up at the same park or café each week turns strangers into familiar faces and reminds people that community is built through consistent presence."
           ],
           translation: [
-            "Quando as pessoas pagavam principalmente com cédulas de papel, entregar dinheiro provocava um breve momento de hesitação que economistas comportamentais chamam de dor de pagar. Essa pequena pausa naturalmente incentivava os compradores a se perguntarem se um item realmente valia o preço.",
-            "Hoje, cartões por aproximação, carteiras digitais e compras online com um clique eliminaram quase todo sinal de atrito. Como a compra leva menos de dois segundos e nada sai fisicamente da sua mão, o cérebro mal registra a transação como uma perda naquele momento.",
-            "Para recuperar a consciência sem abrir mão da praticidade moderna, especialistas em comportamento financeiro sugerem adicionar pequenos atritos propositais aos hábitos de compra. Regras simples — como remover cartões salvos de sites de varejo ou esperar vinte e quatro horas antes de comprar itens não essenciais — ajudam a transformar cliques impulsivos de volta em escolhas conscientes."
+            "De grupos de corrida de bairro a noites de jogos de tabuleiro aos domingos e clubes de leitura silenciosa, grupos presenciais de hobbies estão vivendo um renascimento notável em cidades do mundo todo. Sociólogos afirmam que a tendência reflete o cansaço crescente com mensagens digitais e um desejo renovado por pertencimento tranquilo no mundo real.",
+            "O que torna esses clubes especialmente atraentes é sua estrutura de baixa pressão. Diferentemente de eventos tradicionais de networking ou festas constrangedoras onde todos se sentem obrigados a puxar conversa fiada, atividades compartilhadas dão aos recém-chegados um foco imediato. A conversa flui naturalmente enquanto correm em ritmo leve, comentam um capítulo ou resolvem um desafio juntos.",
+            "Psicólogos também destacam que encontros semanais regulares criam o que chamam de 'amizades de laços fracos' — conexões amigáveis e previsíveis que elevam bastante a felicidade cotidiana. Aparecer no mesmo parque ou café toda semana transforma desconhecidos em rostos familiares e lembra às pessoas que comunidade se constrói com presença constante."
           ]
         },
         {
           id: "news-5",
-          tab: "5. Micropausas",
-          kicker: "Notícia Comportamental 5/5 · Energia e Descanso",
-          title: "Micro-Breaks at Work: How Five Quiet Minutes Reset the Brain",
-          subtitle: "Pausas curtas longe das telas recuperam o foco muito melhor do que rolar redes sociais no intervalo.",
-          level: "B1 / B2",
+          collection: "news",
+          tab: "5 · Bedtime Habit",
+          kicker: "Notícia Comportamental 5 de 5 · Sono & Autocontrole",
+          title: "The Psychology Behind 'Revenge Bedtime Procrastination'",
+          level: "Nível B1–B2 · Comportamento",
           paragraphs: [
-            "When afternoon fatigue hits, most office workers react in one of two ways: they either push through without stopping, or they take a five-minute break to scroll through social media feeds. Yet cognitive studies show that neither strategy truly restores tired attention.",
-            "Scrolling through short videos and news alerts floods the brain with fresh emotional stimuli, forcing it to keep processing information when it actually needs quiet recovery. True mental rest requires stepping away from glowing screens altogether, even for just a few minutes.",
-            "Workers who take brief screen-free micro-breaks—stretching near a window, walking down the stairs, or simply looking at a distant tree—report sharper focus and lower stress by late afternoon. Treating rest as part of productive work rather than a reward at the end of the day helps sustain energy far more effectively."
+            "Almost everyone knows the strange feeling of being completely exhausted at eleven at night, yet still refusing to go to sleep. Sleep psychologists call this pattern 'revenge bedtime procrastination'—the habit of sacrificing rest in order to reclaim a few quiet hours of personal freedom after a demanding day.",
+            "According to behavioral specialists, the issue is rarely poor time awareness; instead, it is an emotional need for autonomy. When work deadlines, family responsibilities, and constant notifications control every daytime hour, late night feels like the only moment when nobody expects anything from you. Watching one more episode becomes a quiet protest against an overcrowded schedule.",
+            "Breaking the cycle usually requires more than setting a strict bedtime alarm. Experts recommend building small pockets of guilt-free leisure earlier in the day and creating a predictable twenty-minute wind-down ritual at night. When personal time is protected during waking hours, the brain stops stealing it back from sleep."
           ],
           translation: [
-            "Quando o cansaço da tarde chega, a maioria dos trabalhadores de escritório reage de duas formas: ou continua forçando o ritmo sem parar, ou faz uma pausa de cinco minutos para rolar o feed das redes sociais. Ainda assim, estudos cognitivos mostram que nenhuma das duas estratégias realmente recupera a atenção cansada.",
-            "Rolar vídeos curtos e alertas de notícias inunda o cérebro com novos estímulos emocionais, obrigando-o a continuar processando informações quando ele na verdade precisa de recuperação silenciosa. O verdadeiro descanso mental exige se afastar completamente das telas luminosas, nem que seja por poucos minutos.",
-            "Profissionais que fazem breves micropausas sem tela — alongando-se perto de uma janela, descendo escadas ou simplesmente olhando para uma árvore distante — relatam foco mais nítido e menos estresse no fim da tarde. Tratar o descanso como parte do trabalho produtivo, e não apenas como recompensa no fim do dia, ajuda a sustentar a energia de forma muito mais eficaz."
+            "Quase todo mundo conhece a sensação estranha de estar completamente exausto às onze da noite e, ainda assim, se recusar a ir dormir. Psicólogos do sono chamam esse padrão de 'procrastinação de vingança na hora de dormir' — o hábito de sacrificar o descanso para recuperar algumas horas silenciosas de liberdade pessoal após um dia exigente.",
+            "Segundo especialistas em comportamento, o problema raramente é falta de noção de horário; na verdade, trata-se de uma necessidade emocional de autonomia. Quando prazos de trabalho, responsabilidades familiares e notificações constantes controlam cada hora do dia, a madrugada parece o único momento em que ninguém espera nada de você. Assistir a mais um episódio torna-se um protesto silencioso contra uma agenda superlotada.",
+            "Quebrar esse ciclo geralmente exige mais do que configurar um alarme rígido para dormir. Especialistas recomendam criar pequenas janelas de lazer sem culpa mais cedo no dia e estabelecer um ritual previsível de desaceleração de vinte minutos à noite. Quando o tempo pessoal é protegido enquanto estamos acordados, o cérebro para de roubá-lo de volta do sono."
           ]
         }
       ],
       custom: [
         {
           id: "custom-1",
-          tab: "✎ Meu Texto",
-          kicker: "Modo Personalizado · Karaokê e Ditado",
+          collection: "custom",
+          tab: "✎ Texto Próprio",
+          kicker: "Modo Personalizado",
           title: "Seu Texto Personalizado",
-          subtitle: "Cole qualquer texto, artigo ou diálogo em inglês acima e clique em Carregar texto.",
-          level: "Personalizado",
+          level: "Livre · Personalizado",
           paragraphs: [
-            "You can paste any English article, book excerpt, or study notes above and click load. Every single word will highlight automatically as it is spoken, and you can also practice the same text in Dictation Mode."
+            "Paste any English article, book chapter, or study dialogue in the box above and click load. Every single word will highlight automatically in Karaoke mode and split sentence by sentence in Dictation mode."
           ],
           translation: [
-            "Você pode colar qualquer artigo, trecho de livro ou anotação de estudo em inglês acima e clicar em carregar. Cada palavra será destacada automaticamente enquanto for falada, e você também pode praticar o mesmo texto no Modo Ditado."
+            "Cole qualquer artigo em inglês, capítulo de livro ou diálogo de estudo na caixa acima e clique em carregar. Cada palavra será destacada automaticamente no modo Karaokê e dividida frase por frase no modo Ditado."
           ]
         }
       ]
@@ -1508,44 +1485,15 @@
       unsupportedEl.style.display = "block";
     }
 
-    // Theme Sync
-    const root = document.documentElement;
-    const themeToggleBtn = document.getElementById("themeToggle");
-
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        root.setAttribute("data-theme", "dark");
-        themeToggleBtn.textContent = "☀️ Claro";
-      } else {
-        root.removeAttribute("data-theme");
-        themeToggleBtn.textContent = "🌙 Escuro";
-      }
-      localStorage.setItem("english-studio-theme", theme);
-    }
-
-    const savedTheme = localStorage.getItem("english-studio-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      applyTheme(savedTheme);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      applyTheme("dark");
-    }
-
-    themeToggleBtn.addEventListener("click", () => {
-      const isDark = root.getAttribute("data-theme") === "dark";
-      applyTheme(isDark ? "light" : "dark");
-    });
-
     // DOM references
     const modeButtons = document.querySelectorAll(".mode-btn");
-    const catButtons = document.querySelectorAll(".cat-btn");
+    const collectionButtons = document.querySelectorAll(".collection-btn");
     const viewSections = {
       karaoke: document.getElementById("view-karaoke"),
       dictation: document.getElementById("view-dictation"),
       glossary: document.getElementById("view-glossary")
     };
     const lessonSelectorWrap = document.getElementById("lessonSelectorWrap");
-    const bookBannerEl = document.getElementById("bookBanner");
-    const bookChapterIndicatorEl = document.getElementById("bookChapterIndicator");
     const karaokeTransportRow = document.getElementById("karaokeTransportRow");
     const karaokeExtraBtns = document.getElementById("karaokeExtraBtns");
     const karaokeProgressRow = document.getElementById("karaokeProgressRow");
@@ -1564,12 +1512,12 @@
     const translationBtn = document.getElementById("translationBtn");
     const stageKickerEl = document.getElementById("stageKicker");
     const stageTitleEl = document.getElementById("stageTitle");
-    const stageSubtitleEl = document.getElementById("stageSubtitle");
     const stageLevelEl = document.getElementById("stageLevel");
     const karaokeTextEl = document.getElementById("karaokeText");
+    const stageNavFooterEl = document.getElementById("stageNavFooter");
     const prevItemBtn = document.getElementById("prevItemBtn");
     const nextItemBtn = document.getElementById("nextItemBtn");
-    const practiceDictationHereBtn = document.getElementById("practiceDictationHereBtn");
+    const stageNavLabelEl = document.getElementById("stageNavLabel");
     const wordCounterEl = document.getElementById("wordCounter");
     const progressFillEl = document.getElementById("progressFill");
     const syncBadgeEl = document.getElementById("syncBadge");
@@ -1578,6 +1526,7 @@
     const translationContentEl = document.getElementById("translationContent");
 
     // Dictation DOM
+    const dictationKickerEl = document.getElementById("dictationKicker");
     const dictationTitleEl = document.getElementById("dictationTitle");
     const dictationCounterEl = document.getElementById("dictationCounter");
     const dictationProgressLabelEl = document.getElementById("dictationProgressLabel");
@@ -1613,10 +1562,10 @@
     const glossaryContainerEl = document.getElementById("glossaryContainer");
     const toastEl = document.getElementById("toast");
 
-    // State
+    // Global state
     let currentMode = "karaoke";
-    let currentCategory = "book";
-    let currentItemIndex = 0;
+    let currentCollection = "book";
+    let currentItemId = collections.book[0].id;
     let availableVoices = [];
     let rate = 1.0;
     let isLooping = false;
@@ -1631,11 +1580,13 @@
     let fallbackTimer = null;
     let toastTimer = null;
 
+    // Dictation state
     let dictIndex = 0;
     let dictHintCount = 0;
     let dictScores = {};
     let lastMissedWords = [];
 
+    // Glossary state
     let glossary = loadGlossary();
     let glossaryFilter = "all";
     let glossarySearchTerm = "";
@@ -1664,15 +1615,6 @@
       toastTimer = setTimeout(() => {
         toastEl.classList.remove("show");
       }, 2400);
-    }
-
-    function getCurrentList() {
-      return library[currentCategory] || library.book;
-    }
-
-    function getCurrentItem() {
-      const list = getCurrentList();
-      return list[Math.max(0, Math.min(currentItemIndex, list.length - 1))];
     }
 
     /* ================= VOICES ================= */
@@ -1749,7 +1691,7 @@
       window.speechSynthesis.speak(utter);
     }
 
-    /* ================= GLOSSARY ================= */
+    /* ================= GLOSSARY STORAGE & UI ================= */
     function loadGlossary() {
       try {
         const raw = localStorage.getItem(GLOSSARY_STORAGE_KEY);
@@ -1841,7 +1783,7 @@
           <div class="empty-state">
             <h3>${glossary.length === 0 ? "Seu glossário ainda está vazio" : "Nenhuma palavra encontrada"}</h3>
             <p>${glossary.length === 0
-              ? "Dê um clique duplo em qualquer palavra do Livro B1 ou das Notícias, clique nas palavras amarelas do Ditado ou adicione manualmente acima."
+              ? "Dê um clique duplo em qualquer palavra do Livro B1 ou das Notícias no Karaokê, clique nas palavras amarelas do Ditado ou adicione manualmente acima."
               : "Tente limpar a busca ou trocar o filtro."}</p>
           </div>
         `;
@@ -1993,9 +1935,9 @@
       showToast("Glossário exportado (.txt)!");
     });
 
-    /* ================= LIBRARY & KARAOKE ================= */
+    /* ================= LESSON PARSING & KARAOKE ================= */
     function splitIntoSentences(paragraph) {
-      const matches = paragraph.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
+      const matches = paragraph.match(/[^.!?]+[.!?]+(?:['"”’]?)(?:\s+|$)|[^.!?]+$/g);
       if (!matches) return [];
       return matches.map((s) => s.trim()).filter(Boolean);
     }
@@ -2035,63 +1977,28 @@
       });
     }
 
-    function renderCategoryUI() {
-      catButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.cat === currentCategory);
-      });
-
-      const list = getCurrentList();
-      bookBannerEl.classList.toggle("visible", currentCategory === "book");
-      customBoxEl.classList.toggle("open", currentCategory === "custom");
-
-      if (currentCategory === "book") {
-        bookChapterIndicatorEl.textContent = `Capítulo ${currentItemIndex + 1} de ${list.length}`;
-      }
-
-      lessonTabsEl.innerHTML = "";
-      list.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `tab-btn ${idx === currentItemIndex ? "active" : ""}`;
-        btn.textContent = item.tab;
-        btn.addEventListener("click", () => {
-          currentItemIndex = idx;
-          renderCategoryUI();
-          renderActiveItem();
-        });
-        lessonTabsEl.appendChild(btn);
-      });
+    function getCurrentCollectionItems() {
+      return collections[currentCollection] || collections.book;
     }
 
-    function renderActiveItem() {
-      const list = getCurrentList();
-      const item = getCurrentItem();
-      if (!item) return;
+    function getCurrentItem() {
+      const items = getCurrentCollectionItems();
+      return items.find((item) => item.id === currentItemId) || items[0];
+    }
 
+    function renderLesson(item) {
       stopPlayback(true);
+      const isNews = item.collection === "news";
 
       stageKickerEl.textContent = item.kicker;
+      stageKickerEl.classList.toggle("news-kicker", isNews);
       stageTitleEl.textContent = item.title;
-      stageSubtitleEl.textContent = item.subtitle || "";
       stageLevelEl.textContent = item.level;
-      dictationTitleEl.textContent = item.title;
+      stageLevelEl.classList.toggle("news-meta", isNews);
 
-      // Navigation labels for Book vs News
-      if (currentCategory === "book") {
-        prevItemBtn.textContent = "← Capítulo anterior";
-        nextItemBtn.textContent = "Próximo capítulo →";
-      } else if (currentCategory === "news") {
-        prevItemBtn.textContent = "← Notícia anterior";
-        nextItemBtn.textContent = "Próxima notícia →";
-      } else {
-        prevItemBtn.textContent = "← Anterior";
-        nextItemBtn.textContent = "Próximo →";
-      }
-
-      prevItemBtn.disabled = currentItemIndex <= 0;
-      nextItemBtn.disabled = currentItemIndex >= list.length - 1;
-      prevItemBtn.style.visibility = list.length > 1 ? "visible" : "hidden";
-      nextItemBtn.style.visibility = list.length > 1 ? "visible" : "hidden";
+      dictationKickerEl.textContent = item.kicker;
+      dictationKickerEl.classList.toggle("news-kicker", isNews);
+      dictationTitleEl.textContent = `Ditado · ${item.title}`;
 
       parseParagraphs(item.paragraphs);
       karaokeTextEl.innerHTML = "";
@@ -2145,10 +2052,30 @@
 
       updateProgress(0, false);
       setSyncBadge("ready");
+      updateStageNavFooter();
 
       dictIndex = 0;
       dictScores = {};
       renderDictationSentence();
+    }
+
+    function updateStageNavFooter() {
+      const items = getCurrentCollectionItems();
+      if (items.length <= 1) {
+        stageNavFooterEl.style.display = "none";
+        return;
+      }
+
+      stageNavFooterEl.style.display = "flex";
+      const idx = items.findIndex((i) => i.id === currentItemId);
+      const isBook = currentCollection === "book";
+      const noun = isBook ? "Capítulo" : "Notícia";
+
+      prevItemBtn.disabled = idx <= 0;
+      nextItemBtn.disabled = idx >= items.length - 1;
+      prevItemBtn.textContent = isBook ? "← Capítulo anterior" : "← Notícia anterior";
+      nextItemBtn.textContent = isBook ? "Próximo capítulo →" : "Próxima notícia →";
+      stageNavLabelEl.textContent = `${noun} ${idx + 1} de ${items.length}`;
     }
 
     function setSyncBadge(mode) {
@@ -2626,8 +2553,76 @@
       }
     });
 
-    /* ================= MODE & CATEGORY SWITCHING ================= */
+    /* ================= COLLECTION, TABS & MODES ================= */
+    function switchCollection(collectionName, targetItemId = null) {
+      if (!collections[collectionName]) collectionName = "book";
+      currentCollection = collectionName;
+
+      collectionButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.collection === collectionName);
+      });
+
+      const items = getCurrentCollectionItems();
+      const chosen = targetItemId ? items.find((i) => i.id === targetItemId) || items[0] : items[0];
+      currentItemId = chosen.id;
+
+      customBoxEl.classList.toggle("open", collectionName === "custom");
+      renderTabs();
+      renderLesson(chosen);
+    }
+
+    function renderTabs() {
+      const items = getCurrentCollectionItems();
+      lessonTabsEl.innerHTML = "";
+      if (currentCollection === "custom") {
+        lessonTabsEl.style.display = "none";
+        return;
+      }
+
+      lessonTabsEl.style.display = "flex";
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isNews = item.collection === "news";
+        btn.className = `tab-btn ${isNews ? "news-tab" : ""} ${item.id === currentItemId ? "active" : ""}`;
+        btn.textContent = item.tab;
+        btn.addEventListener("click", () => {
+          currentItemId = item.id;
+          renderTabs();
+          renderLesson(item);
+        });
+        lessonTabsEl.appendChild(btn);
+      });
+    }
+
+    collectionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchCollection(btn.dataset.collection));
+    });
+
+    prevItemBtn.addEventListener("click", () => {
+      const items = getCurrentCollectionItems();
+      const idx = items.findIndex((i) => i.id === currentItemId);
+      if (idx > 0) {
+        currentItemId = items[idx - 1].id;
+        renderTabs();
+        renderLesson(items[idx - 1]);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    nextItemBtn.addEventListener("click", () => {
+      const items = getCurrentCollectionItems();
+      const idx = items.findIndex((i) => i.id === currentItemId);
+      if (idx >= 0 && idx < items.length - 1) {
+        currentItemId = items[idx + 1].id;
+        renderTabs();
+        renderLesson(items[idx + 1]);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
     function switchMode(mode) {
+      if (!viewSections[mode]) mode = "karaoke";
       stopPlayback(false);
       currentMode = mode;
 
@@ -2652,61 +2647,20 @@
       }
     }
 
-    function switchCategory(cat, itemId = null) {
-      if (!library[cat]) return;
-      currentCategory = cat;
-      currentItemIndex = 0;
-
-      if (itemId) {
-        const foundIdx = library[cat].findIndex((i) => i.id === itemId);
-        if (foundIdx >= 0) currentItemIndex = foundIdx;
-      }
-
-      renderCategoryUI();
-      renderActiveItem();
-    }
-
     modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => switchMode(btn.dataset.mode));
-    });
-
-    catButtons.forEach((btn) => {
-      btn.addEventListener("click", () => switchCategory(btn.dataset.cat));
-    });
-
-    prevItemBtn.addEventListener("click", () => {
-      if (currentItemIndex > 0) {
-        currentItemIndex--;
-        renderCategoryUI();
-        renderActiveItem();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-
-    nextItemBtn.addEventListener("click", () => {
-      const list = getCurrentList();
-      if (currentItemIndex < list.length - 1) {
-        currentItemIndex++;
-        renderCategoryUI();
-        renderActiveItem();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-
-    practiceDictationHereBtn.addEventListener("click", () => {
-      switchMode("dictation");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     loadCustomBtn.addEventListener("click", () => {
       const raw = customTextareaEl.value.trim();
       if (!raw) return;
-      library.custom[0].paragraphs = raw
+      const customItem = collections.custom[0];
+      customItem.paragraphs = raw
         .split(/\n+/)
         .map((p) => p.trim())
         .filter(Boolean);
-      library.custom[0].translation = ["Texto personalizado (tradução não disponível automaticamente)."];
-      renderActiveItem();
+      customItem.translation = ["Texto personalizado (tradução não disponível automaticamente)."];
+      renderLesson(customItem);
       showToast("Texto personalizado carregado no Karaokê e no Ditado!");
     });
 
@@ -2773,23 +2727,25 @@
       }
     });
 
-    // Init from URL query parameters (?cat=book|news|custom&item=...&mode=karaoke|dictation|glossary)
-    const params = new URLSearchParams(window.location.search);
-    const paramCat = params.get("cat");
-    const paramItem = params.get("item");
-    const paramMode = params.get("mode");
+    // Init from URL query params (?collection=book|news|custom&item=...&mode=karaoke|dictation|glossary)
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const paramCollection = params.get("collection");
+      const paramItem = params.get("item");
+      const paramMode = params.get("mode");
 
-    if (paramCat && library[paramCat]) {
-      switchCategory(paramCat, paramItem);
-    } else {
-      switchCategory("book");
-    }
+      if (paramCollection && collections[paramCollection]) {
+        switchCollection(paramCollection, paramItem);
+      } else {
+        switchCollection("book", paramItem);
+      }
 
-    if (paramMode && viewSections[paramMode]) {
-      switchMode(paramMode);
-    }
+      if (paramMode && viewSections[paramMode]) {
+        switchMode(paramMode);
+      }
 
-    renderGlossary();
+      renderGlossary();
+    })();
   </script>
 </body>
 </html>
