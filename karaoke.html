@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karaokê de Listening em Inglês</title>
+  <title>Karaokê, Ditado e Glossário — English Studio</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -19,7 +19,11 @@
       --karaoke-bg: #facc15;
       --karaoke-text: #0f172a;
       --success: #34d399;
+      --success-bg: rgba(52, 211, 153, 0.14);
       --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
     }
 
     * {
@@ -33,12 +37,12 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.5rem 1rem 3.5rem;
       line-height: 1.6;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -48,7 +52,7 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     header h1 {
@@ -87,13 +91,73 @@
 
     .warning {
       display: none;
-      background: rgba(248, 113, 113, 0.12);
+      background: var(--danger-bg);
       border: 1px solid var(--danger);
       color: #fecaca;
       padding: 0.85rem 1rem;
       border-radius: 10px;
       margin-bottom: 1.25rem;
       font-size: 0.9rem;
+    }
+
+    /* Mode Switcher */
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem;
+      border-radius: 14px;
+      margin-bottom: 1.15rem;
+    }
+
+    .mode-btn {
+      flex: 1 1 160px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 0.62rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .mode-btn.active {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+
+    .pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 0.4rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: inherit;
+    }
+
+    .mode-btn:not(.active) .pill-count {
+      background: var(--surface-2);
+      color: var(--accent);
     }
 
     .tabs {
@@ -147,16 +211,29 @@
       font-weight: 600;
     }
 
-    .custom-box textarea {
+    .custom-box textarea,
+    .dictation-input,
+    .glossary-input {
       width: 100%;
-      min-height: 110px;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.96rem;
       font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .custom-box textarea:focus,
+    .dictation-input:focus,
+    .glossary-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .custom-box textarea {
+      min-height: 110px;
       resize: vertical;
       margin-bottom: 0.75rem;
     }
@@ -208,6 +285,12 @@
       transform: scale(0.98);
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     button.primary {
       background: var(--accent-strong);
       border-color: var(--accent);
@@ -217,6 +300,17 @@
     button.primary:hover {
       background: var(--accent);
       color: #0f172a;
+    }
+
+    button.success-btn {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    button.success-btn:hover {
+      background: var(--success);
+      color: #06281c;
     }
 
     button.active-toggle {
@@ -233,6 +327,12 @@
     button.danger:hover {
       background: rgba(248, 113, 113, 0.14);
       border-color: var(--danger);
+    }
+
+    button.small {
+      padding: 0.36rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 7px;
     }
 
     .speed-group {
@@ -296,7 +396,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--karaoke-bg));
-      transition: width 0.15s ease;
+      transition: width 0.18s ease;
     }
 
     .sync-badge {
@@ -375,6 +475,7 @@
       border-radius: 6px;
       cursor: pointer;
       color: var(--text-dim);
+      position: relative;
       transition: background 0.1s ease, color 0.1s ease, transform 0.1s ease, filter 0.18s ease;
     }
 
@@ -387,6 +488,13 @@
       color: var(--text-spoken);
     }
 
+    .word.in-glossary {
+      text-decoration: underline;
+      text-decoration-color: rgba(250, 204, 21, 0.7);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
     .word.active {
       background: var(--karaoke-bg);
       color: var(--karaoke-text);
@@ -395,6 +503,7 @@
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
       filter: none !important;
       opacity: 1 !important;
+      text-decoration: none;
     }
 
     .karaoke-text.blind-mode .word:not(.spoken):not(.active) {
@@ -442,13 +551,386 @@
       margin-bottom: 0.5rem;
     }
 
-    @media (max-width: 600px) {
+    /* Views visibility */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Dictation Mode Styles */
+    .dictation-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .dictation-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .stat-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .stat-chip strong {
+      color: var(--text);
+    }
+
+    .dictation-audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .dictation-input {
+      min-height: 105px;
+      resize: vertical;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+
+    .dictation-hint-preview {
+      display: none;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+      color: var(--text-spoken);
+    }
+
+    .dictation-hint-preview.visible {
+      display: block;
+    }
+
+    .dictation-result {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 1.1rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .dictation-result.visible {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .score-pill {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .score-high {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .score-mid {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .score-low {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+    }
+
+    .diff-line {
+      font-size: 1.12rem;
+      line-height: 2;
+      margin-bottom: 0.85rem;
+    }
+
+    .diff-ok {
+      display: inline-block;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 0.04rem 0.3rem;
+      margin: 0.1rem 0.12rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .diff-miss {
+      display: inline-block;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border: 1px dashed rgba(251, 191, 36, 0.6);
+      padding: 0.04rem 0.34rem;
+      margin: 0.1rem 0.12rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .diff-miss:hover {
+      background: rgba(251, 191, 36, 0.28);
+    }
+
+    .diff-extra {
+      display: inline-block;
+      color: var(--danger);
+      background: var(--danger-bg);
+      text-decoration: line-through;
+      padding: 0.04rem 0.3rem;
+      margin: 0.1rem 0.12rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .diff-legend {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .dictation-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Glossary Styles */
+    .glossary-add-form {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 0.65rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 1.15rem;
+    }
+
+    .glossary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .glossary-search {
+      flex: 1 1 200px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .glossary-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .filter-group {
+      display: inline-flex;
+      gap: 0.3rem;
+      background: var(--bg);
+      padding: 0.22rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.34rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+
+    .glossary-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .glossary-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .glossary-card.mastered {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.06), var(--bg));
+    }
+
+    .glossary-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .glossary-word {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .glossary-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: var(--warning-bg);
+      color: var(--warning);
+      white-space: nowrap;
+    }
+
+    .glossary-card.mastered .glossary-badge {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .glossary-note-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text-spoken);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .glossary-note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .glossary-context {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      background: rgba(30, 41, 59, 0.55);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .glossary-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding-top: 0.4rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.4rem 1.25rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 340px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 680px) {
       .stage {
         padding: 1.25rem 1rem;
       }
       select {
         max-width: 100%;
         width: 100%;
+      }
+      .glossary-add-form {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -458,7 +940,7 @@
     <header>
       <div>
         <h1>Painel Karaokê de Listening</h1>
-        <p>Acompanhe cada palavra falada em tempo real. Clique em qualquer palavra para ouvir a partir dela.</p>
+        <p>Ouça palavra por palavra, teste o ouvido no Modo Ditado e salve palavras difíceis no seu Glossário.</p>
       </div>
       <div class="nav-links">
         <a class="nav-link" href="./index.html">← Início</a>
@@ -470,19 +952,45 @@
       Seu navegador não suporta a Web Speech API. Abra esta página no Chrome, Edge ou Safari para usar o áudio.
     </div>
 
-    <div class="tabs" id="lessonTabs"></div>
+    <!-- Mode Switcher -->
+    <nav class="mode-switcher" aria-label="Modos de prática">
+      <button type="button" class="mode-btn active" data-mode="karaoke">
+        🎤 Karaokê
+      </button>
+      <button type="button" class="mode-btn" data-mode="dictation">
+        ✍️ Modo Ditado
+      </button>
+      <button type="button" class="mode-btn" data-mode="glossary">
+        📚 Glossário Pessoal <span id="glossaryCountBadge" class="pill-count">0</span>
+      </button>
+    </nav>
 
-    <div id="customBox" class="custom-box">
-      <label for="customTextarea">Cole ou digite seu texto em inglês:</label>
-      <textarea id="customTextarea" placeholder="Paste any English paragraph here to practice listening with word-by-word karaoke highlighting..."></textarea>
-      <button id="loadCustomBtn" class="primary" type="button">Carregar texto no Karaokê</button>
+    <!-- Shared Lesson Selector (visible in Karaoke & Dictation) -->
+    <div id="lessonSelectorWrap">
+      <div class="tabs" id="lessonTabs"></div>
+
+      <div id="customBox" class="custom-box">
+        <label for="customTextarea">Cole ou digite seu texto em inglês (funciona no Karaokê e no Ditado):</label>
+        <textarea id="customTextarea" placeholder="Paste any English paragraph here to practice listening with karaoke and dictation..."></textarea>
+        <button id="loadCustomBtn" class="primary" type="button">Carregar texto</button>
+      </div>
     </div>
 
-    <section class="controls-panel" aria-label="Controles de reprodução">
-      <div class="controls-row">
+    <!-- Shared Voice & Speed Bar -->
+    <section class="controls-panel" aria-label="Controles de áudio e voz">
+      <div id="karaokeTransportRow" class="controls-row">
         <button id="playPauseBtn" class="primary" type="button">▶ Reproduzir</button>
         <button id="restartBtn" type="button">↺ Reiniciar</button>
         <button id="stopBtn" class="danger" type="button">■ Parar</button>
+
+        <div class="spacer"></div>
+
+        <button id="loopBtn" type="button" title="Repetir texto automaticamente">🔁 Loop: Off</button>
+      </div>
+
+      <div class="controls-row">
+        <label for="voiceSelect" style="font-size: 0.85rem; color: var(--muted);">Voz:</label>
+        <select id="voiceSelect" aria-label="Selecionar voz em inglês"></select>
 
         <div class="speed-group" role="group" aria-label="Velocidade">
           <button type="button" class="speed-btn" data-rate="0.65">0.65x</button>
@@ -494,21 +1002,14 @@
 
         <div class="spacer"></div>
 
-        <button id="loopBtn" type="button" title="Repetir texto automaticamente">🔁 Loop: Off</button>
+        <div id="karaokeExtraBtns" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button id="clickModeBtn" type="button" title="Alterna o comportamento ao clicar em uma palavra">Clique: Ler daqui</button>
+          <button id="blindBtn" type="button" title="Borra palavras futuras até serem faladas">👁 Modo Cego: Off</button>
+          <button id="translationBtn" type="button">Tradução</button>
+        </div>
       </div>
 
-      <div class="controls-row">
-        <label for="voiceSelect" style="font-size: 0.85rem; color: var(--muted);">Voz:</label>
-        <select id="voiceSelect" aria-label="Selecionar voz em inglês"></select>
-
-        <div class="spacer"></div>
-
-        <button id="clickModeBtn" type="button" title="Alterna o comportamento ao clicar em uma palavra">Clique: Ler daqui</button>
-        <button id="blindBtn" type="button" title="Borra palavras futuras até serem faladas">👁 Modo Cego: Off</button>
-        <button id="translationBtn" type="button">Tradução</button>
-      </div>
-
-      <div class="progress-wrap">
+      <div id="karaokeProgressRow" class="progress-wrap">
         <span id="wordCounter">0 / 0 palavras</span>
         <div class="progress-bar">
           <div id="progressFill" class="progress-fill"></div>
@@ -517,25 +1018,163 @@
       </div>
     </section>
 
-    <main class="stage">
-      <div class="stage-header">
-        <h2 id="stageTitle" class="stage-title"></h2>
-        <span id="stageLevel" class="stage-meta"></span>
-      </div>
-      <div id="karaokeText" class="karaoke-text"></div>
-      <div class="hint-bar">
-        <span id="clickHint">Dica: clique em qualquer palavra para começar a leitura a partir dela.</span>
-        <span>Atalho: barra de espaço (Play/Pausar)</span>
-      </div>
-    </main>
+    <!-- VIEW 1: KARAOKE -->
+    <section id="view-karaoke" class="view-section active">
+      <main class="stage">
+        <div class="stage-header">
+          <h2 id="stageTitle" class="stage-title"></h2>
+          <span id="stageLevel" class="stage-meta"></span>
+        </div>
+        <div id="karaokeText" class="karaoke-text"></div>
+        <div class="hint-bar">
+          <span id="clickHint">Dica: clique em uma palavra para ouvir · <strong>clique duplo</strong> para salvar no Glossário.</span>
+          <span>Atalho: Espaço (Play/Pausar)</span>
+        </div>
+      </main>
 
-    <section id="translationBox" class="translation-box">
-      <h3>Tradução em Português</h3>
-      <div id="translationContent"></div>
+      <section id="translationBox" class="translation-box">
+        <h3>Tradução em Português</h3>
+        <div id="translationContent"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: DICTATION MODE -->
+    <section id="view-dictation" class="view-section">
+      <div class="stage">
+        <div class="stage-header">
+          <div>
+            <h2 id="dictationTitle" class="stage-title">Modo Ditado</h2>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem;">
+              Ouça a frase sem ver o texto, digite o que entendeu e confira palavra por palavra.
+            </p>
+          </div>
+          <span id="dictationCounter" class="stage-meta">Frase 1 de 1</span>
+        </div>
+
+        <div class="dictation-topbar">
+          <div class="progress-wrap" style="flex: 1; min-width: 220px;">
+            <span id="dictationProgressLabel">0% concluído</span>
+            <div class="progress-bar">
+              <div id="dictationProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="dictation-stats">
+            <span class="stat-chip">Média da lição: <strong id="dictationAvgScore">—</strong></span>
+          </div>
+        </div>
+
+        <div class="dictation-audio-bar">
+          <button id="dictPlayBtn" class="primary" type="button">🔊 Ouvir frase</button>
+          <button id="dictSlowBtn" type="button">🐢 Ouvir lento (0.7x)</button>
+          <button id="dictStopBtn" class="danger" type="button">■ Parar</button>
+          <div class="spacer"></div>
+          <button id="dictHintBtn" type="button">💡 Dica de palavra</button>
+          <button id="dictRevealBtn" type="button">👁 Ver frase</button>
+        </div>
+
+        <div id="dictHintBox" class="dictation-hint-preview"></div>
+
+        <label for="dictationInput" style="display:block; font-size:0.84rem; color:var(--muted); margin-bottom:0.4rem; font-weight:600;">
+          Digite o que você ouviu em inglês:
+        </label>
+        <textarea
+          id="dictationInput"
+          class="dictation-input"
+          placeholder="Ex: Every morning, I wake up at six thirty..."
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="controls-row">
+          <button id="dictCheckBtn" class="success-btn" type="button">✓ Conferir resposta</button>
+          <button id="dictClearBtn" type="button">Limpar campo</button>
+          <span style="font-size: 0.78rem; color: var(--muted);">Atalho: Ctrl + Enter para conferir</span>
+        </div>
+
+        <div id="dictResultBox" class="dictation-result">
+          <div class="result-header">
+            <span id="dictScorePill" class="score-pill score-high">100% de acerto</span>
+            <button id="dictSaveMissedBtn" class="small" type="button" style="display:none;">
+              ⭐ Salvar palavras que faltaram no Glossário
+            </button>
+          </div>
+          <div class="diff-legend">
+            <span><strong style="color:var(--success);">Verde:</strong> acertou</span>
+            <span><strong style="color:var(--warning);">Amarelo:</strong> faltou (clique para ouvir e salvar)</span>
+            <span><strong style="color:var(--danger);">Vermelho:</strong> palavra extra/incorreta</span>
+          </div>
+          <div id="dictDiffLine" class="diff-line"></div>
+          <div style="font-size: 0.85rem; color: var(--muted);">
+            <strong>Frase original:</strong> <span id="dictOriginalText" style="color: var(--text-spoken);"></span>
+          </div>
+        </div>
+
+        <div class="dictation-nav">
+          <button id="dictPrevBtn" type="button">← Frase anterior</button>
+          <button id="dictNextBtn" class="primary" type="button">Próxima frase →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PERSONAL GLOSSARY -->
+    <section id="view-glossary" class="view-section">
+      <div class="stage">
+        <div class="stage-header">
+          <div>
+            <h2 class="stage-title">Glossário Pessoal</h2>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem;">
+              Suas palavras ficam salvas automaticamente neste navegador. Clique duplo no Karaokê ou clique em erros no Ditado para adicionar.
+            </p>
+          </div>
+          <span id="glossarySummaryMeta" class="stage-meta">0 salvas · 0 dominadas</span>
+        </div>
+
+        <form id="glossaryAddForm" class="glossary-add-form">
+          <input
+            id="glossaryWordInput"
+            class="glossary-input"
+            type="text"
+            placeholder="Palavra ou expressão em inglês (ex: procrastination)"
+            required
+          />
+          <input
+            id="glossaryNoteInput"
+            class="glossary-input"
+            type="text"
+            placeholder="Tradução ou anotação (opcional)"
+          />
+          <button class="primary" type="submit">+ Adicionar</button>
+        </form>
+
+        <div class="glossary-toolbar">
+          <input
+            id="glossarySearch"
+            class="glossary-search"
+            type="search"
+            placeholder="Buscar palavra ou tradução..."
+          />
+
+          <div class="filter-group" role="group" aria-label="Filtrar glossário">
+            <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+            <button type="button" class="filter-btn" data-filter="learning">Aprendendo</button>
+            <button type="button" class="filter-btn" data-filter="mastered">Dominadas</button>
+          </div>
+
+          <button id="glossaryPlayAllBtn" class="small primary" type="button">▶ Ouvir lista</button>
+          <button id="glossaryExportBtn" class="small" type="button">⬇ Exportar</button>
+        </div>
+
+        <div id="glossaryContainer"></div>
+      </div>
     </section>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
+    const GLOSSARY_STORAGE_KEY = "english_studio_glossary_v1";
+
     const lessons = [
       {
         id: "morning",
@@ -599,6 +1238,18 @@
       unsupportedEl.style.display = "block";
     }
 
+    // DOM references
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const viewSections = {
+      karaoke: document.getElementById("view-karaoke"),
+      dictation: document.getElementById("view-dictation"),
+      glossary: document.getElementById("view-glossary")
+    };
+    const lessonSelectorWrap = document.getElementById("lessonSelectorWrap");
+    const karaokeTransportRow = document.getElementById("karaokeTransportRow");
+    const karaokeExtraBtns = document.getElementById("karaokeExtraBtns");
+    const karaokeProgressRow = document.getElementById("karaokeProgressRow");
+
     const lessonTabsEl = document.getElementById("lessonTabs");
     const customBoxEl = document.getElementById("customBox");
     const customTextareaEl = document.getElementById("customTextarea");
@@ -621,6 +1272,44 @@
     const translationBoxEl = document.getElementById("translationBox");
     const translationContentEl = document.getElementById("translationContent");
 
+    // Dictation DOM
+    const dictationTitleEl = document.getElementById("dictationTitle");
+    const dictationCounterEl = document.getElementById("dictationCounter");
+    const dictationProgressLabelEl = document.getElementById("dictationProgressLabel");
+    const dictationProgressFillEl = document.getElementById("dictationProgressFill");
+    const dictationAvgScoreEl = document.getElementById("dictationAvgScore");
+    const dictPlayBtn = document.getElementById("dictPlayBtn");
+    const dictSlowBtn = document.getElementById("dictSlowBtn");
+    const dictStopBtn = document.getElementById("dictStopBtn");
+    const dictHintBtn = document.getElementById("dictHintBtn");
+    const dictRevealBtn = document.getElementById("dictRevealBtn");
+    const dictHintBoxEl = document.getElementById("dictHintBox");
+    const dictationInputEl = document.getElementById("dictationInput");
+    const dictCheckBtn = document.getElementById("dictCheckBtn");
+    const dictClearBtn = document.getElementById("dictClearBtn");
+    const dictResultBoxEl = document.getElementById("dictResultBox");
+    const dictScorePillEl = document.getElementById("dictScorePill");
+    const dictSaveMissedBtn = document.getElementById("dictSaveMissedBtn");
+    const dictDiffLineEl = document.getElementById("dictDiffLine");
+    const dictOriginalTextEl = document.getElementById("dictOriginalText");
+    const dictPrevBtn = document.getElementById("dictPrevBtn");
+    const dictNextBtn = document.getElementById("dictNextBtn");
+
+    // Glossary DOM
+    const glossaryCountBadgeEl = document.getElementById("glossaryCountBadge");
+    const glossarySummaryMetaEl = document.getElementById("glossarySummaryMeta");
+    const glossaryAddFormEl = document.getElementById("glossaryAddForm");
+    const glossaryWordInputEl = document.getElementById("glossaryWordInput");
+    const glossaryNoteInputEl = document.getElementById("glossaryNoteInput");
+    const glossarySearchEl = document.getElementById("glossarySearch");
+    const glossaryFilterBtns = document.querySelectorAll(".filter-btn");
+    const glossaryPlayAllBtn = document.getElementById("glossaryPlayAllBtn");
+    const glossaryExportBtn = document.getElementById("glossaryExportBtn");
+    const glossaryContainerEl = document.getElementById("glossaryContainer");
+    const toastEl = document.getElementById("toast");
+
+    // Global state
+    let currentMode = "karaoke";
     let currentLessonId = lessons[0].id;
     let availableVoices = [];
     let rate = 1.0;
@@ -634,7 +1323,46 @@
     let currentGlobalWordIdx = 0;
     let playbackToken = 0;
     let fallbackTimer = null;
+    let toastTimer = null;
 
+    // Dictation state
+    let dictIndex = 0;
+    let dictHintCount = 0;
+    let dictScores = {}; // { [sentenceIdx]: accuracyPercent }
+    let lastMissedWords = [];
+
+    // Glossary state
+    let glossary = loadGlossary();
+    let glossaryFilter = "all";
+    let glossarySearchTerm = "";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function cleanWordToken(raw) {
+      return raw.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, "");
+    }
+
+    function normalizeForCompare(word) {
+      return word.toLowerCase().replace(/[^a-z0-9']/g, "");
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    /* ================= VOICES ================= */
     function loadVoices() {
       if (!hasSpeech) return;
       const voices = window.speechSynthesis.getVoices();
@@ -679,6 +1407,285 @@
       window.speechSynthesis.onvoiceschanged = loadVoices;
     }
 
+    function getSelectedVoice() {
+      const idx = Number(voiceSelect.value);
+      if (!Number.isNaN(idx) && availableVoices[idx]) {
+        return availableVoices[idx];
+      }
+      return null;
+    }
+
+    function speakTextSimple(text, customRate = rate, onEnd = null) {
+      if (!hasSpeech || !text) return;
+      playbackToken += 1;
+      const myToken = playbackToken;
+      clearFallbackTimer();
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = customRate;
+      const voice = getSelectedVoice();
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang;
+      }
+      utter.onend = () => {
+        if (myToken === playbackToken && onEnd) onEnd();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* ================= GLOSSARY STORAGE & UI ================= */
+    function loadGlossary() {
+      try {
+        const raw = localStorage.getItem(GLOSSARY_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveGlossary() {
+      try {
+        localStorage.setItem(GLOSSARY_STORAGE_KEY, JSON.stringify(glossary));
+      } catch {
+        showToast("Não foi possível salvar no armazenamento local.");
+      }
+      updateGlossaryBadges();
+      syncKaraokeGlossaryHighlights();
+    }
+
+    function isWordInGlossary(wordText) {
+      const key = cleanWordToken(wordText).toLowerCase();
+      if (!key) return false;
+      return glossary.some((item) => item.word.toLowerCase() === key);
+    }
+
+    function addWordToGlossary(rawWord, note = "", context = "", silent = false) {
+      const cleaned = rawWord.trim().replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, "");
+      if (!cleaned) return false;
+
+      const existing = glossary.find((item) => item.word.toLowerCase() === cleaned.toLowerCase());
+      if (existing) {
+        if (note && !existing.note) existing.note = note.trim();
+        if (context && !existing.context) existing.context = context.trim();
+        saveGlossary();
+        renderGlossary();
+        if (!silent) showToast(`"${cleaned}" já está no seu Glossário.`);
+        return false;
+      }
+
+      glossary.unshift({
+        id: Date.now() + Math.random().toString(36).slice(2, 7),
+        word: cleaned,
+        note: note.trim(),
+        context: context.trim(),
+        mastered: false,
+        addedAt: new Date().toISOString()
+      });
+
+      saveGlossary();
+      renderGlossary();
+      if (!silent) showToast(`★ "${cleaned}" salva no Glossário!`);
+      return true;
+    }
+
+    function updateGlossaryBadges() {
+      const total = glossary.length;
+      const mastered = glossary.filter((i) => i.mastered).length;
+      glossaryCountBadgeEl.textContent = String(total);
+      glossarySummaryMetaEl.textContent = `${total} ${total === 1 ? "salva" : "salvas"} · ${mastered} ${mastered === 1 ? "dominada" : "dominadas"}`;
+    }
+
+    function syncKaraokeGlossaryHighlights() {
+      allWords.forEach((w) => {
+        if (!w.el) return;
+        w.el.classList.toggle("in-glossary", isWordInGlossary(w.text));
+      });
+    }
+
+    function renderGlossary() {
+      updateGlossaryBadges();
+      const term = glossarySearchTerm.trim().toLowerCase();
+
+      const filtered = glossary.filter((item) => {
+        if (glossaryFilter === "learning" && item.mastered) return false;
+        if (glossaryFilter === "mastered" && !item.mastered) return false;
+        if (term) {
+          const inWord = item.word.toLowerCase().includes(term);
+          const inNote = (item.note || "").toLowerCase().includes(term);
+          const inCtx = (item.context || "").toLowerCase().includes(term);
+          return inWord || inNote || inCtx;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        glossaryContainerEl.innerHTML = `
+          <div class="empty-state">
+            <h3>${glossary.length === 0 ? "Seu glossário ainda está vazio" : "Nenhuma palavra encontrada"}</h3>
+            <p>${glossary.length === 0
+              ? "Dê um clique duplo em qualquer palavra no Karaokê, clique nas palavras amarelas do Ditado ou adicione manualmente acima."
+              : "Tente limpar a busca ou trocar o filtro."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const listEl = document.createElement("div");
+      listEl.className = "glossary-list";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `glossary-card ${item.mastered ? "mastered" : ""}`;
+
+        card.innerHTML = `
+          <div class="glossary-card-top">
+            <span class="glossary-word">${escapeHtml(item.word)}</span>
+            <span class="glossary-badge">${item.mastered ? "✓ Dominada" : "Aprendendo"}</span>
+          </div>
+          <input
+            type="text"
+            class="glossary-note-input"
+            value="${escapeHtml(item.note || "")}"
+            placeholder="Adicionar tradução ou dica..."
+            aria-label="Tradução ou anotação para ${escapeHtml(item.word)}"
+          />
+          ${item.context ? `<div class="glossary-context">“${escapeHtml(item.context)}”</div>` : ""}
+          <div class="glossary-card-actions">
+            <button type="button" class="small primary btn-say">🔊 Ouvir</button>
+            <button type="button" class="small btn-say-slow">🐢 0.7x</button>
+            ${item.context ? `<button type="button" class="small btn-say-ctx">💬 Frase</button>` : ""}
+            <button type="button" class="small btn-master">${item.mastered ? "↺ Revisar" : "✓ Dominar"}</button>
+            <button type="button" class="small danger btn-del" title="Remover palavra">🗑</button>
+          </div>
+        `;
+
+        const noteInput = card.querySelector(".glossary-note-input");
+        noteInput.addEventListener("change", () => {
+          item.note = noteInput.value.trim();
+          saveGlossary();
+          showToast(`Anotação de "${item.word}" atualizada.`);
+        });
+
+        card.querySelector(".btn-say").addEventListener("click", () => {
+          speakTextSimple(item.word, rate);
+        });
+
+        card.querySelector(".btn-say-slow").addEventListener("click", () => {
+          speakTextSimple(item.word, 0.7);
+        });
+
+        const ctxBtn = card.querySelector(".btn-say-ctx");
+        if (ctxBtn) {
+          ctxBtn.addEventListener("click", () => speakTextSimple(item.context, rate));
+        }
+
+        card.querySelector(".btn-master").addEventListener("click", () => {
+          item.mastered = !item.mastered;
+          saveGlossary();
+          renderGlossary();
+        });
+
+        card.querySelector(".btn-del").addEventListener("click", () => {
+          glossary = glossary.filter((g) => g.id !== item.id);
+          saveGlossary();
+          renderGlossary();
+          showToast(`"${item.word}" removida do Glossário.`);
+        });
+
+        listEl.appendChild(card);
+      });
+
+      glossaryContainerEl.innerHTML = "";
+      glossaryContainerEl.appendChild(listEl);
+    }
+
+    glossaryAddFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const word = glossaryWordInputEl.value.trim();
+      const note = glossaryNoteInputEl.value.trim();
+      if (!word) return;
+      addWordToGlossary(word, note, "");
+      glossaryWordInputEl.value = "";
+      glossaryNoteInputEl.value = "";
+      glossaryWordInputEl.focus();
+    });
+
+    glossarySearchEl.addEventListener("input", () => {
+      glossarySearchTerm = glossarySearchEl.value;
+      renderGlossary();
+    });
+
+    glossaryFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        glossaryFilter = btn.dataset.filter;
+        glossaryFilterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGlossary();
+      });
+    });
+
+    glossaryPlayAllBtn.addEventListener("click", () => {
+      const itemsToPlay = glossary.filter((item) => {
+        if (glossaryFilter === "learning") return !item.mastered;
+        if (glossaryFilter === "mastered") return item.mastered;
+        return true;
+      });
+      if (itemsToPlay.length === 0) {
+        showToast("Nenhuma palavra na lista atual para ouvir.");
+        return;
+      }
+
+      playbackToken += 1;
+      const myToken = playbackToken;
+      window.speechSynthesis.cancel();
+      showToast(`Reproduzindo ${itemsToPlay.length} palavras...`);
+
+      const playNext = (idx) => {
+        if (myToken !== playbackToken || idx >= itemsToPlay.length) return;
+        const utter = new SpeechSynthesisUtterance(itemsToPlay[idx].word);
+        utter.lang = "en-US";
+        utter.rate = rate;
+        const voice = getSelectedVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        }
+        utter.onend = () => {
+          setTimeout(() => playNext(idx + 1), 700);
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      playNext(0);
+    });
+
+    glossaryExportBtn.addEventListener("click", () => {
+      if (glossary.length === 0) {
+        showToast("Adicione palavras antes de exportar.");
+        return;
+      }
+      const lines = glossary.map((g) => {
+        const status = g.mastered ? "[Dominada]" : "[Aprendendo]";
+        const note = g.note ? ` — ${g.note}` : "";
+        const ctx = g.context ? ` | Frase: "${g.context}"` : "";
+        return `${status} ${g.word}${note}${ctx}`;
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "meu-glossario-ingles.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Glossário exportado (.txt)!");
+    });
+
+    /* ================= LESSON PARSING & KARAOKE ================= */
     function splitIntoSentences(paragraph) {
       const matches = paragraph.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g);
       if (!matches) return [];
@@ -724,6 +1731,7 @@
       stopPlayback(true);
       stageTitleEl.textContent = lesson.title;
       stageLevelEl.textContent = lesson.level;
+      dictationTitleEl.textContent = `Ditado · ${lesson.title}`;
 
       parseParagraphs(lesson.paragraphs);
       karaokeTextEl.innerHTML = "";
@@ -741,9 +1749,30 @@
         sent.words.forEach((w) => {
           const span = document.createElement("span");
           span.className = "word";
+          if (isWordInGlossary(w.text)) span.classList.add("in-glossary");
           span.textContent = w.text;
           span.dataset.idx = String(w.globalIdx);
-          span.addEventListener("click", () => handleWordClick(w));
+          span.title = "Clique para ouvir · Clique duplo para salvar no Glossário";
+
+          let clickTimeout = null;
+          span.addEventListener("click", () => {
+            if (clickTimeout) clearTimeout(clickTimeout);
+            clickTimeout = setTimeout(() => {
+              handleWordClick(w);
+              clickTimeout = null;
+            }, 210);
+          });
+
+          span.addEventListener("dblclick", (e) => {
+            e.preventDefault();
+            if (clickTimeout) {
+              clearTimeout(clickTimeout);
+              clickTimeout = null;
+            }
+            const sentenceText = sentences[w.sentenceIdx] ? sentences[w.sentenceIdx].text : "";
+            addWordToGlossary(w.text, "", sentenceText);
+          });
+
           w.el = span;
           pEl.appendChild(span);
           pEl.appendChild(document.createTextNode(" "));
@@ -751,11 +1780,16 @@
       });
 
       translationContentEl.innerHTML = lesson.translation
-        .map((t) => `<p style="margin-bottom:0.65rem;">${t}</p>`)
+        .map((t) => `<p style="margin-bottom:0.65rem;">${escapeHtml(t)}</p>`)
         .join("");
 
       updateProgress(0, false);
       setSyncBadge("ready");
+
+      // Reset Dictation state for new lesson
+      dictIndex = 0;
+      dictScores = {};
+      renderDictationSentence();
     }
 
     function setSyncBadge(mode) {
@@ -819,14 +1853,6 @@
       } else {
         playPauseBtn.textContent = "▶ Reproduzir";
       }
-    }
-
-    function getSelectedVoice() {
-      const idx = Number(voiceSelect.value);
-      if (!Number.isNaN(idx) && availableVoices[idx]) {
-        return availableVoices[idx];
-      }
-      return null;
     }
 
     function estimateWordMs(wordText, currentRate) {
@@ -1012,21 +2038,265 @@
         isPaused = false;
         updatePlayButton();
 
-        const cleanWord = wordObj.text.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, "") || wordObj.text;
-        const utter = new SpeechSynthesisUtterance(cleanWord);
-        utter.lang = "en-US";
-        utter.rate = Math.min(rate, 0.95);
-        const voice = getSelectedVoice();
-        if (voice) {
-          utter.voice = voice;
-          utter.lang = voice.lang;
-        }
+        const cleanWord = cleanWordToken(wordObj.text) || wordObj.text;
         highlightWord(wordObj.globalIdx, false);
-        window.speechSynthesis.speak(utter);
+        speakTextSimple(cleanWord, Math.min(rate, 0.95));
       } else {
         speakFromWord(wordObj.globalIdx);
       }
     }
+
+    /* ================= DICTATION MODE ================= */
+    function renderDictationSentence() {
+      const total = sentences.length;
+      if (total === 0) return;
+
+      dictIndex = Math.max(0, Math.min(dictIndex, total - 1));
+      dictHintCount = 0;
+      lastMissedWords = [];
+
+      dictationCounterEl.textContent = `Frase ${dictIndex + 1} de ${total}`;
+      dictationInputEl.value = "";
+      dictHintBoxEl.classList.remove("visible");
+      dictHintBoxEl.textContent = "";
+      dictResultBoxEl.classList.remove("visible");
+      dictSaveMissedBtn.style.display = "none";
+
+      dictPrevBtn.disabled = dictIndex === 0;
+      dictNextBtn.disabled = dictIndex === total - 1;
+      dictNextBtn.textContent = dictIndex === total - 1 ? "Última frase" : "Próxima frase →";
+
+      updateDictationStats();
+    }
+
+    function updateDictationStats() {
+      const total = sentences.length;
+      const completed = Object.keys(dictScores).length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      dictationProgressLabelEl.textContent = `${completed}/${total} frases conferidas (${pct}%)`;
+      dictationProgressFillEl.style.width = `${pct}%`;
+
+      if (completed === 0) {
+        dictationAvgScoreEl.textContent = "—";
+      } else {
+        const sum = Object.values(dictScores).reduce((acc, v) => acc + v, 0);
+        dictationAvgScoreEl.textContent = `${Math.round(sum / completed)}%`;
+      }
+    }
+
+    // LCS word-by-word diff between target words and user typed words
+    function computeWordDiff(targetTokens, userTokens) {
+      const m = targetTokens.length;
+      const n = userTokens.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          if (targetTokens[i].norm === userTokens[j].norm && targetTokens[i].norm !== "") {
+            dp[i][j] = 1 + dp[i + 1][j + 1];
+          } else {
+            dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+      }
+
+      const ops = [];
+      let i = 0;
+      let j = 0;
+      while (i < m && j < n) {
+        if (targetTokens[i].norm === userTokens[j].norm && targetTokens[i].norm !== "") {
+          ops.push({ type: "ok", text: targetTokens[i].raw });
+          i++;
+          j++;
+        } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+          ops.push({ type: "miss", text: targetTokens[i].raw });
+          i++;
+        } else {
+          ops.push({ type: "extra", text: userTokens[j].raw });
+          j++;
+        }
+      }
+      while (i < m) {
+        ops.push({ type: "miss", text: targetTokens[i].raw });
+        i++;
+      }
+      while (j < n) {
+        ops.push({ type: "extra", text: userTokens[j].raw });
+        j++;
+      }
+      return ops;
+    }
+
+    function checkDictation() {
+      const currentSent = sentences[dictIndex];
+      if (!currentSent) return;
+
+      const userRaw = dictationInputEl.value.trim();
+      const targetTokens = currentSent.text
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((raw) => ({ raw, norm: normalizeForCompare(raw) }));
+
+      const userTokens = userRaw
+        ? userRaw.split(/\s+/).filter(Boolean).map((raw) => ({ raw, norm: normalizeForCompare(raw) }))
+        : [];
+
+      const ops = computeWordDiff(targetTokens, userTokens);
+      const matchedCount = ops.filter((o) => o.type === "ok").length;
+      const extraCount = ops.filter((o) => o.type === "extra").length;
+      const missedOps = ops.filter((o) => o.type === "miss");
+
+      const denominator = Math.max(targetTokens.length, targetTokens.length + Math.max(0, extraCount - missedOps.length));
+      const accuracy = denominator > 0 ? Math.max(0, Math.round((matchedCount / denominator) * 100)) : 0;
+
+      dictScores[dictIndex] = accuracy;
+      updateDictationStats();
+
+      dictScorePillEl.className = "score-pill " + (accuracy >= 85 ? "score-high" : accuracy >= 55 ? "score-mid" : "score-low");
+      dictScorePillEl.textContent = `${accuracy}% de acerto (${matchedCount}/${targetTokens.length} palavras)`;
+
+      dictDiffLineEl.innerHTML = "";
+      lastMissedWords = [];
+
+      ops.forEach((op) => {
+        const span = document.createElement("span");
+        if (op.type === "ok") {
+          span.className = "diff-ok";
+          span.textContent = op.text;
+        } else if (op.type === "miss") {
+          span.className = "diff-miss";
+          span.textContent = op.text;
+          span.title = "Clique para ouvir e salvar no Glossário";
+          const cleaned = cleanWordToken(op.text);
+          if (cleaned) lastMissedWords.push(cleaned);
+          span.addEventListener("click", () => {
+            speakTextSimple(cleaned || op.text, Math.min(rate, 0.9));
+            addWordToGlossary(cleaned || op.text, "", currentSent.text);
+          });
+        } else {
+          span.className = "diff-extra";
+          span.textContent = op.text;
+        }
+        dictDiffLineEl.appendChild(span);
+        dictDiffLineEl.appendChild(document.createTextNode(" "));
+      });
+
+      dictOriginalTextEl.textContent = currentSent.text;
+      dictResultBoxEl.classList.add("visible");
+
+      const uniqueMissed = [...new Set(lastMissedWords.map((w) => w.toLowerCase()))];
+      if (uniqueMissed.length > 0) {
+        dictSaveMissedBtn.style.display = "inline-flex";
+        dictSaveMissedBtn.textContent = `⭐ Salvar ${uniqueMissed.length} ${uniqueMissed.length === 1 ? "palavra" : "palavras"} no Glossário`;
+      } else {
+        dictSaveMissedBtn.style.display = "none";
+      }
+    }
+
+    dictPlayBtn.addEventListener("click", () => {
+      const sent = sentences[dictIndex];
+      if (sent) speakTextSimple(sent.text, rate);
+    });
+
+    dictSlowBtn.addEventListener("click", () => {
+      const sent = sentences[dictIndex];
+      if (sent) speakTextSimple(sent.text, 0.7);
+    });
+
+    dictStopBtn.addEventListener("click", () => stopPlayback(false));
+
+    dictHintBtn.addEventListener("click", () => {
+      const sent = sentences[dictIndex];
+      if (!sent) return;
+      const words = sent.text.split(/\s+/).filter(Boolean);
+      dictHintCount = Math.min(words.length, dictHintCount + 2);
+      const revealed = words.slice(0, dictHintCount).join(" ");
+      const remaining = dictHintCount < words.length ? " ..." : "";
+      dictHintBoxEl.innerHTML = `<strong>Dica (${dictHintCount}/${words.length} palavras):</strong> ${escapeHtml(revealed)}${remaining}`;
+      dictHintBoxEl.classList.add("visible");
+    });
+
+    dictRevealBtn.addEventListener("click", () => {
+      const sent = sentences[dictIndex];
+      if (!sent) return;
+      dictHintBoxEl.innerHTML = `<strong>Frase completa:</strong> ${escapeHtml(sent.text)}`;
+      dictHintBoxEl.classList.add("visible");
+    });
+
+    dictCheckBtn.addEventListener("click", checkDictation);
+
+    dictClearBtn.addEventListener("click", () => {
+      dictationInputEl.value = "";
+      dictResultBoxEl.classList.remove("visible");
+      dictationInputEl.focus();
+    });
+
+    dictSaveMissedBtn.addEventListener("click", () => {
+      const sent = sentences[dictIndex];
+      if (!sent || lastMissedWords.length === 0) return;
+      let added = 0;
+      lastMissedWords.forEach((w) => {
+        if (addWordToGlossary(w, "", sent.text, true)) added++;
+      });
+      if (added > 0) {
+        showToast(`★ ${added} ${added === 1 ? "palavra salva" : "palavras salvas"} no Glossário!`);
+      } else {
+        showToast("Essas palavras já estavam no seu Glossário.");
+      }
+    });
+
+    dictPrevBtn.addEventListener("click", () => {
+      if (dictIndex > 0) {
+        stopPlayback(false);
+        dictIndex--;
+        renderDictationSentence();
+      }
+    });
+
+    dictNextBtn.addEventListener("click", () => {
+      if (dictIndex < sentences.length - 1) {
+        stopPlayback(false);
+        dictIndex++;
+        renderDictationSentence();
+      }
+    });
+
+    dictationInputEl.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        checkDictation();
+      }
+    });
+
+    /* ================= MODE & CONTROLS ================= */
+    function switchMode(mode) {
+      stopPlayback(false);
+      currentMode = mode;
+
+      modeButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+
+      Object.entries(viewSections).forEach(([key, section]) => {
+        section.classList.toggle("active", key === mode);
+      });
+
+      const isKaraoke = mode === "karaoke";
+      const isGlossary = mode === "glossary";
+
+      lessonSelectorWrap.style.display = isGlossary ? "none" : "block";
+      karaokeTransportRow.style.display = isKaraoke ? "flex" : "none";
+      karaokeExtraBtns.style.display = isKaraoke ? "flex" : "none";
+      karaokeProgressRow.style.display = isKaraoke ? "flex" : "none";
+
+      if (isGlossary) {
+        renderGlossary();
+      }
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+    });
 
     function renderTabs() {
       lessonTabsEl.innerHTML = "";
@@ -1055,6 +2325,7 @@
         .filter(Boolean);
       customLesson.translation = ["Texto personalizado (tradução não disponível automaticamente)."];
       renderLesson(customLesson);
+      showToast("Texto personalizado carregado no Karaokê e no Ditado!");
     });
 
     playPauseBtn.addEventListener("click", () => {
@@ -1065,27 +2336,22 @@
       }
     });
 
-    restartBtn.addEventListener("click", () => {
-      speakFromWord(0);
-    });
-
-    stopBtn.addEventListener("click", () => {
-      stopPlayback(true);
-    });
+    restartBtn.addEventListener("click", () => speakFromWord(0));
+    stopBtn.addEventListener("click", () => stopPlayback(true));
 
     document.querySelectorAll(".speed-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         rate = Number(btn.dataset.rate);
         document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        if (isPlaying) {
+        if (currentMode === "karaoke" && isPlaying) {
           speakFromWord(currentGlobalWordIdx);
         }
       });
     });
 
     voiceSelect.addEventListener("change", () => {
-      if (isPlaying) {
+      if (currentMode === "karaoke" && isPlaying) {
         speakFromWord(currentGlobalWordIdx);
       }
     });
@@ -1100,9 +2366,9 @@
       clickSpeaksSingleWord = !clickSpeaksSingleWord;
       clickModeBtn.textContent = clickSpeaksSingleWord ? "Clique: Só a palavra" : "Clique: Ler daqui";
       clickModeBtn.classList.toggle("active-toggle", clickSpeaksSingleWord);
-      clickHintEl.textContent = clickSpeaksSingleWord
-        ? "Dica: clique em qualquer palavra para ouvir a pronúncia isolada dela."
-        : "Dica: clique em qualquer palavra para começar a leitura a partir dela.";
+      clickHintEl.innerHTML = clickSpeaksSingleWord
+        ? "Dica: clique em uma palavra para ouvir isolada · <strong>clique duplo</strong> para salvar no Glossário."
+        : "Dica: clique em uma palavra para ler daqui · <strong>clique duplo</strong> para salvar no Glossário.";
     });
 
     blindBtn.addEventListener("click", () => {
@@ -1117,14 +2383,18 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.code === "Space" && document.activeElement !== customTextareaEl) {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+      if (e.code === "Space" && currentMode === "karaoke") {
         e.preventDefault();
         playPauseBtn.click();
       }
     });
 
+    // Init
     renderTabs();
     renderLesson(lessons[0]);
+    renderGlossary();
   </script>
 </body>
 </html>
